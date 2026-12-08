@@ -112,7 +112,21 @@
     "billed": "Rent billed for every active rental.",
     "remind": "Send rent reminders now",
     "reminded": "Reminders queued. Each tenant gets each reminder only once.",
-    "remindHint": "Tenants with a phone number get an SMS 3 days before rent is due and on the due date."
+    "remindHint": "Tenants with a phone number get an SMS 3 days before rent is due and on the due date.",
+    "reportLink": "Report by property",
+    "reportTitle": "Collected and still owed",
+    "reportIntro": "Rent billed this month for each property, what came in and what is still owed.",
+    "colProperty": "Property",
+    "colBills": "Bills",
+    "colBilled": "Billed",
+    "colCollected": "Collected",
+    "colOutstanding": "Still owed",
+    "unpaidBills": "{count, plural, =0 {all paid} one {# bill not paid} other {# bills not paid}}",
+    "total": "All properties",
+    "download": "Download CSV",
+    "csvHeader": "Property,Unit,Tenant,Due (Gregorian),Rent,Paid,Owed",
+    "back": "Back to rent",
+    "ownerOnly": "Only the owner or a manager can see this report."
   },
   "settings": {
     "title": "Setup",

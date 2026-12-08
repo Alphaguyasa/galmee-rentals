@@ -112,7 +112,21 @@
     "billed": "Kiraan hundaaf gaafatameera.",
     "remind": "Yaadachiisa kiraa amma ergi",
     "reminded": "Yaadachiisni tarreeffameera. Kireeffataan tokkoon tokkoon yaadachiisa al tokko qofa argata.",
-    "remindHint": "Kireeffattoonni lakkoofsa bilbilaa qaban guyyaa kiraan itti kaffalamu dura guyyaa 3 fi guyyaa sana SMS argatu."
+    "remindHint": "Kireeffattoonni lakkoofsa bilbilaa qaban guyyaa kiraan itti kaffalamu dura guyyaa 3 fi guyyaa sana SMS argatu.",
+    "reportLink": "Gabaasa qabeenyaan",
+    "reportTitle": "Kan sassaabame fi kan hin kaffalamne",
+    "reportIntro": "Qabeenya tokkoon tokkoon isaaf kiraa ji'a kanaa gaafatame, kan seene fi kan ammallee hin kaffalamne.",
+    "colProperty": "Qabeenya",
+    "colBills": "Nagahee",
+    "colBilled": "Gaafatame",
+    "colCollected": "Sassaabame",
+    "colOutstanding": "Hin kaffalamne",
+    "unpaidBills": "{count, plural, =0 {hundi kaffalameera} other {# hin kaffalamne}}",
+    "total": "Qabeenya hunda",
+    "download": "CSV buusi",
+    "csvHeader": "Qabeenya,Kutaa,Kireeffataa,Guyyaa kaffaltii (G.C.),Kiraa,Kaffalame,Hin kaffalamne",
+    "back": "Gara kiraatti deebi'i",
+    "ownerOnly": "Gabaasa kana kan arguu danda'u abbaa qabeenyaa ykn hoogganaa qofa."
   },
   "settings": {
     "title": "Qindaa'ina",

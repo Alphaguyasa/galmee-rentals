@@ -8,6 +8,7 @@ import { ETHIOPIAN_MONTHS, formatEthiopianDate, parseGregorian, toEthiopian } fr
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { listMonth } from "@/server/dal/rentals";
+import { getSession } from "@/server/dal/session";
 
 function parseMonth(y: string | undefined, m: string | undefined, fallback: { year: number; month: number }) {
   const year = Number(y);
@@ -22,7 +23,8 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
   const now = toEthiopian(parseGregorian(today));
   const current = { year: now.year, month: Math.min(now.month, 12) };
   const { year, month } = parseMonth(y, m, current);
-  const [t, locale, rows] = await Promise.all([getTranslations("rent"), getLocale() as Promise<Locale>, listMonth(year, month)]);
+  const [t, locale, rows, { profile }] = await Promise.all([getTranslations("rent"), getLocale() as Promise<Locale>, listMonth(year, month), getSession()]);
+  const canReport = profile.role === "owner" || profile.role === "manager";
 
   const billed = rows.reduce((sum, r) => sum + r.amount, 0);
   const collected = rows.reduce((sum, r) => sum + r.paid, 0);
@@ -55,6 +57,11 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
         )}
       </nav>
 
+      {canReport ? (
+        <Link href={`/rent/report?y=${year}&m=${month}`} className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
+          {t("reportLink")}
+        </Link>
+      ) : null}
       {rows.length > 0 ? (
         <p className="num">{t("summary", { collected: formatBirr(collected, locale), billed: formatBirr(billed, locale) })}</p>
       ) : (
