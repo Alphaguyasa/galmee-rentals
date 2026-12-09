@@ -89,6 +89,24 @@ export default async function RentReportPage({ searchParams }: { searchParams: P
           </a>
         </>
       )}
+      {profile.role === "owner" ? <ExportAll /> : null}
     </div>
+  );
+}
+
+/** The owner's one-file copy of every record (served by /rent/export-all). */
+async function ExportAll() {
+  const t = await getTranslations("export");
+  return (
+    <section aria-labelledby="export-all" className="grid gap-2 border-t pt-5 md:max-w-md">
+      <h2 id="export-all" className="text-lg font-bold">
+        {t("title")}
+      </h2>
+      <p className="text-muted-foreground">{t("hint")}</p>
+      <a href="/rent/export-all" download className={cn(buttonVariants({ variant: "outline", size: "lg" }), "justify-self-start")}>
+        <Download aria-hidden />
+        {t("button")}
+      </a>
+    </section>
   );
 }
