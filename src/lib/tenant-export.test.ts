@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+import { tenantExportSheets, type TenantExportInput } from "./tenant-export";
+
+const t = (key: string, values?: Record<string, string | number>) => (values ? `${key}(${Object.values(values).join(",")})` : key);
+const table = (rows: Record<string, unknown>[], truncated = false) => ({ rows, truncated });
+
+const data: TenantExportInput = {
+  tenantName: "Test Landlord",
+  staff: table([{ user_id: "u1", full_name: "Mulu" }]),
+  customers: table([{ id: "c1", name: "Hana", phone: "0911000002" }]),
+  properties: table([{ id: "p1", name: "Bole Building", address: null, active: true, created_at: "2026-10-01" }]),
+  units: table([{ id: "u-1", property_id: "p1", label: "A-3", kind: "apartment", monthly_rent: "6000.00", active: true, created_at: "2026-10-01" }]),
+  leases: table([{ id: "l1", unit_id: "u-1", customer_id: "c1", start_on: "2026-10-11", end_on: null, monthly_rent: 6000, due_day: 1, deposit: 12000, advance: 0, status: "active", created_by: "u1", created_at: "2026-10-11" }]),
+  invoices: table([{ id: "i1", lease_id: "l1", eth_year: 2019, eth_month: 3, due_on: "2026-11-10", amount: 6000, paid: 2000, balance: 4000, voided: false, created_at: "2026-11-10" }]),
+  payments: table([{ id: "y1", lease_id: "l1", amount: "2000.00", method: "telebirr", reference: "TX1", created_by: "u1", created_at: "2026-11-12T08:00:00Z", client_ref: "r1" }], true),
+  listings: table([]),
+  requests: table([]),
+};
+
+describe("tenantExportSheets", () => {
+  const sheets = tenantExportSheets(data, t, "2026-12-09T10:00:00Z", 50000);
+  const sheet = (name: string) => sheets.find((s) => s.name === name)!;
+
+  it("starts with About, then one sheet per kind of record", () => {
+    expect(sheets.map((s) => s.name)).toEqual([
+      "sheet.about", "sheet.leases", "sheet.payments", "sheet.invoices", "sheet.units", "sheet.properties", "sheet.listings", "sheet.requests",
+    ]);
+  });
+
+  it("puts renter, property and unit beside every lease, payment and bill", () => {
+    expect(sheet("sheet.leases").rows[1].slice(0, 7)).toEqual(["Hana", "0911000002", "Bole Building", "A-3", "2026-10-11", null, 6000]);
+    expect(sheet("sheet.payments").rows[1].slice(1, 6)).toEqual(["Hana", "Bole Building", "A-3", 2000, "telebirr"]);
+    expect(sheet("sheet.invoices").rows[1].slice(0, 9)).toEqual(["2019-03", "2026-11-10", "Hana", "Bole Building", "A-3", 6000, 2000, 4000, "no"]);
+  });
+
+  it("says in About which sheet stopped at the row cap", () => {
+    const about = sheet("sheet.about").rows;
+    expect(about.find((r) => r[0] === "sheet.payments")).toEqual(["sheet.payments", 1, "about.truncated(50000)"]);
+    expect(about.find((r) => r[0] === "sheet.leases")?.[2]).toBeNull();
+  });
+});

@@ -1,0 +1,87 @@
+import "server-only";
+import { createClient } from "@/lib/supabase/server";
+import { getSession } from "./session";
+
+/** Rows read per request (the API returns at most 1000) and the most read from one table. */
+const PAGE = 1000;
+export const EXPORT_ROW_CAP = 50_000;
+
+type Table =
+  | "profiles"
+  | "customers"
+  | "rn_properties"
+  | "rn_units"
+  | "rn_leases"
+  | "rn_rent_invoices"
+  | "rn_payments"
+  | "rn_listings"
+  | "rn_client_requests";
+
+type Query = {
+  order(column: string): Query;
+  range(from: number, to: number): PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>;
+};
+
+export type ExportTable = { rows: Record<string, unknown>[]; truncated: boolean };
+
+export type TenantExportDTO = {
+  tenantName: string;
+  staff: ExportTable;
+  customers: ExportTable;
+  properties: ExportTable;
+  units: ExportTable;
+  leases: ExportTable;
+  invoices: ExportTable;
+  payments: ExportTable;
+  listings: ExportTable;
+  requests: ExportTable;
+};
+
+export type ExportResult = { ok: true; data: TenantExportDTO } | { ok: false; code: "forbidden" | "generic" };
+
+/**
+ * Everything this landlord or broker has in Galmee, for the owner to keep or take elsewhere.
+ * Row-level security limits every read to the caller's own business; the owner check is
+ * here because the file holds every renter's phone and payments.
+ */
+export async function exportTenantData(): Promise<ExportResult> {
+  const session = await getSession();
+  if (session.profile.role !== "owner") return { ok: false, code: "forbidden" };
+  // Read-only, column lists fixed in this file; a loose builder type covers every table alike.
+  const db = (await createClient()) as unknown as { from(table: Table): { select(columns: string): Query } };
+
+  async function readAll(table: Table, columns: string, order: string): Promise<ExportTable> {
+    // A unique last sort key keeps pages from repeating or skipping rows.
+    const keys = order === "id" || !columns.split(", ").includes("id") ? [order] : [order, "id"];
+    const sorted = (q: Query) => keys.reduce((acc, k) => acc.order(k), q);
+    const rows: Record<string, unknown>[] = [];
+    for (let from = 0; from < EXPORT_ROW_CAP; from += PAGE) {
+      const to = Math.min(from + PAGE, EXPORT_ROW_CAP) - 1;
+      const { data, error } = await sorted(db.from(table).select(columns)).range(from, to);
+      if (error) throw new Error(`export_${table}`);
+      const page = (data ?? []) as unknown as Record<string, unknown>[];
+      rows.push(...page);
+      if (page.length < to - from + 1) return { rows, truncated: false };
+    }
+    // Exactly at the cap: one more read tells whether anything was left out.
+    const { data } = await sorted(db.from(table).select(order)).range(EXPORT_ROW_CAP, EXPORT_ROW_CAP);
+    return { rows, truncated: (data ?? []).length > 0 };
+  }
+
+  try {
+    const [staff, customers, properties, units, leases, invoices, payments, listings, requests] = await Promise.all([
+      readAll("profiles", "user_id, full_name", "user_id"),
+      readAll("customers", "id, name, phone", "id"),
+      readAll("rn_properties", "id, name, address, active, created_at", "created_at"),
+      readAll("rn_units", "id, property_id, label, kind, monthly_rent, active, created_at", "created_at"),
+      readAll("rn_leases", "id, unit_id, customer_id, start_on, end_on, monthly_rent, due_day, deposit, advance, status, created_by, created_at", "created_at"),
+      readAll("rn_rent_invoices", "id, lease_id, eth_year, eth_month, due_on, amount, paid, balance, voided, created_at", "due_on"),
+      readAll("rn_payments", "id, lease_id, amount, method, reference, created_by, created_at, client_ref", "created_at"),
+      readAll("rn_listings", "id, title, kind, deal, area, bedrooms, price, owner_name, owner_phone, status, created_at", "created_at"),
+      readAll("rn_client_requests", "id, client_name, client_phone, deal, kind, area, min_bedrooms, max_price, status, created_at", "created_at"),
+    ]);
+    return { ok: true, data: { tenantName: session.tenant.name, staff, customers, properties, units, leases, invoices, payments, listings, requests } };
+  } catch {
+    return { ok: false, code: "generic" };
+  }
+}
