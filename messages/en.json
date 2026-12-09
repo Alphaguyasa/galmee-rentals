@@ -141,7 +141,8 @@
     "unitLabel": "Door number or name",
     "kind": "Type",
     "monthlyRent": "Monthly rent",
-    "added": "Added."
+    "added": "Added.",
+    "staffLink": "Staff and invites"
   },
   "common": {
     "language": "Language",
@@ -183,7 +184,8 @@
     "error": "Could not create the account. Please try again.",
     "errorPhone": "Enter an Ethiopian phone number, for example 0911 234 567.",
     "errorRequired": "Fill in all three fields.",
-    "businessName": "Business or owner name"
+    "businessName": "Business or owner name",
+    "haveCode": "Joining a landlord or broker as staff? Enter your invite code"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

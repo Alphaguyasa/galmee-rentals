@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ChevronRight, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { addPropertyAction, addUnitAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
@@ -20,6 +22,11 @@ export default async function SettingsPage() {
   return (
     <div className="grid max-w-2xl gap-8">
       <h1 className="text-2xl font-bold">{t("title")}</h1>
+      <Link href="/staff" className="flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 font-semibold md:max-w-md">
+        <Users className="size-5 text-muted-foreground" aria-hidden />
+        <span className="flex-1">{t("staffLink")}</span>
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+      </Link>
 
       <section className="grid gap-3">
         <h2 className="text-lg font-semibold">{t("properties")}</h2>

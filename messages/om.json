@@ -141,7 +141,8 @@
     "unitLabel": "Lakkoofsa ykn maqaa balbalaa",
     "kind": "Gosa",
     "monthlyRent": "Kiraa ji'aa",
-    "added": "Dabalameera."
+    "added": "Dabalameera.",
+    "staffLink": "Hojjettoota fi affeerraa"
   },
   "common": {
     "language": "Afaan",
@@ -183,7 +184,8 @@
     "error": "Herrega uumuun hin dandaʼamne. Maaloo irra deebiʼii yaali.",
     "errorPhone": "Lakkoofsa bilbila Itoophiyaa galchi, fakkeenyaaf 0911 234 567.",
     "errorRequired": "Bakka sadeen hunda guuti.",
-    "businessName": "Maqaa daldalaa ykn abbaa qabeenyaa"
+    "businessName": "Maqaa daldalaa ykn abbaa qabeenyaa",
+    "haveCode": "Akka hojjetaa abbaa manaa ykn daldalaa wajjin makamtuu? Koodii affeerraa keessan galchaa"
   },
   "errors": {
     "generic": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
