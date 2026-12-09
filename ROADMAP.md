@@ -77,8 +77,8 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
 - [ ] Data import from Excel/CSV
 - [ ] Export all tenant data to Excel
-- [ ] Error monitoring hook (Sentry, DSN via env)
-- [ ] README: setup, env vars, deploy steps
+- [x] Error monitoring hook (Sentry, DSN via env)
+- [x] README: setup, env vars, deploy steps
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 

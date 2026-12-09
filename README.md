@@ -37,6 +37,6 @@ npm run build
 
 ## Deploy
 
-Push to `main`; the Vercel project is linked to this repo.
+Push to `main`; the Vercel project is linked to this repo. Environment variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; optional `SENTRY_DSN` (server-only) sends server errors to Sentry.
 
 See `ROADMAP.md` for progress.
