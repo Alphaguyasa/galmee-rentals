@@ -6,9 +6,9 @@ import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { StatusBadge } from "@/components/galmee/status-badge";
-import { endLeaseAction, payAction } from "@/actions/rentals";
+import { endLeaseAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
-import { ClientRef } from "@/components/rentals/client-ref";
+import { PayForm } from "@/components/rentals/pay-form";
 import { BirrField } from "@/components/rentals/birr-field";
 import { Field } from "@/components/rentals/field";
 import { DateField, SelectField } from "@/components/rentals/fields";
@@ -90,13 +90,11 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
       {active || lease.openBalance > 0 ? (
         <section className="grid gap-3 rounded-md border bg-card p-3">
           <h2 className="text-xl font-bold">{t("takeRent")}</h2>
-          <ActionForm action={payAction} submitLabel={t("record")} doneLabel={t("recorded")}>
-            <input type="hidden" name="lease" value={lease.id} />
-            <ClientRef />
+          <PayForm lease={lease.id} submitLabel={t("record")}>
             <BirrField name="amount" label={t("amount")} required defaultValue={String(suggested)} />
             <SelectField name="method" label={t("method")} defaultValue="cash" options={PAY_METHODS.map((m) => ({ value: m, label: tMethods(m) }))} />
             <Field name="reference" label={t("reference")} />
-          </ActionForm>
+          </PayForm>
           {active ? <p className="text-sm text-muted-foreground">{t("advanceNote")}</p> : null}
         </section>
       ) : null}

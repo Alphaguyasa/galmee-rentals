@@ -275,5 +275,10 @@
     "prepaid": "Kiraa dursee kaffalame",
     "payment": "Kaffaltii kiraa",
     "back": "Gara kireeffataatti deebi'i"
+  },
+  "sync": {
+    "queued": "Bilbila kana irratti olkaa'ameera. Yeroo neetworkiin deebi'u ni ergama.",
+    "queuedPayment": "Kaffaltii · {amount}",
+    "queueRefused": "Sarvarichi galmee kana hin fudhanne."
   }
 }

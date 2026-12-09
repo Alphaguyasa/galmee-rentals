@@ -67,14 +67,6 @@ export const startLeaseSchema = z.object({
   clientRef: uuid,
 });
 
-export const paySchema = z.object({
-  lease: uuid,
-  amount: money,
-  method: z.enum(PAY_METHODS),
-  reference: optionalText(80),
-  clientRef: uuid,
-});
-
 export const endLeaseSchema = z.object({ lease: uuid, end: day });
 
 export const listingSchema = z.object({

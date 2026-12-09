@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as rentals from "@/server/dal/rentals";
 import { getSession, getUserId } from "@/server/dal/session";
-import { clientRequestSchema, closeSchema, endLeaseSchema, formToObject, listingSchema, paySchema, propertySchema, startLeaseSchema, unitSchema } from "@/server/validation";
+import { clientRequestSchema, closeSchema, endLeaseSchema, formToObject, listingSchema, propertySchema, startLeaseSchema, unitSchema } from "@/server/validation";
 
 /** `error` is a key in the `errors` message namespace. */
 export type ActionState = { error?: string; done?: boolean } | undefined;
@@ -57,17 +57,6 @@ export async function startLeaseAction(_prev: ActionState, formData: FormData): 
   if (!result.ok) return { error: result.error };
   refreshAll();
   redirect(`/leases/${result.data}`);
-}
-
-export async function payAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
-  const parsed = paySchema.safeParse(formToObject(formData, ["lease", "amount", "method", "reference", "clientRef"]));
-  if (!parsed.success) return { error: "form" };
-  const result = await rentals.pay(parsed.data);
-  if (!result.ok) return { error: result.error };
-  refreshAll();
-  // Straight to the receipt, so it can be printed or shown to the tenant.
-  redirect(`/receipts/${result.data}`);
 }
 
 export async function endLeaseAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

@@ -195,18 +195,6 @@ export async function startLease(input: { unit: string; name: string; phone?: st
   return error ? fail(error) : { ok: true, data };
 }
 
-export async function pay(input: { lease: string; amount: number; method: Enums<"pay_method">; reference?: string; clientRef: string }): Promise<Result<string>> {
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("rn_record_payment", {
-    p_lease: input.lease,
-    p_amount: input.amount,
-    p_method: input.method,
-    p_reference: input.reference ?? "",
-    p_client_ref: input.clientRef,
-  });
-  return error ? fail(error) : { ok: true, data: data as string };
-}
-
 export async function endLease(input: { lease: string; end: string }): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("rn_end_lease", { p_lease: input.lease, p_end: input.end });

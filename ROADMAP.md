@@ -11,7 +11,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M-after: Tier 2 and 3
 
 - [x] Collected vs outstanding report per property + CSV (owner and manager, any Ethiopian month)
-- [ ] Offline queue for `rn_record_payment`
+- [x] Offline queue for `rn_record_payment`
 - [ ] Broker: restrict listing edits to owner/manager + matches screen polish
 - [ ] Owner statement per property (print/PDF)
 - [ ] Deposits ledger on lease (held/returned)
@@ -41,7 +41,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Items and stock: not used by this product (rentals have no stock)
 - [x] Payments and credit: record payment, credit statement
 - [ ] Reports: today / this week / this Ethiopian month; export CSV
-- [ ] Offline queue for the main money action with sync status indicator
+- [x] Offline queue for the main money action with sync status indicator
 
 ## M2: Galmee Rentals features
 
