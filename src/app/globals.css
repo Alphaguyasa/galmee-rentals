@@ -179,6 +179,12 @@
     padding: 2mm;
     max-width: none;
   }
+  .galmee-receipt.statement-a4[data-printing] {
+    width: 190mm;
+    padding: 12mm 10mm;
+    color: #000;
+    background: #fff;
+  }
   .receipt-80 {
     width: 80mm;
     color: #000;

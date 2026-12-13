@@ -126,7 +126,8 @@
     "download": "Download CSV",
     "csvHeader": "Property,Unit,Tenant,Due (Gregorian),Rent,Paid,Owed",
     "back": "Back to rent",
-    "ownerOnly": "Only the owner or a manager can see this report."
+    "ownerOnly": "Only the owner or a manager can see this report.",
+    "ownerStatement": "Owner statement"
   },
   "settings": {
     "title": "Setup",
@@ -349,5 +350,32 @@
       "rows": "Rows",
       "truncated": "Only the first {cap} rows; ask for a full copy"
     }
+  },
+  "statement": {
+    "back": "Back to the rent report",
+    "title": "Owner statement",
+    "empty": "No rent bills in {period} yet.",
+    "property": "Property",
+    "feeLabel": "Agent fee (%)",
+    "show": "Show",
+    "feeHint": "Your fee is taken from what was collected (0 to {max} %). Leave empty for none.",
+    "sheetTitle": "Rent statement: {property}",
+    "period": "Period: {period}",
+    "issued": "Issued {date}",
+    "colUnit": "Unit",
+    "colRenter": "Renter",
+    "colDue": "Due",
+    "colBilled": "Billed",
+    "colCollected": "Collected",
+    "colOutstanding": "Still owed",
+    "total": "Total",
+    "collected": "Collected this month",
+    "fee": "Agent fee ({percent} %)",
+    "net": "To the owner",
+    "note": "Amounts in birr, from the month's rent bills. Money still owed is collected and reported next month.",
+    "signAgent": "Agent",
+    "signOwner": "Owner",
+    "print": "Print or save as PDF",
+    "printHint": "In the print window choose A4, or “Save as PDF” to send the file to the owner."
   }
 }

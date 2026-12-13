@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, Download } from "lucide-react";
+import { ArrowLeft, Download, FileText } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
@@ -79,6 +79,15 @@ export default async function RentReportPage({ searchParams }: { searchParams: P
                       <dd className={cn("num font-semibold", p.outstanding > 0 ? "text-destructive" : "")}>{money(p.outstanding)}</dd>
                     </div>
                   </dl>
+                  {isTotal ? null : (
+                    <Link
+                      href={`/rent/report/statement?y=${year}&m=${month}&p=${encodeURIComponent(p.propertyName)}`}
+                      className="flex h-11 items-center gap-2 justify-self-start text-sm font-semibold text-primary underline underline-offset-4"
+                    >
+                      <FileText className="size-4" aria-hidden />
+                      {t("ownerStatement")}
+                    </Link>
+                  )}
                 </li>
               );
             })}

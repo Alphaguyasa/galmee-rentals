@@ -126,7 +126,8 @@
     "download": "CSV አውርድ",
     "csvHeader": "ንብረት,ክፍል,ተከራይ,የሚከፈልበት (እ.ኤ.አ.),ኪራይ,የተከፈለ,ያልተከፈለ",
     "back": "ወደ ኪራይ ተመለስ",
-    "ownerOnly": "ይህን ሪፖርት ማየት የሚችሉት ባለቤቱ ወይም ሥራ አስኪያጅ ብቻ ናቸው።"
+    "ownerOnly": "ይህን ሪፖርት ማየት የሚችሉት ባለቤቱ ወይም ሥራ አስኪያጅ ብቻ ናቸው።",
+    "ownerStatement": "የባለቤት ሪፖርት"
   },
   "settings": {
     "title": "ቅንብር",
@@ -349,5 +350,32 @@
       "rows": "ረድፎች",
       "truncated": "የመጀመሪያዎቹ {cap} ረድፎች ብቻ፤ ሙሉ ቅጂ ይጠይቁ"
     }
+  },
+  "statement": {
+    "back": "ወደ ኪራይ ሪፖርት ተመለስ",
+    "title": "የባለቤት ሪፖርት",
+    "empty": "በ{period} እስካሁን የኪራይ ሂሳብ የለም።",
+    "property": "ንብረት",
+    "feeLabel": "የደላላ ክፍያ (%)",
+    "show": "አሳይ",
+    "feeHint": "ክፍያዎ ከተሰበሰበው ይቀነሳል (ከ0 እስከ {max} %)። ከሌለ ባዶ ይተዉት።",
+    "sheetTitle": "የኪራይ ሪፖርት፦ {property}",
+    "period": "ጊዜ፦ {period}",
+    "issued": "የተዘጋጀበት {date}",
+    "colUnit": "ክፍል",
+    "colRenter": "ተከራይ",
+    "colDue": "የሚከፈልበት",
+    "colBilled": "የተጠየቀ",
+    "colCollected": "የተሰበሰበ",
+    "colOutstanding": "ቀሪ",
+    "total": "ድምር",
+    "collected": "በዚህ ወር የተሰበሰበ",
+    "fee": "የደላላ ክፍያ ({percent} %)",
+    "net": "ለባለቤቱ",
+    "note": "መጠኖቹ በብር ናቸው፣ ከወሩ የኪራይ ሂሳቦች። ቀሪ ገንዘብ ሲሰበሰብ በሚቀጥለው ወር ይገለጻል።",
+    "signAgent": "ደላላ",
+    "signOwner": "ባለቤት",
+    "print": "አትም ወይም PDF አስቀምጥ",
+    "printHint": "በማተሚያ መስኮቱ A4 ይምረጡ፣ ወይም ፋይሉን ለባለቤቱ ለመላክ “Save as PDF” ይምረጡ።"
   }
 }

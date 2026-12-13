@@ -126,7 +126,8 @@
     "download": "CSV buusi",
     "csvHeader": "Qabeenya,Kutaa,Kireeffataa,Guyyaa kaffaltii (G.C.),Kiraa,Kaffalame,Hin kaffalamne",
     "back": "Gara kiraatti deebi'i",
-    "ownerOnly": "Gabaasa kana kan arguu danda'u abbaa qabeenyaa ykn hoogganaa qofa."
+    "ownerOnly": "Gabaasa kana kan arguu danda'u abbaa qabeenyaa ykn hoogganaa qofa.",
+    "ownerStatement": "Gabaasa abbaa qabeenyaa"
   },
   "settings": {
     "title": "Qindaa'ina",
@@ -349,5 +350,32 @@
       "rows": "Tarreewwan",
       "truncated": "Tarreewwan {cap} jalqabaa qofa; garagalcha guutuu gaafadhaa"
     }
+  },
+  "statement": {
+    "back": "Gara gabaasa kiraatti deebi'i",
+    "title": "Gabaasa abbaa qabeenyaa",
+    "empty": "{period} keessa ammaaf herregni kiraa hin jiru.",
+    "property": "Qabeenya",
+    "feeLabel": "Kaffaltii ejensii (%)",
+    "show": "Agarsiisi",
+    "feeHint": "Kaffaltiin kee kan walitti qabame irraa hir'ifama (0 hanga {max} %). Yoo hin jiraanne duwwaa dhiisi.",
+    "sheetTitle": "Gabaasa kiraa: {property}",
+    "period": "Yeroo: {period}",
+    "issued": "Kan qophaa'e {date}",
+    "colUnit": "Kutaa",
+    "colRenter": "Kireeffataa",
+    "colDue": "Guyyaa kaffaltii",
+    "colBilled": "Kan gaafatame",
+    "colCollected": "Kan walitti qabame",
+    "colOutstanding": "Kan hafe",
+    "total": "Walumaagalaa",
+    "collected": "Ji'a kana kan walitti qabame",
+    "fee": "Kaffaltii ejensii ({percent} %)",
+    "net": "Abbaa qabeenyaaf",
+    "note": "Hangi qarshii birriin, herrega kiraa ji'aa irraa. Maallaqni hafe yeroo walitti qabamu ji'a itti aanu keessatti ibsama.",
+    "signAgent": "Ejensii",
+    "signOwner": "Abbaa qabeenyaa",
+    "print": "Maxxansi ykn PDF kuusi",
+    "printHint": "Foddaa maxxansaa keessatti A4 filadhu, ykn faayilicha abbaa qabeenyaatiif erguuf “Save as PDF” filadhu."
   }
 }
