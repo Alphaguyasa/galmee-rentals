@@ -40,7 +40,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Customers: search by name/phone from the door board, detail with balance on the tenant page
 - [x] Items and stock: not used by this product (rentals have no stock)
 - [x] Payments and credit: record payment, credit statement
-- [ ] Reports: today / this week / this Ethiopian month; export CSV
+- [x] Reports: today / this week / this Ethiopian month (or any days): rent collected, rent bills due, who owes now; export CSV (owners and managers, Rent → Reports)
 - [x] Offline queue for the main money action with sync status indicator
 
 ## M2: Galmee Rentals features

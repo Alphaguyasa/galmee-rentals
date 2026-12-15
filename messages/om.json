@@ -377,5 +377,11 @@
     "signOwner": "Abbaa qabeenyaa",
     "print": "Maxxansi ykn PDF kuusi",
     "printHint": "Foddaa maxxansaa keessatti A4 filadhu, ykn faayilicha abbaa qabeenyaatiif erguuf “Save as PDF” filadhu."
+  },
+  "reports": {
+    "back": "Kiraa",
+    "title": "Gabaasota",
+    "intro": "Kiraa walitti qabame, herrega ga'u fi kan liqeeffate, har'aaf, torban kanaaf, ji'a Itoophiyaa kanaaf ykn guyyoota filatteef; gara CSV baasi.",
+    "link": "Gabaasota guyyaa, torbanii fi ji'aan"
   }
 }

@@ -377,5 +377,11 @@
     "signOwner": "Owner",
     "print": "Print or save as PDF",
     "printHint": "In the print window choose A4, or “Save as PDF” to send the file to the owner."
+  },
+  "reports": {
+    "back": "Rent",
+    "title": "Reports",
+    "intro": "Rent collected, bills due and who owes, for today, this week, this Ethiopian month or any days you pick; export to CSV.",
+    "link": "Reports by day, week and month"
   }
 }
