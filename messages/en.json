@@ -254,7 +254,10 @@
     "deals": {
       "rent": "Rent",
       "sale": "Sale"
-    }
+    },
+    "underBudget": "{amount} under budget",
+    "atBudget": "at the budget",
+    "callOwnerOf": "Call the owner of {title}"
   },
   "seekers": {
     "title": "People looking for a place like this",

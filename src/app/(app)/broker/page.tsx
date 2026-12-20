@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Phone } from "lucide-react";
 import { addClientRequestAction, addListingAction, closeListingAction, closeRequestAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
+import { orderMatches } from "@/lib/broker-matches";
 import { BirrField } from "@/components/rentals/birr-field";
 import { Field } from "@/components/rentals/field";
 import { SelectField } from "@/components/rentals/fields";
@@ -49,11 +50,28 @@ export default async function BrokerPage() {
               ) : null}
               <p className="text-sm font-medium">{r.matches.length > 0 ? t("matches", { count: r.matches.length }) : t("noMatch")}</p>
               {r.matches.length > 0 ? (
-                <ul className="grid gap-1 text-sm">
-                  {r.matches.map((m) => (
-                    <li key={m.id} className="flex items-baseline justify-between gap-3 rounded-md bg-card px-3 py-2">
-                      <span className="min-w-0 truncate">{m.title}</span>
-                      <span className="num shrink-0 font-semibold">{formatBirr(m.price, locale)}</span>
+                <ul className="grid gap-1.5 text-sm">
+                  {orderMatches(r.matches, r).map((m) => (
+                    <li key={m.id} className="grid gap-1 rounded-md border bg-card px-3 py-2">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="min-w-0 font-medium break-words">{m.title}</span>
+                        <span className="num shrink-0 font-semibold">{formatBirr(m.price, locale)}</span>
+                      </div>
+                      <p className="num text-xs text-muted-foreground">
+                        {[m.area, m.bedrooms ? t("bedrooms", { count: m.bedrooms }) : null, m.under > 0 ? t("underBudget", { amount: formatBirr(m.under, locale) }) : t("atBudget")]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                      {m.ownerPhone ? (
+                        <a
+                          href={`tel:${m.ownerPhone}`}
+                          aria-label={t("callOwnerOf", { title: m.title })}
+                          className="num inline-flex min-h-11 w-fit items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+                        >
+                          <Phone aria-hidden className="size-4" />
+                          {m.ownerName ? `${m.ownerName}, ${m.ownerPhone}` : m.ownerPhone}
+                        </a>
+                      ) : null}
                     </li>
                   ))}
                 </ul>

@@ -12,7 +12,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 - [x] Collected vs outstanding report per property + CSV (owner and manager, any Ethiopian month)
 - [x] Offline queue for `rn_record_payment`
-- [ ] Broker: restrict listing edits to owner/manager + matches screen polish
+- [x] Broker: restrict listing edits to owner/manager + matches screen polish (matches ordered by area asked then closest under budget, with area, bedrooms, how far under budget and a call button for the owner)
 - [x] Owner statement per property (print/PDF)
 - [ ] Deposits ledger on lease (held/returned)
 - [x] Staff invite + role gates

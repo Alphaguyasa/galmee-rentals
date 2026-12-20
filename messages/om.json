@@ -254,7 +254,10 @@
     "deals": {
       "rent": "Kiraa",
       "sale": "Gurgurtaa"
-    }
+    },
+    "underBudget": "Baajata irraa {amount} gadi",
+    "atBudget": "baajata wajjin walqixa",
+    "callOwnerOf": "Abbaa {title} bilbilaa"
   },
   "seekers": {
     "title": "Namoota mana akkanaa barbaadan",

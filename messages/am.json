@@ -254,7 +254,10 @@
     "deals": {
       "rent": "ኪራይ",
       "sale": "ሽያጭ"
-    }
+    },
+    "underBudget": "ከበጀቱ {amount} ያነሰ",
+    "atBudget": "በበጀቱ ልክ",
+    "callOwnerOf": "የ{title} ባለቤትን ይደውሉ"
   },
   "seekers": {
     "title": "እንደዚህ ዓይነት ቤት የሚፈልጉ",
