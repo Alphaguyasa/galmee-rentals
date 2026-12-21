@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { listProperties, listUnits, type UnitFilter, type UnitRow } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
 import { searchParam } from "@/server/validation";
+import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 const FILTERS: UnitFilter[] = ["all", "vacant", "late"];
 const DEMO_TENANT = "Galmee Rentals Demo";
@@ -171,6 +172,8 @@ export default async function DoorsPage({ searchParams }: { searchParams: Promis
           ))}
         </div>
       )}
+      {/* On a phone the header has no room: the screen theme sits at the end of home (the side bar has it on wide screens). */}
+      <ThemeSetting className="md:hidden" />
     </div>
   );
 }
