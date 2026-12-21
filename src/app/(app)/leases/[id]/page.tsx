@@ -20,6 +20,8 @@ import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { getLease, type InvoiceRow } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
+import { ShareTextButton } from "@/components/galmee/share-text-button";
+import { balanceShareText } from "@/lib/galmee/balance-share";
 import { PAY_METHODS, uuidParam } from "@/server/validation";
 
 function invoiceState(i: InvoiceRow, today: string) {
@@ -34,7 +36,7 @@ const STATE_ICON: Record<keyof typeof STATE_TONE, LucideIcon> = { paid: CircleCh
 export default async function LeasePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [lease, t, tMethods, locale, { profile }] = await Promise.all([getLease(id), getTranslations("lease"), getTranslations("methods"), getLocale() as Promise<Locale>, getSession()]);
+  const [lease, t, tMethods, locale, { profile, tenant }] = await Promise.all([getLease(id), getTranslations("lease"), getTranslations("methods"), getLocale() as Promise<Locale>, getSession()]);
   if (!lease) notFound();
   const today = addisDay();
   const canManage = profile.role !== "staff";
@@ -63,6 +65,18 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
       ) : (
         <MoneySummaryCard label={t("owes")} figure={formatBirr(lease.openBalance, locale)} />
       )}
+      {lease.openBalance > 0 ? (
+        <ShareTextButton
+          lang={locale}
+          text={balanceShareText({
+            lang: locale,
+            business: tenant.name,
+            name: lease.tenantName,
+            balance: lease.openBalance,
+            entries: lease.payments.map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
+          })}
+        />
+      ) : null}
 
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
         <div>
