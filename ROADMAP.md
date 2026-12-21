@@ -2,6 +2,10 @@
 
 Build order: M-next first, then M-after, then the remaining open items below.
 
+## M-polish: everyday details
+
+- [x] Lease start and end days are picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; an end before the lease start is flagged
+
 ## M-next: Tier 1 close-out
 
 - [ ] Daily schedule calling `rn_generate_invoices` at the start of each Ethiopian month
