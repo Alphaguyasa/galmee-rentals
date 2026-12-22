@@ -146,7 +146,13 @@
     "monthlyRent": "Kiraa ji'aa",
     "added": "Dabalameera.",
     "staffLink": "Hojjettoota fi affeerraa",
-    "importLink": "Galmee kiraa kee Excel irraa galchi"
+    "importLink": "Galmee kiraa kee Excel irraa galchi",
+    "autoTitle": "Halkan hundaa ofumaan",
+    "autoBills": "Biliin kiraa ji'a haaraa halkan walakkaa booda yeroosuma qophaa'a.",
+    "autoReminders": "SMS yaadachiisa kiraa ergi",
+    "autoRemindersHint": "Guyyaa kiraan ga'u dura guyyaa sadii fi guyyuma sana. SMS hundi maallaqa kaffalchiisa; kan ergamu yeroo SMS'n dhaabbata keessaniif banamu dha.",
+    "autoSave": "Olkaa'i",
+    "autoSaved": "Olkaa'ameera."
   },
   "common": {
     "notFoundTitle": "Fuulli hin argamne",
@@ -212,7 +218,12 @@
     "lease_not_found": "Kireen hin argamne.",
     "lease_not_active": "Kireen kun duraan xumurameera.",
     "not_demo_tenant": "Daataan agarsiisaa herrega agarsiisaa qofatti fe'ama.",
-    "already_loaded": "Daataan agarsiisaa duraan fe'ameera."
+    "already_loaded": "Daataan agarsiisaa duraan fe'ameera.",
+    "bad_kind": "Qabsiisni maal akka ta'e filadhu.",
+    "reason_required": "Sababa barreessi.",
+    "more_than_held": "Kun qabsiisa qabdu caala.",
+    "move_not_found": "Sararri kun amma hin jiru. Fuula irra deebi'ii fe'i.",
+    "already_voided": "Sararri kun duraan haqameera."
   },
   "methods": {
     "cash": "Maallaqa",
@@ -296,7 +307,7 @@
   },
   "export": {
     "title": "Waan hundaa garagalcha kuusaa",
-    "hint": "Faayilii Excel tokko waliigaltee, kaffaltii kiraa, bilii ji'aa, kutaa, qabeenya, beeksisaa fi gaaffii maamilaa hunda qabu. Kan buufachuu danda'u abbaa qabeenyaa qofa.",
+    "hint": "Faayilii Excel tokko waliigaltee, kaffaltii kiraa, bilii ji'aa, qabsiisa, kutaa, qabeenya, beeksisaa fi gaaffii maamilaa hunda qabu. Kan buufachuu danda'u abbaa qabeenyaa qofa.",
     "button": "Odeeffannoo hunda buufadhu (Excel)",
     "error": "Faayilii hojjechuun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa.",
     "yes": "Eeyyee",
@@ -309,7 +320,8 @@
       "units": "Kutaalee",
       "properties": "Qabeenya",
       "listings": "Beeksisa",
-      "requests": "Gaaffii maamilaa"
+      "requests": "Gaaffii maamilaa",
+      "deposits": "Qabsiisa"
     },
     "col": {
       "id": "Eenyummaa",
@@ -347,7 +359,11 @@
       "ownerName": "Abbaa qabeenyaa",
       "ownerPhone": "Bilbila abbaa qabeenyaa",
       "client": "Maamila",
-      "maxPrice": "Gatii ol'aanaa (birrii)"
+      "maxPrice": "Gatii ol'aanaa (birrii)",
+      "voidedAt": "Kan haqame",
+      "voidReason": "Sababa haquu",
+      "note": "Yaadannoo",
+      "day": "Guyyaa"
     },
     "about": {
       "field": "Wanta",
@@ -477,5 +493,42 @@
       "noRenter": "Bilbilli ykn guyyaan hanga kaffalame jira, kireeffataan garuu hin jiru.",
       "doorTwice": "Balballi kun faayila keessa yeroo lama jira."
     }
+  },
+  "deposit": {
+    "title": "Qabsiisa",
+    "held": "Amma kan qabame",
+    "toGiveBack": "Kan deebi'uu qabu",
+    "agreed": "Kan kiraa irratti waliigalame: {amount}",
+    "splitHint": "Kireeffataan ammas kiraa {owed} qaba. Qabsiisa keessaa {keep} isaaf yoo hambifame, kan deebi'u {back} dha.",
+    "kinds": {
+      "received": "Kan fudhatame",
+      "returned": "Kan deebi'e",
+      "kept": "Kan hambifame"
+    },
+    "voided": "Haqameera: {reason}",
+    "cancel": "Sararri kun dogoggora",
+    "cancelRow": "Sarara kana haqi",
+    "cancelReason": "Maaliif akka dogoggora ta'e",
+    "slip": "Waraqaa qabsiisaa",
+    "record": "Deebisi, hambisi ykn dabali",
+    "what": "Maaltu ta'e",
+    "amount": "Hanga",
+    "day": "Guyyaa",
+    "note": "Yaadannoo",
+    "keptHint": "Maallaqni hambifamu yaadannoo barbaada, fakkeenyaaf miidhaa ykn ji'oota hin kaffalamne. Kun kiraa hin kaffalamne akka kaffalametti hin lakkaa'u; kaffaltii sanas galmeessi.",
+    "save": "Galmeessi",
+    "slipTitle": "Qabsiisa",
+    "fromTo": "Kan kireeffatan {from} hanga {to}",
+    "from": "Kan kireeffatan {from} irraa kaasee",
+    "renterSignature": "Mallattoo kireeffataa",
+    "landlordSignature": "Mallattoo kireessaa",
+    "print": "Maxxansi",
+    "allTitle": "Qabsiisa qabame",
+    "allHeld": "Maallaqa kireeffattoota keetii",
+    "allCount": "qabsiisa {count}",
+    "allLeft": "Kan gadi lakkisan: deebisi",
+    "allHere": "Kan amma kireeffatan",
+    "allNone": "Qabsiisni qabame hin jiru.",
+    "leftOn": "kan gadi lakkise {date}"
   }
 }

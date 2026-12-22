@@ -8,6 +8,7 @@ import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { endLeaseAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
+import { DepositSection } from "@/components/rentals/deposit-section";
 import { PayForm } from "@/components/rentals/pay-form";
 import { BirrField } from "@/components/rentals/birr-field";
 import { Field } from "@/components/rentals/field";
@@ -18,6 +19,7 @@ import { addisDay } from "@/lib/addis-time";
 import { ETHIOPIAN_MONTHS, formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { listDepositMoves } from "@/server/dal/deposits";
 import { getLease, type InvoiceRow } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
@@ -36,7 +38,7 @@ const STATE_ICON: Record<keyof typeof STATE_TONE, LucideIcon> = { paid: CircleCh
 export default async function LeasePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [lease, t, tMethods, locale, { profile, tenant }] = await Promise.all([getLease(id), getTranslations("lease"), getTranslations("methods"), getLocale() as Promise<Locale>, getSession()]);
+  const [lease, moves, t, tMethods, locale, { profile, tenant }] = await Promise.all([getLease(id), listDepositMoves(id), getTranslations("lease"), getTranslations("methods"), getLocale() as Promise<Locale>, getSession()]);
   if (!lease) notFound();
   const tAd = await getTranslations("ad");
   const today = addisDay();
@@ -46,7 +48,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
   const suggested = lease.overdue > 0 ? lease.overdue : lease.openBalance > 0 ? lease.openBalance : lease.monthlyRent;
 
   return (
-    <div className="grid max-w-2xl gap-6">
+    <div className="grid max-w-2xl grid-cols-1 gap-6">
       <header className="grid gap-1">
         <h1 className="text-[1.5625rem] leading-tight font-bold">{lease.tenantName}</h1>
         <p className="text-muted-foreground">
@@ -102,12 +104,6 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
           <div>
             <dt className="text-sm text-muted-foreground">{t("prepaid")}</dt>
             <dd className="num font-semibold text-warn">{formatBirr(lease.advance, locale)}</dd>
-          </div>
-        ) : null}
-        {lease.deposit > 0 ? (
-          <div>
-            <dt className="text-sm text-muted-foreground">{t("deposit")}</dt>
-            <dd className="num">{formatBirr(lease.deposit, locale)}</dd>
           </div>
         ) : null}
       </dl>
@@ -168,6 +164,8 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
           </ListSheet>
         </section>
       ) : null}
+
+      <DepositSection lease={lease.id} moves={moves} agreed={lease.deposit} owed={lease.openBalance} ended={!active} today={today} locale={locale} canManage={canManage} />
 
       {active && canManage ? (
         <section className="grid gap-3 rounded-md border p-3">

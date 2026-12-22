@@ -37,6 +37,6 @@ npm run build
 
 ## Deploy
 
-Push to `main`; the Vercel project is linked to this repo. Environment variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; optional `SENTRY_DSN` (server-only) sends server errors to Sentry.
+Push to `main`; the Vercel project is linked to this repo. Environment variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; optional `SENTRY_DSN` (server-only) sends server errors to Sentry; optional `GALMEE_PAY_TO` (server-only) is the name and Telebirr number subscriptions are paid to, and while it is unset the subscription page shows no payment steps.
 
 See `ROADMAP.md` for progress.

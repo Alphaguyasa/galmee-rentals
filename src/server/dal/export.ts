@@ -15,7 +15,7 @@ type Table =
   | "rn_rent_invoices"
   | "rn_payments"
   | "rn_listings"
-  | "rn_client_requests";
+  | "rn_client_requests" | "rn_deposit_moves";
 
 type Query = {
   order(column: string): Query;
@@ -35,6 +35,7 @@ export type TenantExportDTO = {
   payments: ExportTable;
   listings: ExportTable;
   requests: ExportTable;
+  deposits: ExportTable;
 };
 
 export type ExportResult = { ok: true; data: TenantExportDTO } | { ok: false; code: "forbidden" | "generic" };
@@ -69,7 +70,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [staff, customers, properties, units, leases, invoices, payments, listings, requests] = await Promise.all([
+    const [staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits] = await Promise.all([
       readAll("profiles", "user_id, full_name", "user_id"),
       readAll("customers", "id, name, phone", "id"),
       readAll("rn_properties", "id, name, address, active, created_at", "created_at"),
@@ -79,8 +80,9 @@ export async function exportTenantData(): Promise<ExportResult> {
       readAll("rn_payments", "id, lease_id, amount, method, reference, created_by, created_at, client_ref", "created_at"),
       readAll("rn_listings", "id, title, kind, deal, area, bedrooms, price, owner_name, owner_phone, status, created_at", "created_at"),
       readAll("rn_client_requests", "id, client_name, client_phone, deal, kind, area, min_bedrooms, max_price, status, created_at", "created_at"),
+      readAll("rn_deposit_moves", "id, lease_id, kind, amount, moved_on, note, created_by, created_at, voided_at, void_reason", "created_at"),
     ]);
-    return { ok: true, data: { tenantName: session.tenant.name, staff, customers, properties, units, leases, invoices, payments, listings, requests } };
+    return { ok: true, data: { tenantName: session.tenant.name, staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits } };
   } catch {
     return { ok: false, code: "generic" };
   }

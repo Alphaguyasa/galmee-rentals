@@ -69,6 +69,12 @@ export const startLeaseSchema = z.object({
 
 export const endLeaseSchema = z.object({ lease: uuid, end: day });
 
+/** One move of a renter's deposit; money kept needs the reason. The database checks the same. */
+export const depositMoveSchema = z
+  .object({ lease: uuid, kind: z.enum(["received", "returned", "kept"]), amount: money, day, note: optionalText(200), clientRef: uuid })
+  .refine((m) => m.kind !== "kept" || (m.note ?? "").length >= 2, { message: "reason_required", path: ["note"] });
+export const voidDepositSchema = z.object({ move: uuid, reason: z.string().trim().min(2).max(200) });
+
 export const listingSchema = z.object({
   title: z.string().trim().min(2).max(120),
   deal: z.enum(DEALS),

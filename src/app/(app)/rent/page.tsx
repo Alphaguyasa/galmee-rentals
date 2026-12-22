@@ -5,6 +5,7 @@ import { ActionForm } from "@/components/rentals/action-form";
 import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { ETHIOPIAN_MONTHS, formatEthiopianDate, parseGregorian, toEthiopian } from "@/lib/ethiopian-date";
+import { cashDayStrings } from "@/lib/galmee/cash-day";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { listMonth } from "@/server/dal/rentals";
@@ -23,7 +24,7 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
   const now = toEthiopian(parseGregorian(today));
   const current = { year: now.year, month: Math.min(now.month, 12) };
   const { year, month } = parseMonth(y, m, current);
-  const [t, tReports, locale, rows, { profile }] = await Promise.all([getTranslations("rent"), getTranslations("reports"), getLocale() as Promise<Locale>, listMonth(year, month), getSession()]);
+  const [t, tReports, tDeposit, locale, rows, { profile }] = await Promise.all([getTranslations("rent"), getTranslations("reports"), getTranslations("deposit"), getLocale() as Promise<Locale>, listMonth(year, month), getSession()]);
   const canReport = profile.role === "owner" || profile.role === "manager";
 
   const billed = rows.reduce((sum, r) => sum + r.amount, 0);
@@ -65,8 +66,18 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
           <Link href="/reports" className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
             {tReports("link")}
           </Link>
+          <Link href="/deposits" prefetch={false} className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
+            {tDeposit("allTitle")}
+          </Link>
+          <Link href="/rent/cash" prefetch={false} className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
+            {cashDayStrings(locale).link}
+          </Link>
         </div>
-      ) : null}
+      ) : (
+        <Link href="/rent/cash" prefetch={false} className="flex h-11 w-fit items-center rounded-md border px-3 text-sm font-semibold">
+          {cashDayStrings(locale).linkMine}
+        </Link>
+      )}
       {rows.length > 0 ? (
         <p className="num">{t("summary", { collected: formatBirr(collected, locale), billed: formatBirr(billed, locale) })}</p>
       ) : (

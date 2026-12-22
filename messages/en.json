@@ -146,7 +146,13 @@
     "monthlyRent": "Monthly rent",
     "added": "Added.",
     "staffLink": "Staff and invites",
-    "importLink": "Bring your rent book in from Excel"
+    "importLink": "Bring your rent book in from Excel",
+    "autoTitle": "Every night by itself",
+    "autoBills": "The new month's rent bills are made shortly after midnight.",
+    "autoReminders": "Send rent reminder SMS",
+    "autoRemindersHint": "Three days before the rent is due and on the day. Each SMS costs money; they go out once SMS is switched on for your business.",
+    "autoSave": "Save",
+    "autoSaved": "Saved."
   },
   "common": {
     "notFoundTitle": "Page not found",
@@ -212,7 +218,12 @@
     "lease_not_found": "Rental not found.",
     "lease_not_active": "This rental has already ended.",
     "not_demo_tenant": "Demo data can only be loaded in the demo account.",
-    "already_loaded": "The demo data is already loaded."
+    "already_loaded": "The demo data is already loaded.",
+    "bad_kind": "Choose what happened to the deposit.",
+    "reason_required": "Write the reason.",
+    "more_than_held": "That is more than the deposit you hold.",
+    "move_not_found": "That row is no longer there. Load the page again.",
+    "already_voided": "That row is already cancelled."
   },
   "methods": {
     "cash": "Cash",
@@ -296,7 +307,7 @@
   },
   "export": {
     "title": "Keep a copy of everything",
-    "hint": "One Excel file with every lease, rent payment, monthly bill, unit, property, listing and client request. Only the owner can download it.",
+    "hint": "One Excel file with every lease, rent payment, monthly bill, deposit, unit, property, listing and client request. Only the owner can download it.",
     "button": "Download all data (Excel)",
     "error": "Could not make the file. Check your connection and try again.",
     "yes": "Yes",
@@ -309,7 +320,8 @@
       "units": "Units",
       "properties": "Properties",
       "listings": "Listings",
-      "requests": "Client requests"
+      "requests": "Client requests",
+      "deposits": "Deposits"
     },
     "col": {
       "id": "ID",
@@ -347,7 +359,11 @@
       "ownerName": "Owner",
       "ownerPhone": "Owner phone",
       "client": "Client",
-      "maxPrice": "Highest price (birr)"
+      "maxPrice": "Highest price (birr)",
+      "voidedAt": "Cancelled at",
+      "voidReason": "Cancel reason",
+      "note": "Note",
+      "day": "Day"
     },
     "about": {
       "field": "Item",
@@ -477,5 +493,42 @@
       "noRenter": "There is a phone or a paid-until day but no renter.",
       "doorTwice": "This door is in the file twice."
     }
+  },
+  "deposit": {
+    "title": "Deposit",
+    "held": "Held now",
+    "toGiveBack": "Still to give back",
+    "agreed": "Agreed in the rental: {amount}",
+    "splitHint": "The renter still owes {owed} rent. Keeping {keep} of the deposit for it leaves {back} to give back.",
+    "kinds": {
+      "received": "Received",
+      "returned": "Given back",
+      "kept": "Kept"
+    },
+    "voided": "Cancelled: {reason}",
+    "cancel": "This row is wrong",
+    "cancelRow": "Cancel this row",
+    "cancelReason": "Why it is wrong",
+    "slip": "Deposit paper",
+    "record": "Give back, keep or add",
+    "what": "What happened",
+    "amount": "Amount",
+    "day": "Day",
+    "note": "Note",
+    "keptHint": "Money you keep needs a note, for example the damage or the unpaid months. Rent the renter owes is not marked paid by this: record that payment too.",
+    "save": "Record",
+    "slipTitle": "Deposit",
+    "fromTo": "Rented from {from} to {to}",
+    "from": "Rented since {from}",
+    "renterSignature": "Renter's signature",
+    "landlordSignature": "Landlord's signature",
+    "print": "Print",
+    "allTitle": "Deposits held",
+    "allHeld": "Belongs to your renters",
+    "allCount": "{count, plural, one {# deposit} other {# deposits}}",
+    "allLeft": "Already left: give back",
+    "allHere": "Renting now",
+    "allNone": "You hold no deposits.",
+    "leftOn": "left {date}"
   }
 }

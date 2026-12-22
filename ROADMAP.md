@@ -11,7 +11,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 ## M-next: Tier 1 close-out
 
-- [ ] Daily schedule calling `rn_generate_invoices` at the start of each Ethiopian month
+- [x] Daily schedule that makes the bills of a new Ethiopian month (every night at 00:05)
 - [ ] Rent receipt layout + print/Telegram (58/80 mm print and reprint are in, numbered RENT-000001 per landlord; Telegram copy still to do)
 - [x] Reminder SMS rows: 3-days-before + due-date generator ("Send rent reminders now" on the rent screen; the daily run joins the billing schedule)
 
@@ -21,7 +21,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Offline queue for `rn_record_payment`
 - [x] Broker: restrict listing edits to owner/manager + matches screen polish (matches ordered by area asked then closest under budget, with area, bedrooms, how far under budget and a call button for the owner)
 - [x] Owner statement per property (print/PDF)
-- [ ] Deposits ledger on lease (held/returned)
+- [x] Deposits ledger on lease: received, given back, kept with a reason, wrong rows cancelled; a paper to sign, all deposits held with renters who left first, and the full export
 - [x] Staff invite + role gates
 
 ## Scope limits
@@ -64,7 +64,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Migration: rn_leases
 - [x] Migration: rn_rent_invoices
 - [x] Migration: rn_listings
-- [ ] Auto-generate rent invoices at the start of each Ethiopian month (generator and a "Bill this month" button are in; a daily schedule still needs the database scheduler turned on)
+- [x] Auto-generate rent invoices at the start of each Ethiopian month (nightly schedule; the "Bill this month" button stays)
 - [x] Overdue calculation
 
 ## M3: Notifications
@@ -100,3 +100,9 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, payments that cannot be edited, rent payments without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-money: money at the desk
+
+- [x] Rent reminder SMS every night, switched on in Setup (queued; they leave once the SMS sender has its key)
+- [x] Cash of the day: rent taken in by method and by person, with signature lines on paper; staff see only their own
+- [x] Subscription page for owner and manager, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
