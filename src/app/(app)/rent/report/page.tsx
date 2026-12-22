@@ -112,7 +112,7 @@ async function ExportAll() {
         {t("title")}
       </h2>
       <p className="text-muted-foreground">{t("hint")}</p>
-      <a href="/rent/export-all" download className={cn(buttonVariants({ variant: "outline", size: "lg" }), "justify-self-start")}>
+      <a href="/rent/export-all" download className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-self-start py-2 whitespace-normal")}>
         <Download aria-hidden />
         {t("button")}
       </a>
