@@ -8,6 +8,8 @@ import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { endLeaseAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
+import { voidChargeAction } from "@/actions/corrections";
+import { RentAndBills } from "@/components/rentals/rent-and-bills";
 import { DepositSection } from "@/components/rentals/deposit-section";
 import { PayForm } from "@/components/rentals/pay-form";
 import { RenterEdit } from "@/components/rentals/renter-edit";
@@ -17,9 +19,10 @@ import { DateField, SelectField } from "@/components/rentals/fields";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
-import { ETHIOPIAN_MONTHS, formatEthiopianDate } from "@/lib/ethiopian-date";
+import { ETHIOPIAN_MONTHS, formatEthiopianDate, parseGregorian, toEthiopian } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { getCorrections } from "@/server/dal/corrections";
 import { listDepositMoves } from "@/server/dal/deposits";
 import { getLease, type InvoiceRow } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
@@ -39,7 +42,7 @@ const STATE_ICON: Record<keyof typeof STATE_TONE, LucideIcon> = { paid: CircleCh
 export default async function LeasePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [lease, moves, t, tMethods, locale, { profile, tenant }] = await Promise.all([getLease(id), listDepositMoves(id), getTranslations("lease"), getTranslations("methods"), getLocale() as Promise<Locale>, getSession()]);
+  const [lease, moves, fixes, tFix, t, tMethods, locale, { profile, tenant }] = await Promise.all([getLease(id), listDepositMoves(id), getCorrections(id), getTranslations("corrections"), getTranslations("lease"), getTranslations("methods"), getLocale() as Promise<Locale>, getSession()]);
   if (!lease) notFound();
   const tAd = await getTranslations("ad");
   const today = addisDay();
@@ -88,7 +91,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
             business: tenant.name,
             name: lease.tenantName,
             balance: lease.openBalance,
-            entries: lease.payments.map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
+            entries: lease.payments.filter((p) => !fixes?.cancelled.has(p.id)).map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
           })}
         />
       ) : null}
@@ -133,8 +136,13 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
               return (
                 <ListRow
                   key={i.id}
-                  title={`${months[i.ethMonth - 1]} ${i.ethYear}`}
-                  sub={<span className="num">{t("dueOn", { date: formatEthiopianDate(i.dueOn, locale, { withEra: false }) })}</span>}
+                  title={i.kind === "rent" ? `${months[i.ethMonth - 1]} ${i.ethYear}` : tFix(`kinds.${i.kind}`)}
+                  sub={
+                    <>
+                      <span className="num">{t("dueOn", { date: formatEthiopianDate(i.dueOn, locale, { withEra: false }) })}</span>
+                      {i.note ? <span className="block break-words">{i.note}</span> : null}
+                    </>
+                  }
                   right={
                     <>
                       <span className="num font-semibold">{formatBirr(i.amount, locale)}</span>
@@ -148,7 +156,24 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
             })}
           </ListSheet>
         )}
+        {canManage && fixes
+          ? lease.invoices
+              .filter((i) => i.kind !== "rent" && i.paid === 0)
+              .map((i) => (
+                <details key={i.id} className="rounded-md border bg-card p-3">
+                  <summary className="num cursor-pointer text-sm font-semibold">{tFix("billVoid", { kind: tFix(`kinds.${i.kind}`), amount: formatBirr(i.amount, locale) })}</summary>
+                  <ActionForm action={voidChargeAction} submitLabel={tFix("billVoidYes")} variant="destructive" className="mt-3 grid gap-3">
+                    <input type="hidden" name="invoice" value={i.id} />
+                    <Field id={`void-${i.id}`} name="reason" label={tFix("why")} required />
+                  </ActionForm>
+                </details>
+              ))
+          : null}
       </section>
+
+      {fixes ? (
+        <RentAndBills lease={lease.id} rent={lease.monthlyRent} fixes={fixes} now={toEthiopian(parseGregorian(today))} today={today} locale={locale} active={active} canManage={canManage} />
+      ) : null}
 
       {lease.payments.length > 0 ? (
         <section className="grid gap-2">
@@ -159,8 +184,13 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
                 key={p.id}
                 href={`/receipts/${p.id}`}
                 title={<span className="num">{formatEthiopianDate(p.createdAt, locale, { withEra: false })}</span>}
-                sub={`${tMethods(p.method)}${p.reference ? `, ${p.reference}` : ""}`}
-                right={<span className="num font-semibold text-money-in">{formatBirr(p.amount, locale)}</span>}
+                sub={
+                  <>
+                    {`${tMethods(p.method)}${p.reference ? `, ${p.reference}` : ""}`}
+                    {fixes?.cancelled.has(p.id) ? <span className="font-semibold text-destructive">{tFix("cancelled")}</span> : null}
+                  </>
+                }
+                right={<span className={cn("num font-semibold", fixes?.cancelled.has(p.id) ? "line-through" : "text-money-in")}>{formatBirr(p.amount, locale)}</span>}
               />
             ))}
           </ListSheet>

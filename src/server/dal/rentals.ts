@@ -1,9 +1,11 @@
 import "server-only";
+import { billKind, type BillKind } from "@/lib/corrections";
 import { rentalErrorKey } from "@/lib/rental-errors";
 import { phoneForms, phoneSearch } from "@/lib/phone";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import type { Enums } from "@/lib/database.types";
+import { billKinds } from "./corrections";
 import { getSession } from "./session";
 import { parseSnapshot, type StoredRentPayment } from "@/lib/rent-receipt";
 
@@ -133,7 +135,7 @@ export async function listLate(): Promise<LateRow[]> {
   }));
 }
 
-export type InvoiceRow = { id: string; ethYear: number; ethMonth: number; dueOn: string; amount: number; paid: number; balance: number };
+export type InvoiceRow = { id: string; kind: BillKind; note: string | null; ethYear: number; ethMonth: number; dueOn: string; amount: number; paid: number; balance: number };
 
 export type LeaseCard = {
   id: string;
@@ -159,7 +161,7 @@ export type LeaseCard = {
 
 export async function getLease(id: string): Promise<LeaseCard | null> {
   const supabase = await createClient();
-  const [board, invoices, payments] = await Promise.all([
+  const [board, invoices, payments, kinds] = await Promise.all([
     supabase
       .from("rn_lease_board")
       .select("id, tenant_name, tenant_phone, property_name, unit_id, unit_label, status, start_on, end_on, monthly_rent, due_day, deposit, advance, open_balance, overdue, next_due_on")
@@ -167,6 +169,7 @@ export async function getLease(id: string): Promise<LeaseCard | null> {
       .maybeSingle(),
     supabase.from("rn_rent_invoices").select("id, eth_year, eth_month, due_on, amount, paid, balance").eq("lease_id", id).eq("voided", false).order("due_on", { ascending: false }).limit(60),
     supabase.from("rn_payments").select("id, amount, method, reference, created_at").eq("lease_id", id).order("created_at", { ascending: false }).limit(60),
+    billKinds({ lease: id }),
   ]);
   if (board.error) throw board.error;
   if (invoices.error) throw invoices.error;
@@ -191,7 +194,7 @@ export async function getLease(id: string): Promise<LeaseCard | null> {
     openBalance: n(l.open_balance),
     overdue: n(l.overdue),
     nextDueOn: l.next_due_on,
-    invoices: invoices.data.map((i) => ({ id: i.id, ethYear: i.eth_year, ethMonth: i.eth_month, dueOn: i.due_on, amount: i.amount, paid: i.paid, balance: n(i.balance) })),
+    invoices: invoices.data.map((i) => ({ id: i.id, kind: billKind(kinds.get(i.id)?.kind), note: kinds.get(i.id)?.note ?? null, ethYear: i.eth_year, ethMonth: i.eth_month, dueOn: i.due_on, amount: i.amount, paid: i.paid, balance: n(i.balance) })),
     payments: payments.data.map((p) => ({ id: p.id, amount: p.amount, method: p.method, reference: p.reference, createdAt: p.created_at })),
   };
 }
@@ -288,12 +291,12 @@ export async function generateInvoices(): Promise<Result<number>> {
   return error ? fail(error) : { ok: true, data };
 }
 
-export type MonthRow = { id: string; leaseId: string; dueOn: string; amount: number; paid: number; balance: number; tenantName: string; unitLabel: string; propertyName: string };
+export type MonthRow = { id: string; kind: BillKind; leaseId: string; dueOn: string; amount: number; paid: number; balance: number; tenantName: string; unitLabel: string; propertyName: string };
 
 export async function listMonth(year: number, month: number): Promise<MonthRow[]> {
   const supabase = await createClient();
   // The month's totals are added up from these rows, so every bill has to be read.
-  const { rows } = await readPages(
+  const [{ rows }, kinds] = await Promise.all([readPages(
     (from, to) =>
       supabase
         .from("rn_invoice_board")
@@ -305,9 +308,10 @@ export async function listMonth(year: number, month: number): Promise<MonthRow[]
         .order("id")
         .range(from, to),
     20_000,
-  );
+  ), billKinds({ year, month })]);
   return rows.map((i) => ({
     id: i.id!,
+    kind: billKind(kinds.get(i.id!)?.kind),
     leaseId: i.lease_id!,
     dueOn: i.due_on!,
     amount: n(i.amount),

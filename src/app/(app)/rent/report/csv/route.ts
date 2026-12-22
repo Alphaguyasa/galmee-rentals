@@ -13,8 +13,8 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const now = toEthiopian(parseGregorian(addisDay()));
   const { year, month } = parseEthMonth(url.searchParams.get("y"), url.searchParams.get("m"), { year: now.year, month: Math.min(now.month, 12) });
-  const [rows, t] = await Promise.all([listMonth(year, month), getTranslations("rent")]);
-  const csv = billsCsv(rows, t("csvHeader").split(","));
+  const [rows, t, tFix] = await Promise.all([listMonth(year, month), getTranslations("rent"), getTranslations("corrections")]);
+  const csv = billsCsv(rows.map((r) => ({ ...r, what: tFix(`kinds.${r.kind}`) })), t("csvHeader").split(","));
   return new Response(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",

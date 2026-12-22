@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { canCorrect, listCancellations } from "./corrections";
 import { getSession } from "./session";
 
 /** Rows read per request (the API returns at most 1000) and the most read from one table. */
@@ -82,6 +83,19 @@ export async function exportTenantData(): Promise<ExportResult> {
       readAll("rn_client_requests", "id, client_name, client_phone, deal, kind, area, min_bedrooms, max_price, status, created_at", "created_at"),
       readAll("rn_deposit_moves", "id, lease_id, kind, amount, moved_on, note, created_by, created_at, voided_at, void_reason", "created_at"),
     ]);
+    // Bills beside the rent say what they are, and a cancelled payment why.
+    const more = await canCorrect();
+    const [kinds, cancelled] = await Promise.all([
+      more ? readAll("rn_rent_invoices", "id, kind, note, void_reason", "id") : null,
+      listCancellations("2000-01-01T00:00:00Z", new Date(Date.now() + 86_400_000).toISOString()),
+    ]);
+    const kindOf = new Map((kinds?.rows ?? []).map((k) => [String(k.id), k]));
+    for (const i of invoices.rows) Object.assign(i, kindOf.get(String(i.id)) ?? { kind: "rent" });
+    const gone = new Map(cancelled.rows.map((c) => [c.paymentId, c]));
+    for (const p of payments.rows) {
+      const c = gone.get(String(p.id));
+      if (c) Object.assign(p, { cancelled_at: c.at, cancel_reason: c.reason });
+    }
     return { ok: true, data: { tenantName: session.tenant.name, staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits } };
   } catch {
     return { ok: false, code: "generic" };

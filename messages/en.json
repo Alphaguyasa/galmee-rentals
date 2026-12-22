@@ -131,7 +131,7 @@
     "unpaidBills": "{count, plural, =0 {all paid} one {# bill not paid} other {# bills not paid}}",
     "total": "All properties",
     "download": "Download CSV",
-    "csvHeader": "Property,Unit,Tenant,Due (Gregorian),Rent,Paid,Owed",
+    "csvHeader": "Property,Unit,Tenant,Due (Gregorian),Rent,Paid,Owed,Bill",
     "back": "Back to rent",
     "ownerOnly": "Only the owner or a manager can see this report.",
     "ownerStatement": "Owner statement"
@@ -238,7 +238,13 @@
     "phone_taken": "Another renter already has this phone number.",
     "door_rented": "Someone rents this door. End that rental first.",
     "offline": "No connection, so nothing was saved. Try again when it is back.",
-    "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
+    "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
+    "bad_month": "Choose this month or one of the next two years.",
+    "month_paid": "More than the new rent was already paid for this month. Start with next month.",
+    "charge_not_found": "That bill was not found.",
+    "charge_paid": "Something was already paid on this bill. Cancel that payment first.",
+    "payment_not_found": "That payment was not found.",
+    "charge_note": "Say what the bill is for."
   },
   "methods": {
     "cash": "Cash",
@@ -545,5 +551,43 @@
     "allHere": "Renting now",
     "allNone": "You hold no deposits.",
     "leftOn": "left {date}"
+  },
+  "corrections": {
+    "title": "Rent and bills",
+    "saved": "Saved.",
+    "why": "Why?",
+    "other": "Another reason",
+    "write": "Write the reason",
+    "cancelled": "Cancelled",
+    "kinds": {
+      "rent": "Rent",
+      "water": "Water",
+      "electricity": "Electricity",
+      "other": "Other bill"
+    },
+    "rentFirst": "At first: {amount} a month",
+    "rentFrom": "From {month}: {amount} a month",
+    "rentOpen": "Change the rent",
+    "rentHint": "Bills of earlier months stay as they are. To take back a change that has not started, set the old rent for the same month.",
+    "rentNew": "New rent a month",
+    "rentMonth": "From which month",
+    "rentSave": "Save the new rent",
+    "billOpen": "Add a water, electricity or other bill",
+    "billHint": "It is owed like rent: payments cover the oldest bill first, and it counts as late after its day.",
+    "billKind": "What for",
+    "billAmount": "Amount",
+    "billDue": "To be paid by",
+    "billNote": "Note, for example the meter reading",
+    "billSave": "Add the bill",
+    "billVoid": "Take back: {kind}, {amount}",
+    "billVoidYes": "Take the bill back",
+    "paymentOpen": "Recorded by mistake?",
+    "paymentExplain": "The payment stays with a cancelled mark. The renter owes {amount} more again, or has that much less prepaid, and today's money goes down by it. This cannot be undone; record the right payment after it.",
+    "paymentYes": "Cancel this payment",
+    "cancelReasons": {
+      "wrongRenter": "Wrong renter",
+      "wrongAmount": "Wrong amount",
+      "twice": "Recorded twice"
+    }
   }
 }

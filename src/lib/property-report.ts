@@ -3,6 +3,8 @@
  * Money is added in cents so sums never drift.
  */
 export type BillRow = { propertyName: string; amount: number; paid: number; balance: number; tenantName: string; unitLabel: string; dueOn: string };
+/** A bill with what it is for, in the reader's language, as the last column of the CSV. */
+export type NamedBill = BillRow & { what: string };
 
 export type PropertyTotals = { propertyName: string; bills: number; billed: number; collected: number; outstanding: number; unpaidBills: number };
 
@@ -43,7 +45,7 @@ export function csvField(value: string | number): string {
 }
 
 /** The month's bills as CSV, one row per bill, with a header row. Starts with a BOM so Excel reads Amharic. */
-export function billsCsv(rows: BillRow[], header: string[]): string {
-  const lines = [header, ...rows.map((r) => [r.propertyName, r.unitLabel, r.tenantName, r.dueOn, r.amount.toFixed(2), r.paid.toFixed(2), Math.max(r.balance, 0).toFixed(2)])];
+export function billsCsv(rows: NamedBill[], header: string[]): string {
+  const lines = [header, ...rows.map((r) => [r.propertyName, r.unitLabel, r.tenantName, r.dueOn, r.amount.toFixed(2), r.paid.toFixed(2), Math.max(r.balance, 0).toFixed(2), r.what])];
   return "﻿" + lines.map((l) => l.map(csvField).join(",")).join("\r\n") + "\r\n";
 }

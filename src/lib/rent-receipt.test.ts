@@ -4,6 +4,7 @@ import { parseSnapshot, rentReceiptData, type StoredRentPayment } from "./rent-r
 
 const labels = {
   rentFor: (m: string) => `Rent: ${m}`,
+  billFor: (k: string, m: string) => `${k}: ${m}`,
   prepaid: "Prepaid rent",
   payment: "Rent payment",
   door: (d: string) => `Door ${d}`,
@@ -63,5 +64,13 @@ describe("parseSnapshot", () => {
     expect(parseSnapshot(null)).toBeNull();
     expect(parseSnapshot({ months: "x" })).toBeNull();
     expect(parseSnapshot({ months: [{ y: 2018, m: 99, amount: 1 }] })?.months).toEqual([]);
+  });
+});
+
+describe("bills beside the rent on a receipt", () => {
+  it("names water and electricity, and reads an old receipt as rent", () => {
+    const snapshot = parseSnapshot({ months: [{ y: 2019, m: 4, amount: 3000 }, { y: 2019, m: 4, amount: 350, k: "electricity" }, { y: 2019, m: 5, amount: 1000, k: "rent" }], advance: 0, balance_after: 0 });
+    const d = rentReceiptData({ ...base, snapshot }, { name: "X" }, "en", labels);
+    expect(d.lines.map((l) => l.name)).toEqual([labels.rentFor("Tahsas 2019"), "electricity: Tahsas 2019", labels.rentFor("Tir 2019")]);
   });
 });

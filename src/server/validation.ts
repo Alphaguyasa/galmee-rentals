@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CHARGE_KINDS } from "@/lib/corrections";
 
 export const MIN_PASSWORD = 10;
 
@@ -70,6 +71,15 @@ export const startLeaseSchema = z.object({
   deposit: z.union([z.literal(""), z.coerce.number().min(0).max(100_000_000)]).transform((v) => (v === "" ? 0 : v)),
   clientRef: uuid,
 });
+
+const reason = z.string().trim().min(3).max(200);
+export const cancelPaymentSchema = z.object({ payment: uuid, reason });
+export const rentChangeSchema = z.object({ lease: uuid, rent: money, from: z.string().regex(/^\d{4}-([1-9]|1[0-2])$/) });
+/** A bill beside the rent; "other" has to say what it is for. The database checks the same. */
+export const chargeSchema = z
+  .object({ lease: uuid, kind: z.enum(CHARGE_KINDS), amount: money, due: day, note: optionalText(200), clientRef: uuid })
+  .refine((c) => c.kind !== "other" || (c.note ?? "").length >= 2, { message: "charge_note", path: ["note"] });
+export const voidChargeSchema = z.object({ invoice: uuid, reason: z.string().trim().min(2).max(200) });
 
 export const endLeaseSchema = z.object({ lease: uuid, end: day });
 

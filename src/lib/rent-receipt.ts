@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import { billKind, type BillKind } from "@/lib/corrections";
 import { ETHIOPIAN_MONTHS, formatEthiopianDate } from "@/lib/ethiopian-date";
 import type { ReceiptData } from "@/lib/galmee/receipt";
 
@@ -12,12 +13,14 @@ export type StoredRentPayment = {
   tenantName: string;
   tenantPhone: string | null;
   door: string;
-  snapshot: { months: { y: number; m: number; amount: number }[]; advance: number; balanceAfter: number } | null;
+  snapshot: { months: { y: number; m: number; amount: number; /** Set when it is not rent. */ kind?: BillKind }[]; advance: number; balanceAfter: number } | null;
 };
 
 export type RentReceiptLabels = {
   /** "Rent {month}" with the month name already in place, e.g. "Rent: Tikimt 2018". */
   rentFor: (month: string) => string;
+  /** The same for water, electricity or another bill. */
+  billFor: (kind: BillKind, month: string) => string;
   prepaid: string;
   /** Single line for payments taken before snapshots existed. */
   payment: string;
@@ -30,9 +33,9 @@ export function parseSnapshot(raw: unknown): StoredRentPayment["snapshot"] {
   const r = raw as { months?: unknown; advance?: unknown; balance_after?: unknown };
   if (!Array.isArray(r.months)) return null;
   const months = r.months
-    .map((m) => m as { y?: unknown; m?: unknown; amount?: unknown })
+    .map((m) => m as { y?: unknown; m?: unknown; amount?: unknown; k?: unknown })
     .filter((m) => Number.isInteger(m.y) && Number.isInteger(m.m) && Number(m.m) >= 1 && Number(m.m) <= 13)
-    .map((m) => ({ y: Number(m.y), m: Number(m.m), amount: Number(m.amount) || 0 }));
+    .map((m) => ({ y: Number(m.y), m: Number(m.m), amount: Number(m.amount) || 0, ...(billKind(m.k) === "rent" ? {} : { kind: billKind(m.k) }) }));
   return { months, advance: Number(r.advance) || 0, balanceAfter: Number(r.balance_after) || 0 };
 }
 
@@ -47,7 +50,8 @@ export function rentReceiptData(
   const lines: ReceiptData["lines"] = [];
   if (p.snapshot) {
     for (const m of p.snapshot.months) {
-      lines.push({ name: labels.rentFor(`${ETHIOPIAN_MONTHS[locale][m.m - 1]} ${m.y}`), total: m.amount });
+      const month = `${ETHIOPIAN_MONTHS[locale][m.m - 1]} ${m.y}`;
+      lines.push({ name: m.kind ? labels.billFor(m.kind, month) : labels.rentFor(month), total: m.amount });
     }
     if (p.snapshot.advance > 0) lines.push({ name: labels.prepaid, total: p.snapshot.advance });
   }

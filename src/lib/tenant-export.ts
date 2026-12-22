@@ -73,10 +73,10 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
       key: "payments",
       table: data.payments,
       rows: [
-        head("created", "renter", "property", "unit", "amount", "method", "reference", "recordedBy", "id", "clientRef"),
+        head("created", "renter", "property", "unit", "amount", "method", "reference", "recordedBy", "voidedAt", "voidReason", "id", "clientRef"),
         ...data.payments.rows.map((r) => [
           text(r.created_at), renter(r.lease_id), leaseProperty(r.lease_id), leaseUnit(r.lease_id), money(r.amount), text(r.method), text(r.reference),
-          person(r.created_by), text(r.id), text(r.client_ref),
+          person(r.created_by), text(r.cancelled_at), text(r.cancel_reason), text(r.id), text(r.client_ref),
         ]),
       ],
     },
@@ -84,10 +84,10 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
       key: "invoices",
       table: data.invoices,
       rows: [
-        head("ethMonth", "dueOn", "renter", "property", "unit", "amount", "paid", "balance", "voided", "id"),
+        head("ethMonth", "dueOn", "renter", "property", "unit", "amount", "paid", "balance", "voided", "kind", "note", "voidReason", "id"),
         ...data.invoices.rows.map((r) => [
           r.eth_year && r.eth_month ? `${r.eth_year}-${String(r.eth_month).padStart(2, "0")}` : null, text(r.due_on), renter(r.lease_id),
-          leaseProperty(r.lease_id), leaseUnit(r.lease_id), money(r.amount), money(r.paid), money(r.balance), yesNo(r.voided), text(r.id),
+          leaseProperty(r.lease_id), leaseUnit(r.lease_id), money(r.amount), money(r.paid), money(r.balance), yesNo(r.voided), text(r.kind ?? "rent"), text(r.note), text(r.void_reason), text(r.id),
         ]),
       ],
     },

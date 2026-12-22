@@ -29,7 +29,8 @@ export default async function OwnerStatementPage({ searchParams }: { searchParam
   const properties = statementProperties(rows);
   const property = typeof sp.p === "string" && properties.includes(sp.p) ? sp.p : properties[0];
   const feePercent = parseFeePercent(sp.fee);
-  const statement = property ? ownerStatement(rows, property, feePercent) : null;
+  // Water, electricity and other bills are not the owner's rent, and carry no agent fee.
+  const statement = property ? ownerStatement(rows.filter((r) => r.kind === "rent"), property, feePercent) : null;
   const money = (n: number) => formatBirr(n, locale);
   const period = `${ETHIOPIAN_MONTHS[locale][month - 1]} ${year}`;
   const today = addisDay();

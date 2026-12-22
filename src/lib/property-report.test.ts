@@ -28,8 +28,8 @@ describe("csv", () => {
     expect(csvField(12)).toBe("12");
   });
   it("writes a BOM, a header and one line per bill", () => {
-    const csv = billsCsv([row("ቦሌ", 5000, 1000)], ["Property", "Unit", "Tenant", "Due", "Rent", "Paid", "Owed"]);
-    expect(csv.startsWith("﻿Property,Unit,Tenant,Due,Rent,Paid,Owed\r\n")).toBe(true);
-    expect(csv).toContain("ቦሌ,U,T,2026-12-10,5000.00,1000.00,4000.00\r\n");
+    const csv = billsCsv([{ ...row("ቦሌ", 5000, 1000), what: "Rent" }], ["Property", "Unit", "Tenant", "Due", "Rent", "Paid", "Owed", "Bill"]);
+    expect(csv.startsWith("﻿Property,Unit,Tenant,Due,Rent,Paid,Owed,Bill\r\n")).toBe(true);
+    expect(csv).toContain("ቦሌ,U,T,2026-12-10,5000.00,1000.00,4000.00,Rent\r\n");
   });
 });

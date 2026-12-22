@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import { RentalsReportsView } from "@/components/rentals/reports-view";
 import { addisDay } from "@/lib/galmee/eth-calendar";
+import { canCorrect } from "@/server/dal/corrections";
 import { getSession } from "@/server/dal/session";
 
 /** Owners and managers: rent collected, bills due and who owes, for today, this week, this Ethiopian month or any days. */
@@ -21,7 +22,7 @@ export default async function ReportsPage() {
         <h1 className="text-2xl font-bold">{t("title")}</h1>
         <p className="text-muted-foreground">{t("intro")}</p>
       </div>
-      <RentalsReportsView lang={locale} today={addisDay()} />
+      <RentalsReportsView lang={locale} today={addisDay()} hasCancellations={await canCorrect()} />
     </div>
   );
 }

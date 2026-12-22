@@ -24,7 +24,7 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
   const now = toEthiopian(parseGregorian(today));
   const current = { year: now.year, month: Math.min(now.month, 12) };
   const { year, month } = parseMonth(y, m, current);
-  const [t, tReports, tDeposit, locale, rows, { profile }] = await Promise.all([getTranslations("rent"), getTranslations("reports"), getTranslations("deposit"), getLocale() as Promise<Locale>, listMonth(year, month), getSession()]);
+  const [t, tFix, tReports, tDeposit, locale, rows, { profile }] = await Promise.all([getTranslations("rent"), getTranslations("corrections"), getTranslations("reports"), getTranslations("deposit"), getLocale() as Promise<Locale>, listMonth(year, month), getSession()]);
   const canReport = profile.role === "owner" || profile.role === "manager";
 
   const billed = rows.reduce((sum, r) => sum + r.amount, 0);
@@ -94,7 +94,7 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{r.tenantName}</span>
                     <span className="block truncate text-sm text-muted-foreground">
-                      {r.propertyName}, {r.unitLabel}
+                      {r.kind === "rent" ? "" : `${tFix(`kinds.${r.kind}`)} · `}{r.propertyName}, {r.unitLabel}
                     </span>
                     <span className="num block text-sm text-muted-foreground">{t("dueOn", { date: formatEthiopianDate(r.dueOn, locale, { withEra: false }) })}</span>
                   </span>
