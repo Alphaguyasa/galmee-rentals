@@ -1,5 +1,6 @@
 import "server-only";
 import { rentalErrorKey } from "@/lib/rental-errors";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import type { Enums } from "@/lib/database.types";
 import { parseSnapshot, type StoredRentPayment } from "@/lib/rent-receipt";
@@ -218,16 +219,21 @@ export type MonthRow = { id: string; leaseId: string; dueOn: string; amount: num
 
 export async function listMonth(year: number, month: number): Promise<MonthRow[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("rn_invoice_board")
-    .select("id, lease_id, due_on, amount, paid, balance, tenant_name, unit_label, property_name")
-    .eq("eth_year", year)
-    .eq("eth_month", month)
-    .order("due_on")
-    .order("property_name")
-    .limit(500);
-  if (error) throw error;
-  return data.map((i) => ({
+  // The month's totals are added up from these rows, so every bill has to be read.
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("rn_invoice_board")
+        .select("id, lease_id, due_on, amount, paid, balance, tenant_name, unit_label, property_name")
+        .eq("eth_year", year)
+        .eq("eth_month", month)
+        .order("due_on")
+        .order("property_name")
+        .order("id")
+        .range(from, to),
+    20_000,
+  );
+  return rows.map((i) => ({
     id: i.id!,
     leaseId: i.lease_id!,
     dueOn: i.due_on!,
@@ -250,11 +256,13 @@ export async function listBroker(): Promise<{ listings: ListingRow[]; requests: 
   const [listings, requests, matches] = await Promise.all([
     supabase.from("rn_listings").select(LISTING_COLUMNS).eq("status", "open").order("created_at", { ascending: false }).limit(200),
     supabase.from("rn_client_requests").select("id, client_name, client_phone, deal, kind, area, min_bedrooms, max_price").eq("status", "open").order("created_at", { ascending: false }).limit(200),
-    supabase.from("rn_listing_matches").select("request_id, listing_id").limit(1000),
+    readPages(
+      (from, to) => supabase.from("rn_listing_matches").select("request_id, listing_id").order("request_id").order("listing_id").range(from, to),
+      20_000,
+    ),
   ]);
   if (listings.error) throw listings.error;
   if (requests.error) throw requests.error;
-  if (matches.error) throw matches.error;
   const rows: ListingRow[] = listings.data.map((l) => ({ id: l.id, title: l.title, deal: l.deal, kind: l.kind, area: l.area, bedrooms: l.bedrooms, price: l.price, ownerName: l.owner_name, ownerPhone: l.owner_phone }));
   const byId = new Map(rows.map((l) => [l.id, l]));
   return {
@@ -268,7 +276,7 @@ export async function listBroker(): Promise<{ listings: ListingRow[]; requests: 
       area: r.area,
       minBedrooms: r.min_bedrooms,
       maxPrice: r.max_price,
-      matches: matches.data.filter((m) => m.request_id === r.id).flatMap((m) => {
+      matches: matches.rows.filter((m) => m.request_id === r.id).flatMap((m) => {
         const hit = byId.get(m.listing_id!);
         return hit ? [hit] : [];
       }),
