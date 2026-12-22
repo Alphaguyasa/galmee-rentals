@@ -5,7 +5,9 @@ import { phoneForms, phoneSearch } from "@/lib/phone";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import type { Enums } from "@/lib/database.types";
-import { billKinds } from "./corrections";
+import { addisDay } from "@/lib/addis-time";
+import { renterStatement, type RenterStatement } from "@/lib/renter-statement";
+import { billKinds, getCorrections } from "./corrections";
 import { getSession } from "./session";
 import { parseSnapshot, type StoredRentPayment } from "@/lib/rent-receipt";
 
@@ -197,6 +199,24 @@ export async function getLease(id: string): Promise<LeaseCard | null> {
     invoices: invoices.data.map((i) => ({ id: i.id, kind: billKind(kinds.get(i.id)?.kind), note: kinds.get(i.id)?.note ?? null, ethYear: i.eth_year, ethMonth: i.eth_month, dueOn: i.due_on, amount: i.amount, paid: i.paid, balance: n(i.balance) })),
     payments: payments.data.map((p) => ({ id: p.id, amount: p.amount, method: p.method, reference: p.reference, createdAt: p.created_at })),
   };
+}
+
+/** Every bill and payment of one rental from the first day of a period to the last, with what was owed before it. */
+export async function getRenterStatement(lease: string, from: string, to: string): Promise<RenterStatement> {
+  const supabase = await createClient();
+  const [bills, payments, kinds, fixes] = await Promise.all([
+    readPages((a, b) => supabase.from("rn_rent_invoices").select("id, eth_year, eth_month, due_on, amount").eq("lease_id", lease).eq("voided", false).lte("due_on", to).order("due_on").order("id").range(a, b), 20_000),
+    readPages((a, b) => supabase.from("rn_payments").select("id, amount, method, receipt_no, created_at").eq("lease_id", lease).order("created_at").order("id").range(a, b), 20_000),
+    billKinds({ lease }),
+    getCorrections(lease),
+  ]);
+  return renterStatement(
+    bills.rows.map((b) => ({ id: b.id, kind: billKind(kinds.get(b.id)?.kind), note: kinds.get(b.id)?.note ?? null, year: b.eth_year, month: b.eth_month, day: b.due_on, amount: b.amount })),
+    payments.rows.map((p) => ({ id: p.id, day: addisDay(p.created_at), amount: p.amount, method: p.method, receiptNo: p.receipt_no })),
+    [...(fixes?.cancelled.values() ?? [])].map((c) => ({ ...c, day: addisDay(c.at) })),
+    from,
+    to,
+  );
 }
 
 export async function addProperty(input: { name: string; address?: string }): Promise<Result> {

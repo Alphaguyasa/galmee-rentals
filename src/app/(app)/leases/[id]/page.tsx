@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarDays, CircleCheck, Clock, Megaphone, Phone, TriangleAlert, type LucideIcon } from "lucide-react";
+import { CalendarDays, CircleCheck, Clock, FileText, Megaphone, Phone, TriangleAlert, type LucideIcon } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -195,6 +195,13 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
             ))}
           </ListSheet>
         </section>
+      ) : null}
+
+      {lease.invoices.length > 0 || lease.payments.length > 0 ? (
+        <Link href={`/leases/${lease.id}/statement`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "w-fit bg-card")}>
+          <FileText className="size-4" aria-hidden />
+          {t("statement")}
+        </Link>
       ) : null}
 
       <DepositSection lease={lease.id} moves={moves} agreed={lease.deposit} owed={lease.openBalance} ended={!active} today={today} locale={locale} canManage={canManage} />

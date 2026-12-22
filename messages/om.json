@@ -104,7 +104,8 @@
     "editSave": "Olkaa'i",
     "editSaved": "Olkaa'ameera.",
     "name": "Maqaa kireeffataa",
-    "phone": "Lakkoofsa bilbilaa"
+    "phone": "Lakkoofsa bilbilaa",
+    "statement": "Ibsa herrega waggaa maxxansuuf"
   },
   "rent": {
     "monthNav": "Ji'a",
@@ -589,5 +590,27 @@
       "wrongAmount": "Hanga dogoggoraa",
       "twice": "Al lama galmaa'e"
     }
+  },
+  "renterStatement": {
+    "title": "Ibsa herrega kireeffataa",
+    "yearNav": "Waggaa",
+    "year": "{year} ALI",
+    "previous": "Waggaa darbe",
+    "next": "Waggaa itti aanu",
+    "period": "{from} hanga {to}",
+    "what": "Guyyaa fi tarree",
+    "amount": "Hanga",
+    "balance": "Sana booda kan irra jiru",
+    "opening": "Kan duraan irra ture",
+    "ahead": "{amount} dursee kaffalame",
+    "payment": "Kaffaltii",
+    "cancelled": "Kaffaltii haqame",
+    "billed": "Kan gaafatame",
+    "paid": "Kan kaffalame",
+    "closing": "Amma kan irra jiru",
+    "empty": "Yeroo kana keessatti herregni ykn kaffaltiin hin jiru.",
+    "note": "Herregni guyyaan isaa hin geenye hin lakkaa'amne. Qabsiisni kophaatti qabama.",
+    "print": "Maxxansi ykn PDF godhii olkaa'i",
+    "closingPast": "Dhuma irratti kan irra jiru"
   }
 }

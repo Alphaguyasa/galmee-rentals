@@ -104,7 +104,8 @@
     "editSave": "አስቀምጥ",
     "editSaved": "ተቀምጧል።",
     "name": "የተከራይ ስም",
-    "phone": "ስልክ ቁጥር"
+    "phone": "ስልክ ቁጥር",
+    "statement": "የዓመቱ የሂሳብ መግለጫ ለማተም"
   },
   "rent": {
     "monthNav": "ወር",
@@ -589,5 +590,27 @@
       "wrongAmount": "የተሳሳተ መጠን",
       "twice": "ሁለት ጊዜ ተመዝግቧል"
     }
+  },
+  "renterStatement": {
+    "title": "የተከራይ የሂሳብ መግለጫ",
+    "yearNav": "ዓመት",
+    "year": "{year} ዓ.ም.",
+    "previous": "ያለፈው ዓመት",
+    "next": "የሚቀጥለው ዓመት",
+    "period": "ከ{from} እስከ {to}",
+    "what": "ቀንና ዝርዝር",
+    "amount": "መጠን",
+    "balance": "ከዚያ በኋላ ያለበት",
+    "opening": "ከበፊት ያለበት",
+    "ahead": "{amount} ቅድሚያ የተከፈለ",
+    "payment": "ክፍያ",
+    "cancelled": "የተሰረዘ ክፍያ",
+    "billed": "የተጠየቀ",
+    "paid": "የተከፈለ",
+    "closing": "አሁን ያለበት",
+    "empty": "በዚህ ጊዜ ውስጥ ምንም ሂሳብ ወይም ክፍያ የለም።",
+    "note": "ቀናቸው ያልደረሰ ሂሳቦች አልተቆጠሩም። ማስያዣው ለብቻው ነው።",
+    "print": "አትም ወይም በPDF አስቀምጥ",
+    "closingPast": "በመጨረሻ ያለበት"
   }
 }

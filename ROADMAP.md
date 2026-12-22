@@ -116,3 +116,4 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [ ] A new rent from a chosen month, with the history of rents
 - [ ] Water, electricity and other bills on a renter, beside the rent
 - [ ] Take back a wrong payment, with the reason
+- [x] A renter's statement for one Ethiopian year: every bill and payment with the balance after it, to print or save as PDF

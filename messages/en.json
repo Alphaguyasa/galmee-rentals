@@ -104,7 +104,8 @@
     "editSave": "Save",
     "editSaved": "Saved.",
     "name": "Tenant name",
-    "phone": "Phone number"
+    "phone": "Phone number",
+    "statement": "Statement of the year to print"
   },
   "rent": {
     "monthNav": "Month",
@@ -589,5 +590,27 @@
       "wrongAmount": "Wrong amount",
       "twice": "Recorded twice"
     }
+  },
+  "renterStatement": {
+    "title": "Renter's statement",
+    "yearNav": "Year",
+    "year": "{year} E.C.",
+    "previous": "Previous year",
+    "next": "Next year",
+    "period": "{from} to {to}",
+    "what": "Date and entry",
+    "amount": "Amount",
+    "balance": "Owed after it",
+    "opening": "Owed from before",
+    "ahead": "{amount} paid ahead",
+    "payment": "Payment",
+    "cancelled": "Payment cancelled",
+    "billed": "Billed",
+    "paid": "Paid",
+    "closing": "Owed now",
+    "empty": "Nothing billed or paid in this time.",
+    "note": "Bills whose day has not come yet are not counted. The deposit is kept apart from this.",
+    "print": "Print or save as PDF",
+    "closingPast": "Owed at the end"
   }
 }
