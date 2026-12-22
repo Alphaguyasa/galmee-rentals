@@ -4,7 +4,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Megaphone } from "lucide-react";
 import { startLeaseAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
-import { ClientRef } from "@/components/rentals/client-ref";
 import { SeekerMatches } from "@/components/rentals/seeker-matches";
 import { BirrField } from "@/components/rentals/birr-field";
 import { Field } from "@/components/rentals/field";
@@ -44,7 +43,6 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
       {canManage ? (
         <ActionForm action={startLeaseAction} submitLabel={t("submit")} className="grid gap-3">
           <input type="hidden" name="unit" value={unit.id} />
-          <ClientRef />
           <Field name="name" label={t("name")} required />
           <Field name="phone" label={t("phone")} type="tel" inputMode="tel" />
           <DateField name="start" label={t("start")} defaultValue={today} />

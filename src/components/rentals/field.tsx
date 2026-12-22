@@ -3,6 +3,7 @@ import { Label } from "@/components/ui/label";
 
 /** Labelled text input. Server-renderable, so forms stay light on the phone. */
 export function Field({
+  id,
   name,
   label,
   type,
@@ -12,6 +13,8 @@ export function Field({
   min,
   max,
 }: {
+  /** Needed when the same field is on the page more than once. */
+  id?: string;
   name: string;
   label: string;
   type?: string;
@@ -23,8 +26,8 @@ export function Field({
 }) {
   return (
     <div className="grid gap-2">
-      <Label htmlFor={name}>{label}</Label>
-      <Input id={name} name={name} type={type} inputMode={inputMode} required={required} defaultValue={defaultValue} min={min} max={max} autoComplete="off" />
+      <Label htmlFor={id ?? name}>{label}</Label>
+      <Input id={id ?? name} name={name} type={type} inputMode={inputMode} required={required} defaultValue={defaultValue} min={min} max={max} autoComplete="off" />
     </div>
   );
 }

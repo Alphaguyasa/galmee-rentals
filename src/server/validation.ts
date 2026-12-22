@@ -56,6 +56,10 @@ export const unitSchema = z.object({
   rent: z.coerce.number().min(0).max(100_000_000),
 });
 
+export const propertyUpdateSchema = propertySchema.extend({ property: uuid });
+export const unitUpdateSchema = unitSchema.omit({ property: true }).extend({ unit: uuid, active: z.enum(["true", "false"]) });
+export const renterSchema = z.object({ lease: uuid, name: z.string().trim().min(2).max(120), phone: optionalPhone });
+
 export const startLeaseSchema = z.object({
   unit: uuid,
   name: z.string().trim().min(2).max(120),

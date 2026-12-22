@@ -34,11 +34,13 @@ export function DateField({ name, label, defaultValue, min }: { name: string; la
 }
 
 export function SelectField({
+  id,
   name,
   label,
   defaultValue,
   options,
 }: {
+  id?: string;
   name: string;
   label: string;
   defaultValue?: string;
@@ -46,8 +48,8 @@ export function SelectField({
 }) {
   return (
     <div className="grid gap-2">
-      <Label htmlFor={name}>{label}</Label>
-      <select id={name} name={name} defaultValue={defaultValue} className={selectClass}>
+      <Label htmlFor={id ?? name}>{label}</Label>
+      <select id={id ?? name} name={name} defaultValue={defaultValue} className={selectClass}>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}

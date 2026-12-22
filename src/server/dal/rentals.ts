@@ -1,5 +1,6 @@
 import "server-only";
 import { rentalErrorKey } from "@/lib/rental-errors";
+import { phoneForms, phoneSearch } from "@/lib/phone";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import type { Enums } from "@/lib/database.types";
@@ -9,7 +10,8 @@ import { parseSnapshot, type StoredRentPayment } from "@/lib/rent-receipt";
 export type Result<T = void> = { ok: true; data: T } | { ok: false; error: string };
 
 function fail(error: { message: string; code?: string } | null): { ok: false; error: string } {
-  if (error?.code === "42501") return { ok: false, error: "not_allowed" };
+  // `paused` (Galmee holds the account) also comes with this code.
+  if (error?.code === "42501" && rentalErrorKey(error.message) !== "locked") return { ok: false, error: "not_allowed" };
   if (error?.code === "23505") return { ok: false, error: "name_taken" };
   return { ok: false, error: rentalErrorKey(error?.message) };
 }
@@ -38,17 +40,20 @@ export type UnitRow = {
 
 export async function listUnits(q: string, filter: UnitFilter): Promise<UnitRow[]> {
   const supabase = await createClient();
-  let query = supabase
-    .from("rn_unit_board")
-    .select("id, property_id, property_name, label, kind, monthly_rent, lease_id, tenant_name, overdue, oldest_overdue_on")
-    .eq("active", true);
   const term = safeTerm(q);
-  if (term) query = query.or(`tenant_name.ilike.%${term}%,tenant_phone.ilike.%${term}%,label.ilike.%${term}%,property_name.ilike.%${term}%`);
-  if (filter === "vacant") query = query.is("lease_id", null);
-  if (filter === "late") query = query.gt("overdue", 0);
-  const { data, error } = await query.order("property_name").order("label").limit(500);
-  if (error) throw error;
-  return data.map((u) => ({
+  const phone = phoneSearch(term);
+  // The totals on the first screen are added up from these rows, so every door is read.
+  const { rows } = await readPages((from, to) => {
+    let query = supabase
+      .from("rn_unit_board")
+      .select("id, property_id, property_name, label, kind, monthly_rent, lease_id, tenant_name, overdue, oldest_overdue_on")
+      .eq("active", true);
+    if (term) query = query.or(`tenant_name.ilike.%${term}%,tenant_phone.ilike.%${phone ?? term}%,label.ilike.%${term}%,property_name.ilike.%${term}%`);
+    if (filter === "vacant") query = query.is("lease_id", null);
+    if (filter === "late") query = query.gt("overdue", 0);
+    return query.order("property_name").order("label").order("id").range(from, to);
+  }, 20_000);
+  return rows.map((u) => ({
     id: u.id!,
     propertyId: u.property_id!,
     propertyName: u.property_name!,
@@ -105,14 +110,18 @@ export type LateRow = {
 
 export async function listLate(): Promise<LateRow[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("rn_lease_board")
-    .select("id, tenant_name, tenant_phone, property_name, unit_label, overdue, overdue_count, oldest_overdue_on")
-    .gt("overdue", 0)
-    .order("oldest_overdue_on")
-    .limit(300);
-  if (error) throw error;
-  return data.map((l) => ({
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("rn_lease_board")
+        .select("id, tenant_name, tenant_phone, property_name, unit_label, overdue, overdue_count, oldest_overdue_on")
+        .gt("overdue", 0)
+        .order("oldest_overdue_on")
+        .order("id")
+        .range(from, to),
+    20_000,
+  );
+  return rows.map((l) => ({
     leaseId: l.id!,
     tenantName: l.tenant_name!,
     tenantPhone: l.tenant_phone,
@@ -197,6 +206,52 @@ export async function addUnit(input: { property: string; label: string; kind: st
   const supabase = await createClient();
   const { error } = await supabase.from("rn_units").insert({ property_id: input.property, label: input.label, kind: input.kind, monthly_rent: input.rent });
   return error ? fail(error) : { ok: true, data: undefined };
+}
+
+/** Corrects a property's name and address. */
+export async function updateProperty(input: { property: string; name: string; address?: string }): Promise<Result> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("rn_properties").update({ name: input.name, address: input.address ?? null }).eq("id", input.property).select("id");
+  if (error) return fail(error);
+  return data.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
+}
+
+/** Corrects a door. A door someone rents cannot be taken off the list; the rent asked here is for the next renter. */
+export async function updateUnit(input: { unit: string; label: string; kind: string; rent: number; active: boolean }): Promise<Result> {
+  const supabase = await createClient();
+  if (!input.active) {
+    const rented = await supabase.from("rn_leases").select("id").eq("unit_id", input.unit).eq("status", "active").limit(1);
+    if (rented.error) return fail(rented.error);
+    if (rented.data.length > 0) return { ok: false, error: "door_rented" };
+  }
+  const { data, error } = await supabase.from("rn_units").update({ label: input.label, kind: input.kind, monthly_rent: input.rent, active: input.active }).eq("id", input.unit).select("id");
+  if (error) return fail(error);
+  return data.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
+}
+
+export type DoorRow = { id: string; propertyId: string; label: string; kind: string; monthlyRent: number; active: boolean };
+
+/** Every door for Setup, also those taken off the list. */
+export async function listDoors(): Promise<DoorRow[]> {
+  const supabase = await createClient();
+  const { rows } = await readPages((from, to) => supabase.from("rn_units").select("id, property_id, label, kind, monthly_rent, active").order("label").order("id").range(from, to), 20_000);
+  return rows.map((u) => ({ id: u.id, propertyId: u.property_id, label: u.label, kind: u.kind, monthlyRent: u.monthly_rent, active: u.active }));
+}
+
+/** Corrects a renter's name and phone; a phone another renter has is refused. */
+export async function updateRenter(lease: string, input: { name: string; phone?: string }): Promise<Result> {
+  const supabase = await createClient();
+  const { data: row, error } = await supabase.from("rn_leases").select("customer_id").eq("id", lease).maybeSingle();
+  if (error) return fail(error);
+  if (!row) return { ok: false, error: "lease_not_found" };
+  if (input.phone) {
+    const other = await supabase.from("customers").select("id").in("phone", phoneForms(input.phone)).neq("id", row.customer_id).limit(1);
+    if (other.error) return fail(other.error);
+    if (other.data.length > 0) return { ok: false, error: "phone_taken" };
+  }
+  const saved = await supabase.from("customers").update({ name: input.name, phone: input.phone ?? null }).eq("id", row.customer_id).select("id");
+  if (saved.error) return fail(saved.error);
+  return saved.data.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
 }
 
 export async function startLease(input: { unit: string; name: string; phone?: string; start: string; rent: number; dueDay: number; deposit: number; clientRef: string }): Promise<Result<string>> {

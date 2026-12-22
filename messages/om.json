@@ -99,7 +99,12 @@
     "end": "Kiraa dhaabi",
     "back": "Gara balbalootaatti deebiʼi",
     "unitEmpty": "{unit} amma duwwaa dha.",
-    "newRenter": "Kireeffataa haaraa galchi"
+    "newRenter": "Kireeffataa haaraa galchi",
+    "edit": "Maqaa ykn bilbila sirreessi",
+    "editSave": "Olkaa'i",
+    "editSaved": "Olkaa'ameera.",
+    "name": "Maqaa kireeffataa",
+    "phone": "Lakkoofsa bilbilaa"
   },
   "rent": {
     "monthNav": "Ji'a",
@@ -152,7 +157,13 @@
     "autoReminders": "SMS yaadachiisa kiraa ergi",
     "autoRemindersHint": "Guyyaa kiraan ga'u dura guyyaa sadii fi guyyuma sana. SMS hundi maallaqa kaffalchiisa; kan ergamu yeroo SMS'n dhaabbata keessaniif banamu dha.",
     "autoSave": "Olkaa'i",
-    "autoSaved": "Olkaa'ameera."
+    "autoSaved": "Olkaa'ameera.",
+    "save": "Olkaa'i",
+    "saved": "Olkaa'ameera.",
+    "rentAsked": "Kiraa kireeffataa itti aanu irraa gaafatamu",
+    "doorState": "Tarree keessa",
+    "doorOn": "Eeyyee, ni kireeffama",
+    "doorOff": "Lakki, kana booda hin kireeffamu"
   },
   "common": {
     "notFoundTitle": "Fuulli hin argamne",
@@ -223,7 +234,11 @@
     "reason_required": "Sababa barreessi.",
     "more_than_held": "Kun qabsiisa qabdu caala.",
     "move_not_found": "Sararri kun amma hin jiru. Fuula irra deebi'ii fe'i.",
-    "already_voided": "Sararri kun duraan haqameera."
+    "already_voided": "Sararri kun duraan haqameera.",
+    "phone_taken": "Lakkoofsi bilbilaa kun kan kireeffataa biraati.",
+    "door_rented": "Balbala kana namni kireeffateera. Dura kiraa sana xumuri.",
+    "offline": "Walqunnamtiin waan hin jirreef wanti olkaa'ame hin jiru. Yeroo deebi'u irra deebi'aa yaalaa.",
+    "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
   },
   "methods": {
     "cash": "Maallaqa",

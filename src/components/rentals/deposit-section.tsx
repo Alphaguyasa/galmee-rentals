@@ -4,7 +4,6 @@ import { getTranslations } from "next-intl/server";
 import { moveDepositAction, voidDepositAction } from "@/actions/deposits";
 import { ActionForm } from "@/components/rentals/action-form";
 import { BirrField } from "@/components/rentals/birr-field";
-import { ClientRef } from "@/components/rentals/client-ref";
 import { Field } from "@/components/rentals/field";
 import { DateField, SelectField } from "@/components/rentals/fields";
 import { Input } from "@/components/ui/input";
@@ -107,9 +106,8 @@ export async function DepositSection({
         <details className="rounded-md border bg-card" open={ended && totals.held > 0}>
           <summary className="flex min-h-12 cursor-pointer items-center px-3 font-semibold">{t("record")}</summary>
           <div className="border-t p-3">
-            {/* A new key after each recorded row: the form starts empty with a fresh reference, so the next row is not taken for a repeat. */}
+            {/* A new key after each recorded row: the form starts empty with what is now suggested. */}
             <ActionForm key={moves.map((m) => m.id + Number(Boolean(m.voided))).join()} action={moveDepositAction} submitLabel={t("save")}>
-              <ClientRef />
               <input type="hidden" name="lease" value={lease} />
               <SelectField name="kind" label={t("what")} defaultValue={totals.held > 0 ? "returned" : "received"} options={DEPOSIT_KINDS.map((k) => ({ value: k, label: t(`kinds.${k}`) }))} />
               <BirrField name="amount" label={t("amount")} required defaultValue={ended && split.giveBack > 0 ? String(split.giveBack) : undefined} />

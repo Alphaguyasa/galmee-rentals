@@ -4,10 +4,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as rentals from "@/server/dal/rentals";
 import { getSession, getUserId } from "@/server/dal/session";
-import { clientRequestSchema, closeSchema, endLeaseSchema, formToObject, listingSchema, propertySchema, startLeaseSchema, unitSchema } from "@/server/validation";
+import { clientRequestSchema, closeSchema, endLeaseSchema, formToObject, listingSchema, propertySchema, propertyUpdateSchema, renterSchema, startLeaseSchema, unitSchema, unitUpdateSchema } from "@/server/validation";
 
 /** `error` is a key in the `errors` message namespace. */
-export type ActionState = { error?: string; done?: boolean } | undefined;
+export type ActionState = { error?: string; done?: boolean; /** Said in place of the usual "done" note, one line each. */ lines?: string[] } | undefined;
 
 // Server Actions are public endpoints: every one checks the login and validates; RLS and the RPCs re-check tenant and role.
 async function requireLogin() {
@@ -42,6 +42,42 @@ export async function addUnitAction(_prev: ActionState, formData: FormData): Pro
   const parsed = unitSchema.safeParse(formToObject(formData, ["property", "label", "kind", "rent"]));
   if (!parsed.success) return { error: "form" };
   const result = await rentals.addUnit(parsed.data);
+  if (!result.ok) return { error: result.error };
+  refreshAll();
+  return { done: true };
+}
+
+export async function updatePropertyAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
+  const parsed = propertyUpdateSchema.safeParse(formToObject(formData, ["property", "name", "address"]));
+  if (!parsed.success) return { error: "form" };
+  const result = await rentals.updateProperty(parsed.data);
+  if (!result.ok) return { error: result.error };
+  refreshAll();
+  return { done: true };
+}
+
+export async function updateUnitAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
+  const parsed = unitUpdateSchema.safeParse(formToObject(formData, ["unit", "label", "kind", "rent", "active"]));
+  if (!parsed.success) return { error: "form" };
+  const result = await rentals.updateUnit({ ...parsed.data, active: parsed.data.active === "true" });
+  if (!result.ok) return { error: result.error };
+  refreshAll();
+  return { done: true };
+}
+
+export async function updateRenterAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
+  const parsed = renterSchema.safeParse(formToObject(formData, ["lease", "name", "phone"]));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "phone" ? "phone" : "form" };
+  const result = await rentals.updateRenter(parsed.data.lease, parsed.data);
   if (!result.ok) return { error: result.error };
   refreshAll();
   return { done: true };

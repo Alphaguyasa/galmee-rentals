@@ -99,7 +99,12 @@
     "end": "End rental",
     "back": "Back to doors",
     "unitEmpty": "{unit} is empty now.",
-    "newRenter": "Move in a new renter"
+    "newRenter": "Move in a new renter",
+    "edit": "Correct name or phone",
+    "editSave": "Save",
+    "editSaved": "Saved.",
+    "name": "Tenant name",
+    "phone": "Phone number"
   },
   "rent": {
     "monthNav": "Month",
@@ -152,7 +157,13 @@
     "autoReminders": "Send rent reminder SMS",
     "autoRemindersHint": "Three days before the rent is due and on the day. Each SMS costs money; they go out once SMS is switched on for your business.",
     "autoSave": "Save",
-    "autoSaved": "Saved."
+    "autoSaved": "Saved.",
+    "save": "Save",
+    "saved": "Saved.",
+    "rentAsked": "Rent asked from the next renter",
+    "doorState": "On the list",
+    "doorOn": "Yes, rented out",
+    "doorOff": "No, not rented out any more"
   },
   "common": {
     "notFoundTitle": "Page not found",
@@ -223,7 +234,11 @@
     "reason_required": "Write the reason.",
     "more_than_held": "That is more than the deposit you hold.",
     "move_not_found": "That row is no longer there. Load the page again.",
-    "already_voided": "That row is already cancelled."
+    "already_voided": "That row is already cancelled.",
+    "phone_taken": "Another renter already has this phone number.",
+    "door_rented": "Someone rents this door. End that rental first.",
+    "offline": "No connection, so nothing was saved. Try again when it is back.",
+    "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
   },
   "methods": {
     "cash": "Cash",

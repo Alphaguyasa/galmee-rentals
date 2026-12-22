@@ -10,6 +10,7 @@ import { endLeaseAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
 import { DepositSection } from "@/components/rentals/deposit-section";
 import { PayForm } from "@/components/rentals/pay-form";
+import { RenterEdit } from "@/components/rentals/renter-edit";
 import { BirrField } from "@/components/rentals/birr-field";
 import { Field } from "@/components/rentals/field";
 import { DateField, SelectField } from "@/components/rentals/fields";
@@ -61,6 +62,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
             <span className="num">{lease.tenantPhone}</span>
           </a>
         ) : null}
+        {canManage ? <RenterEdit lease={lease.id} name={lease.tenantName} phone={lease.tenantPhone} /> : null}
       </header>
 
       {lease.emptyUnitId ? (

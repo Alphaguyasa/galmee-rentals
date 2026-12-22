@@ -81,7 +81,7 @@ export default async function BrokerPage() {
         </ul>
         <details className="rounded-md border bg-card p-3">
           <summary className="cursor-pointer font-medium">{t("addRequest")}</summary>
-          <ActionForm action={addClientRequestAction} submitLabel={t("addRequest")} doneLabel={t("added")} className="mt-3 grid gap-3">
+          <ActionForm clearOnDone action={addClientRequestAction} submitLabel={t("addRequest")} doneLabel={t("added")} className="mt-3 grid gap-3">
             <Field name="name" label={t("clientName")} required />
             <Field name="phone" label={t("phone")} type="tel" inputMode="tel" />
             <SelectField name="deal" label={t("deal")} defaultValue="rent" options={dealOptions} />
@@ -118,7 +118,7 @@ export default async function BrokerPage() {
         </ul>
         <details className="rounded-md border bg-card p-3">
           <summary className="cursor-pointer font-medium">{t("addListing")}</summary>
-          <ActionForm action={addListingAction} submitLabel={t("addListing")} doneLabel={t("added")} className="mt-3 grid gap-3">
+          <ActionForm clearOnDone action={addListingAction} submitLabel={t("addListing")} doneLabel={t("added")} className="mt-3 grid gap-3">
             <Field name="title" label={t("title_")} required />
             <SelectField name="deal" label={t("deal")} defaultValue="rent" options={dealOptions} />
             <SelectField name="kind" label={t("kind")} defaultValue="house" options={kindOptions} />

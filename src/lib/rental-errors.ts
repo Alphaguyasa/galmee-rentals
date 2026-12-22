@@ -4,9 +4,11 @@ const KNOWN = [
   "bad_kind", "reason_required", "more_than_held", "move_not_found", "already_voided",
 ] as const;
 
-export type RentalErrorKey = (typeof KNOWN)[number] | "generic" | "name_taken";
+export type RentalErrorKey = (typeof KNOWN)[number] | "generic" | "locked" | "name_taken" | "phone_taken" | "door_rented";
 
 /** Turns a database error message into a translation key; anything unknown stays generic. */
 export function rentalErrorKey(message: string | undefined): RentalErrorKey {
+  // The business may not record right now: the subscription is not paid, or Galmee holds the account.
+  if (/^(locked|paused)$/.test(message?.trim() ?? "")) return "locked";
   return KNOWN.find((code) => message?.includes(code)) ?? "generic";
 }

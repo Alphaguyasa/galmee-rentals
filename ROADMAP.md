@@ -106,3 +106,13 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Rent reminder SMS every night, switched on in Setup (queued; they leave once the SMS sender has its key)
 - [x] Cash of the day: rent taken in by method and by person, with signature lines on paper; staff see only their own
 - [x] Subscription page for owner and manager, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
+
+## M-desk: fixing mistakes and rents that change
+
+- [x] Correct a renter's name or phone, a property's name and address, a door's name, type and asking rent; take a door off the list when nobody rents it
+- [x] Every door and every late renter is read, also past 500; a phone is found whether it was typed with 0 or +251
+- [x] Read-only when the subscription is not paid: rent waits on the phone instead of being lost, and the form says why
+- [x] Forms keep what was typed when something is refused or the connection drops; a missing record keeps the navigation
+- [ ] A new rent from a chosen month, with the history of rents
+- [ ] Water, electricity and other bills on a renter, beside the rent
+- [ ] Take back a wrong payment, with the reason
