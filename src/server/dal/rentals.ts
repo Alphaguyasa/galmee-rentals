@@ -132,6 +132,8 @@ export type LeaseCard = {
   tenantPhone: string | null;
   propertyName: string;
   unitLabel: string;
+  /** Set on an ended rental whose unit nobody has taken since. */
+  emptyUnitId: string | null;
   status: string;
   startOn: string;
   endOn: string | null;
@@ -151,7 +153,7 @@ export async function getLease(id: string): Promise<LeaseCard | null> {
   const [board, invoices, payments] = await Promise.all([
     supabase
       .from("rn_lease_board")
-      .select("id, tenant_name, tenant_phone, property_name, unit_label, status, start_on, end_on, monthly_rent, due_day, deposit, advance, open_balance, overdue, next_due_on")
+      .select("id, tenant_name, tenant_phone, property_name, unit_id, unit_label, status, start_on, end_on, monthly_rent, due_day, deposit, advance, open_balance, overdue, next_due_on")
       .eq("id", id)
       .maybeSingle(),
     supabase.from("rn_rent_invoices").select("id, eth_year, eth_month, due_on, amount, paid, balance").eq("lease_id", id).eq("voided", false).order("due_on", { ascending: false }).limit(60),
@@ -162,12 +164,14 @@ export async function getLease(id: string): Promise<LeaseCard | null> {
   if (payments.error) throw payments.error;
   const l = board.data;
   if (!l) return null;
+  const unit = l.status === "ended" && l.unit_id ? await getUnit(l.unit_id) : null;
   return {
     id: l.id!,
     tenantName: l.tenant_name!,
     tenantPhone: l.tenant_phone,
     propertyName: l.property_name!,
     unitLabel: l.unit_label!,
+    emptyUnitId: unit && !unit.leaseId ? unit.id : null,
     status: l.status!,
     startOn: l.start_on!,
     endOn: l.end_on,

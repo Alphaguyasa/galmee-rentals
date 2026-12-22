@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarDays, CircleCheck, Clock, Phone, TriangleAlert, type LucideIcon } from "lucide-react";
+import { CalendarDays, CircleCheck, Clock, Megaphone, Phone, TriangleAlert, type LucideIcon } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -38,6 +38,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
   if (!uuidParam.safeParse(id).success) notFound();
   const [lease, t, tMethods, locale, { profile, tenant }] = await Promise.all([getLease(id), getTranslations("lease"), getTranslations("methods"), getLocale() as Promise<Locale>, getSession()]);
   if (!lease) notFound();
+  const tAd = await getTranslations("ad");
   const today = addisDay();
   const canManage = profile.role !== "staff";
   const active = lease.status === "active";
@@ -59,6 +60,16 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
           </a>
         ) : null}
       </header>
+
+      {lease.emptyUnitId ? (
+        <section className="grid gap-3 rounded-md border border-primary bg-accent p-3">
+          <p className="font-semibold">{t("unitEmpty", { unit: lease.unitLabel })}</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/units/${lease.emptyUnitId}/ad`} className={buttonVariants()}><Megaphone aria-hidden className="size-5" />{tAd("open")}</Link>
+            <Link href={`/units/${lease.emptyUnitId}`} className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>{t("newRenter")}</Link>
+          </div>
+        </section>
+      ) : null}
 
       {lease.overdue > 0 ? (
         <MoneySummaryCard tone="owed" label={t("late")} figure={formatBirr(lease.overdue, locale)} sub={`${t("owes")}: ${formatBirr(lease.openBalance, locale)}`} />

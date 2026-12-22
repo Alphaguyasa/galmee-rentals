@@ -97,7 +97,9 @@
     "endNote": "Balballi duwwaa taʼa. Kiraan gaʼe liqii taʼee hafa; kiraan guyyaa xumuraa booda hin kaffalamne ni haqama.",
     "endDate": "Guyyaa dhumaa",
     "end": "Kiraa dhaabi",
-    "back": "Gara balbalootaatti deebiʼi"
+    "back": "Gara balbalootaatti deebiʼi",
+    "unitEmpty": "{unit} amma duwwaa dha.",
+    "newRenter": "Kireeffataa haaraa galchi"
   },
   "rent": {
     "monthNav": "Ji'a",

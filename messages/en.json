@@ -97,7 +97,9 @@
     "endNote": "The door becomes vacant. Rent already due stays owed; unpaid rent after the end date is cancelled.",
     "endDate": "Last day",
     "end": "End rental",
-    "back": "Back to doors"
+    "back": "Back to doors",
+    "unitEmpty": "{unit} is empty now.",
+    "newRenter": "Move in a new renter"
   },
   "rent": {
     "monthNav": "Month",
