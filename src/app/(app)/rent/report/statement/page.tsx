@@ -86,7 +86,7 @@ export default async function OwnerStatementPage({ searchParams }: { searchParam
               </p>
             </header>
 
-            <div className="overflow-x-auto print:overflow-visible">
+            <div className="overflow-x-auto print:overflow-visible" role="region" aria-labelledby="statement-title" tabIndex={0}>
               <table className="w-full min-w-[34rem] border-collapse text-left print:min-w-0">
                 <thead>
                   <tr className="border-b">
