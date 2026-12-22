@@ -4,6 +4,8 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 ## M-polish: everyday details
 
+- [x] "For rent" post for an empty unit: text in Amharic, Afaan Oromo or English and a picture (with or without a photo), shared from the owner's own phone; the draft is remembered on the phone
+- [x] Reports, month totals and broker matches read every row, also past 1,000
 - [x] Lease start and end days are picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; an end before the lease start is flagged
 - [x] Share what a renter still owes from the phone's share menu (Telegram, WhatsApp, SMS, or copy), with the last payments
 

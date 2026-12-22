@@ -30,6 +30,13 @@ export function wrapLines(text: string, width: number, maxLines: number, measure
   return line ? [...lines, fit(line)] : lines;
 }
 
+/** Largest size, from `px` down to `min`, at which the text fits on one line: the price and the phone are never cut. */
+export function fitSize(px: number, min: number, width: number, measureAt: (px: number) => number): number {
+  let size = px;
+  while (size > min && measureAt(size) > width) size -= 2;
+  return Math.max(size, min);
+}
+
 /** Part of a photo that fills a box without stretching it, taken from the middle. */
 export function coverCrop(w: number, h: number, boxW: number, boxH: number): { x: number; y: number; w: number; h: number } {
   const scale = Math.max(boxW / w, boxH / h);
@@ -56,11 +63,20 @@ export function drawAdCard(ctx: CanvasRenderingContext2D, l: AdLines, photo: Car
   const text = (value: string, px: number, weight: 400 | 600 | 700, color: string, y: number, maxLines = 1, lead = 1.3): number => {
     font(px, weight);
     ctx.fillStyle = color;
-    for (const line of wrapLines(value, INNER, maxLines, measure)) {
-      ctx.fillText(line, M, y + px);
+    for (const row of wrapLines(value, INNER, maxLines, measure)) {
+      ctx.fillText(row, M, y + px);
       y += px * lead;
     }
     return y;
+  };
+
+  /** One line, in smaller letters when it would not fit. */
+  const line = (value: string, px: number, weight: 400 | 600 | 700, color: string, y: number, lead = 1.3) => {
+    const size = fitSize(px, 28, INNER, (at) => {
+      font(at, weight);
+      return measure(value);
+    });
+    return text(value, size, weight, color, y, 1, lead);
   };
 
   ctx.textBaseline = "alphabetic";
@@ -74,7 +90,7 @@ export function drawAdCard(ctx: CanvasRenderingContext2D, l: AdLines, photo: Car
     const crop = coverCrop(photo.width, photo.height, CARD_W, h);
     ctx.drawImage(photo.source, crop.x, crop.y, crop.w, crop.h, 0, 0, CARD_W, h);
     y = h + 34;
-    y = text(l.title, 52, 700, c.ink, y, 1);
+    y = line(l.title, 52, 700, c.ink, y);
   } else {
     ctx.fillStyle = c.brand;
     ctx.fillRect(0, 0, CARD_W, 300);
@@ -82,9 +98,9 @@ export function drawAdCard(ctx: CanvasRenderingContext2D, l: AdLines, photo: Car
     y = 350;
   }
   if (l.place) y = text(l.place, photo ? 40 : 52, 400, c.soft, y + 4, photo ? 1 : 2);
-  y = text(l.rent, photo ? 84 : 108, 700, c.brand, y + (photo ? 6 : 24), 1, 1.25);
+  y = line(l.rent, photo ? 84 : 108, 700, c.brand, y + (photo ? 6 : 24), 1.25);
   if (l.negotiable) y = text(l.negotiable, 36, 400, c.soft, y - 4, 1);
-  y = text(l.available, photo ? 38 : 46, 600, c.ink, y + (photo ? 4 : 16), 1);
+  y = line(l.available, photo ? 38 : 46, 600, c.ink, y + (photo ? 4 : 16));
 
   // Amenities as chips; those that do not fit above the footer are left to the text.
   font(34, 600);
@@ -109,10 +125,10 @@ export function drawAdCard(ctx: CanvasRenderingContext2D, l: AdLines, photo: Car
 
   ctx.fillStyle = c.brand;
   ctx.fillRect(0, footerY, CARD_W, CARD_H - footerY);
-  if (l.phone) text(l.phone, 76, 700, c.onBrand, footerY + 22, 1);
-  text(l.business, l.phone ? 38 : 56, 600, c.onBrand, footerY + (l.phone ? 122 : 60), 1);
+  if (l.phone) line(l.phone, 76, 700, c.onBrand, footerY + 22);
+  line(l.business, l.phone ? 38 : 56, 600, c.onBrand, footerY + (l.phone ? 122 : 60));
   font(26, 400);
   ctx.textAlign = "right";
-  ctx.fillText("Galmee", CARD_W - M, CARD_H - 34);
+  ctx.fillText("Galmee", CARD_W - M, CARD_H - 24);
   ctx.textAlign = "left";
 }

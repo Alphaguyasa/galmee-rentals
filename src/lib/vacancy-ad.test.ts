@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coverCrop, wrapLines } from "./ad-card";
+import { coverCrop, fitSize, wrapLines } from "./ad-card";
 import { adLines, adProblems, adText, readDraft, type AdDraft, type VacancyAd } from "./vacancy-ad";
 
 const TODAY = "2026-12-22"; // Tahsas 13, 2019
@@ -51,6 +51,13 @@ describe("ad picture layout", () => {
     expect(wrapLines("one two three four", 90, 2, measure)).toEqual(["one two", "three fo…"]);
     expect(wrapLines("verylongsinglewordhere", 90, 2, measure)).toEqual(["verylong…"]);
     expect(wrapLines("  ", 90, 2, measure)).toEqual([]);
+  });
+
+  it("makes letters smaller so a price is never cut, down to a readable size", () => {
+    const width = (chars: number) => (px: number) => chars * px * 0.5;
+    expect(fitSize(108, 28, 936, width(10))).toBe(108);
+    expect(fitSize(108, 28, 936, width(20))).toBe(92);
+    expect(fitSize(108, 28, 936, width(200))).toBe(28);
   });
 
   it("takes the middle of the photo without stretching it", () => {
