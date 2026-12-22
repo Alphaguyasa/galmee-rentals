@@ -3,6 +3,7 @@ import { rentalErrorKey } from "@/lib/rental-errors";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import type { Enums } from "@/lib/database.types";
+import { getSession } from "./session";
 import { parseSnapshot, type StoredRentPayment } from "@/lib/rent-receipt";
 
 export type Result<T = void> = { ok: true; data: T } | { ok: false; error: string };
@@ -76,6 +77,19 @@ export async function getUnit(id: string) {
   if (error) throw error;
   if (!data) return null;
   return { id: data.id!, propertyName: data.property_name!, label: data.label!, kind: data.kind!, monthlyRent: n(data.monthly_rent), leaseId: data.lease_id };
+}
+
+/** What an ad starts from: the property's address and the business's phone. */
+export async function getAdContact(unitId: string): Promise<{ address: string | null; phone: string | null }> {
+  const supabase = await createClient();
+  const { tenant } = await getSession();
+  const [unit, business] = await Promise.all([
+    supabase.from("rn_units").select("rn_properties(address)").eq("id", unitId).maybeSingle(),
+    supabase.from("tenants").select("phone").eq("id", tenant.id).maybeSingle(),
+  ]);
+  if (unit.error) throw unit.error;
+  if (business.error) throw business.error;
+  return { address: unit.data?.rn_properties?.address ?? null, phone: business.data?.phone ?? null };
 }
 
 export type LateRow = {

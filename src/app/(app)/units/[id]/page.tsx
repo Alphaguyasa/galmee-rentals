@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { Megaphone } from "lucide-react";
 import { startLeaseAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
 import { ClientRef } from "@/components/rentals/client-ref";
@@ -7,6 +9,8 @@ import { SeekerMatches } from "@/components/rentals/seeker-matches";
 import { BirrField } from "@/components/rentals/birr-field";
 import { Field } from "@/components/rentals/field";
 import { DateField } from "@/components/rentals/fields";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { addisDay } from "@/lib/addis-time";
 import { parseGregorian, toEthiopian } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
@@ -22,6 +26,7 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
   if (!unit) notFound();
   if (unit.leaseId) redirect(`/leases/${unit.leaseId}`);
 
+  const tAd = await getTranslations("ad");
   const today = addisDay();
   const canManage = profile.role !== "staff";
   return (
@@ -32,6 +37,10 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
           {unit.propertyName}, {tKinds(unit.kind)}, <span className="num">{formatBirr(unit.monthlyRent, locale)}</span>
         </p>
       </div>
+      <Link href={`/units/${unit.id}/ad`} className={cn(buttonVariants({ variant: "outline" }), "justify-self-start")}>
+        <Megaphone className="size-5" aria-hidden />
+        {tAd("open")}
+      </Link>
       {canManage ? (
         <ActionForm action={startLeaseAction} submitLabel={t("submit")} className="grid gap-3">
           <input type="hidden" name="unit" value={unit.id} />

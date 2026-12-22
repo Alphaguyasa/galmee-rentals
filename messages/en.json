@@ -390,5 +390,40 @@
     "title": "Reports",
     "intro": "Rent collected, bills due and who owes, for today, this week, this Ethiopian month or any days you pick; export to CSV.",
     "link": "Reports by day, week and month"
+  },
+  "ad": {
+    "open": "Advertise this unit",
+    "title": "For rent post",
+    "hint": "Fill it in once, then share the picture and text from your own Telegram, Facebook or WhatsApp. Nothing is posted by the app. What you type is remembered on this phone.",
+    "place": "Area and a landmark",
+    "placeExample": "Arada, near the stadium",
+    "rent": "Rent a month",
+    "rooms": "Rooms",
+    "negotiable": "The price can be discussed",
+    "amenities": "What it has",
+    "from": "Free from",
+    "freeNow": "Free now",
+    "phone": "Phone to call",
+    "photo": "Photo",
+    "photoAdd": "Add a photo",
+    "photoChange": "Change photo",
+    "photoRemove": "Remove",
+    "photoHint": "The photo stays on this phone; it only goes where you share it.",
+    "language": "Language of the post",
+    "pictureAlt": "Picture of the post, with the same words as the text below",
+    "share": "Share picture and text",
+    "copy": "Copy text",
+    "save": "Save picture",
+    "need": {
+      "rent": "Fill in the rent.",
+      "place": "Fill in the area.",
+      "phone": "Fill in an Ethiopian phone number people can call."
+    },
+    "note": {
+      "copied": "Text copied.",
+      "saved": "Picture saved.",
+      "failed": "That did not work on this phone. Try copying the text and saving the picture.",
+      "badPhoto": "That photo could not be opened. Choose another one."
+    }
   }
 }

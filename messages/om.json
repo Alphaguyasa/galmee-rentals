@@ -390,5 +390,40 @@
     "title": "Gabaasota",
     "intro": "Kiraa walitti qabame, herrega ga'u fi kan liqeeffate, har'aaf, torban kanaaf, ji'a Itoophiyaa kanaaf ykn guyyoota filatteef; gara CSV baasi.",
     "link": "Gabaasota guyyaa, torbanii fi ji'aan"
+  },
+  "ad": {
+    "open": "Kutaa kana beeksisi",
+    "title": "Beeksisa kiraa",
+    "hint": "Al tokko guuti; achiin booda suuraa fi barreeffama Telegram, Facebook ykn WhatsApp kee irraa qoodi. Appichi ofiin homaa hin maxxansu. Wanti barreessite bilbila kana irratti hafa.",
+    "place": "Naannoo fi mallattoo beekamaa",
+    "placeExample": "Arada, istaadiyeemii bira",
+    "rent": "Kiraa ji'aa",
+    "rooms": "Baay'ina kutaa",
+    "negotiable": "Gatiin ni mari'atama",
+    "amenities": "Waan qabu",
+    "from": "Yoom irraa",
+    "freeNow": "Amma duwwaa dha",
+    "phone": "Bilbila itti bilbilamu",
+    "photo": "Suuraa",
+    "photoAdd": "Suuraa dabali",
+    "photoChange": "Suuraa jijjiiri",
+    "photoRemove": "Haqi",
+    "photoHint": "Suuraan bilbila kana irratti hafa; bakka ati qooddu qofa deema.",
+    "language": "Afaan beeksisaa",
+    "pictureAlt": "Suuraa beeksisaa, jechoota gadii of keessaa qaba",
+    "share": "Suuraa fi barreeffama qoodi",
+    "copy": "Barreeffama garagalchi",
+    "save": "Suuraa olkaa'i",
+    "need": {
+      "rent": "Kiraa guuti.",
+      "place": "Naannoo guuti.",
+      "phone": "Lakkoofsa bilbila Itoophiyaa itti bilbilamu guuti."
+    },
+    "note": {
+      "copied": "Barreeffamni garagalfameera.",
+      "saved": "Suuraan olkaa'ameera.",
+      "failed": "Bilbila kana irratti hin hojjenne. Barreeffama garagalchii suuraa olkaa'i.",
+      "badPhoto": "Suuraan kun banamuu hin dandeenye. Kan biraa filadhu."
+    }
   }
 }
