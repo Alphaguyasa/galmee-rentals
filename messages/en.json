@@ -143,7 +143,8 @@
     "kind": "Type",
     "monthlyRent": "Monthly rent",
     "added": "Added.",
-    "staffLink": "Staff and invites"
+    "staffLink": "Staff and invites",
+    "importLink": "Bring your rent book in from Excel"
   },
   "common": {
     "notFoundTitle": "Page not found",
@@ -424,6 +425,55 @@
       "saved": "Picture saved.",
       "failed": "That did not work on this phone. Try copying the text and saving the picture.",
       "badPhoto": "That photo could not be opened. Choose another one."
+    }
+  },
+  "rentalImport": {
+    "back": "Setup",
+    "title": "Bring in your rent book",
+    "intro": "One row per door, with its renter if it has one. Properties and doors that are not in the app yet are added.",
+    "step1": "Download the blank file, or use your own list with the same titles in the first row.",
+    "step2": "Fill in property, door and rent. For a let door add the renter, phone, paid until, due day and deposit.",
+    "step3": "In Excel choose File > Save as > CSV UTF-8, then pick that file here.",
+    "paidHint": "Paid until is the last day the renter has paid for (Ethiopian, like 30/4/2019, or Gregorian). Rent is counted from the next day: someone who is up to date owes nothing, someone who is behind owes the months since. If it is empty, rent is counted from today.",
+    "template": "Download the blank file (CSV)",
+    "chooseFile": "Choose the CSV file",
+    "previewTitle": "Check before saving: {file}",
+    "readyCount": "{count, plural, one {# row ready} other {# rows ready}}",
+    "problemCount": "{count, plural, one {# row needs fixing} other {# rows need fixing}}",
+    "problemHint": "These rows will not be added. Fix them in Excel and choose the file again.",
+    "line": "Row {line}",
+    "emptyDoor": "Empty door",
+    "upToDate": "{name}: paid up, next rent counted from {date}, due on day {day}",
+    "billedFrom": "{name}: rent counted from {date}, due on day {day}",
+    "importing": "Saving…",
+    "importButton": "{count, plural, one {Add # row} other {Add # rows}}",
+    "done": "{doors, plural, one {# door} other {# doors}} and {renters, plural, one {# renter} other {# renters}} added.",
+    "doneExisting": "{count, plural, one {# door already had a renter and was left as it is.} other {# doors already had a renter and were left as they are.}}",
+    "doneFailed": "{count, plural, one {# renter was not saved.} other {# renters were not saved.}} Check your connection and import the same file again; nothing is added twice.",
+    "errorRole": "Only the owner or a manager can do this.",
+    "errorInvalid": "The rows could not be read. Choose the file again.",
+    "errorSave": "Saving stopped part way. Import the same file again; nothing is added twice.",
+    "errorUnreadable": "This file cannot be read. Save it in Excel as CSV UTF-8 and choose it again.",
+    "errorEmpty": "The file has no rows.",
+    "errorTooMany": "The file has {count} rows. Bring in at most {max} at a time.",
+    "errorColumns": "The first row has no title for: {columns}.",
+    "column": {
+      "property": "Property",
+      "door": "Door",
+      "rent": "Rent"
+    },
+    "problem": {
+      "property": "Fill in the property.",
+      "door": "Fill in the door.",
+      "kind": "The type is not one of room, apartment, house, shop, office.",
+      "rent": "Fill in the rent.",
+      "renter": "The renter's name is too short.",
+      "phone": "The phone number is not right.",
+      "paidUntil": "Paid until is not a day the app can use (up to two years back or 90 days ahead).",
+      "dueDay": "The due day must be 1 to 30.",
+      "deposit": "The deposit is not a number.",
+      "noRenter": "There is a phone or a paid-until day but no renter.",
+      "doorTwice": "This door is in the file twice."
     }
   }
 }

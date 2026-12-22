@@ -82,7 +82,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M5: Client ready
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
-- [ ] Data import from Excel/CSV
+- [x] Data import from Excel/CSV: the rent book, one row per door with its renter, paid-until day (Ethiopian or Gregorian), due day and deposit; every row checked before saving, nothing added twice
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps

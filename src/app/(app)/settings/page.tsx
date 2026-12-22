@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ChevronRight, Users } from "lucide-react";
+import { ChevronRight, FileSpreadsheet, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { addPropertyAction, addUnitAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
@@ -25,6 +25,11 @@ export default async function SettingsPage() {
       <Link href="/staff" className="flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 font-semibold md:max-w-md">
         <Users className="size-5 text-muted-foreground" aria-hidden />
         <span className="flex-1">{t("staffLink")}</span>
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+      </Link>
+      <Link href="/settings/import" className="flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 font-semibold md:max-w-md">
+        <FileSpreadsheet className="size-5 text-muted-foreground" aria-hidden />
+        <span className="flex-1">{t("importLink")}</span>
         <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
       </Link>
 

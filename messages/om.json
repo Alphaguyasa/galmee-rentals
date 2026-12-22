@@ -143,7 +143,8 @@
     "kind": "Gosa",
     "monthlyRent": "Kiraa ji'aa",
     "added": "Dabalameera.",
-    "staffLink": "Hojjettoota fi affeerraa"
+    "staffLink": "Hojjettoota fi affeerraa",
+    "importLink": "Galmee kiraa kee Excel irraa galchi"
   },
   "common": {
     "notFoundTitle": "Fuulli hin argamne",
@@ -424,6 +425,55 @@
       "saved": "Suuraan olkaa'ameera.",
       "failed": "Bilbila kana irratti hin hojjenne. Barreeffama garagalchii suuraa olkaa'i.",
       "badPhoto": "Suuraan kun banamuu hin dandeenye. Kan biraa filadhu."
+    }
+  },
+  "rentalImport": {
+    "back": "Qindaa'ina",
+    "title": "Galmee kiraa galchi",
+    "intro": "Balbala tokkoof tarree tokko; kireeffataa yoo qabaate isa wajjin. Qabeenyaa fi balbalawwan appicha keessa hin jirre ni dabalamu.",
+    "step1": "Faayila duwwaa buufadhu, ykn tarree kee mata dureewwan wal fakkaatan tarree jalqabaa irratti qabu fayyadami.",
+    "step2": "Qabeenya, balbala fi kiraa guuti. Balbala kirreeffameef kireeffataa, bilbila, hanga kaffalame, guyyaa kaffaltii fi qabsiisa dabali.",
+    "step3": "Excel keessatti File > Save as > CSV UTF-8 filadhu; achiin booda faayila sana asitti filadhu.",
+    "paidHint": "Hanga kaffalame jechuun guyyaa dhumaa kireeffataan kaffale (lakkoofsa Itoophiyaa, fkn 30/4/2019, ykn Gregorian). Kiraan guyyaa itti aanu irraa lakkaa'ama: kan kaffale liqii hin qabu, kan booddetti hafe ji'oota sanaa kaffala. Duwwaa yoo ta'e kiraan har'a irraa lakkaa'ama.",
+    "template": "Faayila duwwaa buufadhu (CSV)",
+    "chooseFile": "Faayila CSV filadhu",
+    "previewTitle": "Osoo hin olkaa'in mirkaneessi: {file}",
+    "readyCount": "Tarree {count} qophaa'e",
+    "problemCount": "Tarree {count} sirreeffamuu qaba",
+    "problemHint": "Tarreewwan kun hin dabalaman. Excel keessatti sirreessii faayila irra deebi'ii filadhu.",
+    "line": "Tarree {line}",
+    "emptyDoor": "Balbala duwwaa",
+    "upToDate": "{name}: kaffaleera; kiraan itti aanu {date} irraa lakkaa'ama, guyyaa kaffaltii {day}",
+    "billedFrom": "{name}: kiraan {date} irraa lakkaa'ama, guyyaa kaffaltii {day}",
+    "importing": "Olkaa'aa jira…",
+    "importButton": "Tarree {count} dabali",
+    "done": "Balbala {doors} fi kireeffataa {renters} dabalame.",
+    "doneExisting": "Balballi {count} duraan kireeffataa waan qabuuf akkuma jirutti hafe.",
+    "doneFailed": "Kireeffataan {count} hin olkaa'amne. Walqunnamtii kee mirkaneessii faayila sana irra deebi'ii galchi; wanti tokko yeroo lama hin dabalamu.",
+    "errorRole": "Abbaa qabeenyaa ykn hoggansaa qofatu kana gochuu danda'a.",
+    "errorInvalid": "Tarreewwan dubbifamuu hin dandeenye. Faayila irra deebi'ii filadhu.",
+    "errorSave": "Olkaa'uun walakkaatti dhaabbate. Faayila sana irra deebi'ii galchi; wanti tokko yeroo lama hin dabalamu.",
+    "errorUnreadable": "Faayilli kun dubbifamuu hin danda'u. Excel keessatti CSV UTF-8 godhii olkaa'ii irra deebi'ii filadhu.",
+    "errorEmpty": "Faayilli tarree hin qabu.",
+    "errorTooMany": "Faayilli tarree {count} qaba. Yeroo tokkotti hanga {max} galchi.",
+    "errorColumns": "Tarreen jalqabaa mata duree hin qabu: {columns}.",
+    "column": {
+      "property": "Qabeenya",
+      "door": "Balbala",
+      "rent": "Kiraa"
+    },
+    "problem": {
+      "property": "Qabeenya guuti.",
+      "door": "Balbala guuti.",
+      "kind": "Gosti kutaa, apaartaamaa, mana, suuqii ykn biiroo miti.",
+      "rent": "Kiraa guuti.",
+      "renter": "Maqaan kireeffataa gabaabaa dha.",
+      "phone": "Lakkoofsi bilbilaa sirrii miti.",
+      "paidUntil": "Hanga kaffalame guyyaa appichi fudhatu miti (hanga waggaa lamaa duubatti ykn guyyaa 90 fuulduratti).",
+      "dueDay": "Guyyaan kaffaltii 1 hanga 30 ta'uu qaba.",
+      "deposit": "Qabsiisni lakkoofsa miti.",
+      "noRenter": "Bilbilli ykn guyyaan hanga kaffalame jira, kireeffataan garuu hin jiru.",
+      "doorTwice": "Balballi kun faayila keessa yeroo lama jira."
     }
   }
 }
