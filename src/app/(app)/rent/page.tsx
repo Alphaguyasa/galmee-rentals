@@ -28,7 +28,7 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
   const [t, tFix, tShared, tReports, tDeposit, locale, rows, { profile }] = await Promise.all([getTranslations("rent"), getTranslations("corrections"), getTranslations("sharedBill"), getTranslations("reports"), getTranslations("deposit"), getLocale() as Promise<Locale>, listMonth(year, month), getSession()]);
   const canReport = profile.role === "owner" || profile.role === "manager";
 
-  const tCosts = await getTranslations("costs");
+  const [tCosts, tYear] = await Promise.all([getTranslations("costs"), getTranslations("rentYear")]);
   const hasCosts = canReport && (await listCosts(today, today)) !== null;
 
   const billed = rows.reduce((sum, r) => sum + r.amount, 0);
@@ -66,6 +66,9 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
         <div className="flex flex-wrap gap-2">
           <Link href={`/rent/report?y=${year}&m=${month}`} className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
             {t("reportLink")}
+          </Link>
+          <Link href="/rent/year" prefetch={false} className="flex min-h-11 items-center justify-self-start rounded-md border px-3 py-1 text-sm font-semibold">
+            {tYear("link")}
           </Link>
           <Link href="/reports" className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
             {tReports("link")}

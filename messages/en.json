@@ -757,5 +757,35 @@
     "signLandlord": "Signature of the landlord",
     "signRenter": "Signature of the renter",
     "print": "Print"
+  },
+  "rentYear": {
+    "title": "The rent year",
+    "link": "Whole year",
+    "back": "Rent",
+    "intro": "Every door and every month: who paid, who is late. Rent only; water, electricity and other bills are not here.",
+    "year": "Year",
+    "yearBefore": "Year before",
+    "yearAfter": "Year after",
+    "empty": "No rent bills in this year.",
+    "paid": "Paid",
+    "owed": "Still owed",
+    "total": "Total",
+    "property": "Property",
+    "door": "Door",
+    "renter": "Renter",
+    "sheet": "Rents",
+    "states": {
+      "paid": "paid",
+      "part": "paid in part",
+      "late": "late",
+      "open": "not due yet"
+    },
+    "print": "Print the year",
+    "file": "Excel file of the year",
+    "byProperty": "By property",
+    "taxTitle": "Money received in a tax year",
+    "taxIntro": "From Hamle 1 to Sene 30, by property and month, counted on the day the money came in. Bills beside the rent are included, deposits are not.",
+    "taxFile": "Tax year {year} (Excel)",
+    "taxNote": "The app does not work out the tax: rates and what may be taken off change. Give the file to whoever does your taxes. For one month, use “{file}” on the report by property."
   }
 }

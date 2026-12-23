@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { costsByProperty, monthDays } from "@/lib/costs";
 import { ETHIOPIAN_MONTHS, parseGregorian, toEthiopian } from "@/lib/ethiopian-date";
+import { moneyBookStrings } from "@/lib/galmee/money-book";
 import { formatBirr } from "@/lib/money";
 import { propertyReport } from "@/lib/property-report";
 import { parseEthMonth } from "@/lib/report-month";
@@ -104,6 +105,10 @@ export default async function RentReportPage({ searchParams }: { searchParams: P
           </a>
         </>
       )}
+      <a href={`/rent/book?y=${year}&m=${month}`} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 justify-self-start whitespace-normal")} download>
+        <Download aria-hidden />
+        {moneyBookStrings(locale).download}
+      </a>
       {profile.role === "owner" ? <ExportAll /> : null}
     </div>
   );

@@ -757,5 +757,35 @@
     "signLandlord": "Mallattoo kireessaa",
     "signRenter": "Mallattoo kireeffataa",
     "print": "Maxxansi"
+  },
+  "rentYear": {
+    "title": "Kiraa waggaa",
+    "link": "Waggaa guutuu",
+    "back": "Kiraa",
+    "intro": "Balbala hundaa fi ji'a hunda: eenyutu kaffale, eenyutu ture. Kiraa qofa; bishaan, ibsaa fi kaffaltiiwwan biroo as hin jiran.",
+    "year": "Waggaa",
+    "yearBefore": "Waggaa darbe",
+    "yearAfter": "Waggaa itti aanu",
+    "empty": "Waggaa kana herregni kiraa hin jiru.",
+    "paid": "Kan kaffalame",
+    "owed": "Kan hin kaffalamne",
+    "total": "Ida'ama",
+    "property": "Qabeenya",
+    "door": "Balbala",
+    "renter": "Kireeffataa",
+    "sheet": "Kiraa",
+    "states": {
+      "paid": "kaffalameera",
+      "part": "gar tokkoon kaffalame",
+      "late": "tureera",
+      "open": "guyyaan isaa hin geenye"
+    },
+    "print": "Waggaa kana maxxansi",
+    "file": "Faayilii Excel waggaa",
+    "byProperty": "Qabeenyaan",
+    "taxTitle": "Maallaqa waggaa gibiraa keessa gale",
+    "taxIntro": "Adoolessa 1 hanga Waxabajjii 30, qabeenyaa fi ji'aan; guyyaa maallaqni galetti lakkaa'ame. Kaffaltiiwwan kiraa cinaa jiran ni dabalatu, qabdiin hin dabalatu.",
+    "taxFile": "Waggaa gibiraa {year} (Excel)",
+    "taxNote": "Appichi gibira hin shallagu: reetii fi wanti hir'atu ni jijjiirama. Faayilicha nama gibira keessan hojjetuuf kennaa. Ji'a tokkoof gabaasa qabeenyaa irratti “{file}” fayyadamaa."
   }
 }

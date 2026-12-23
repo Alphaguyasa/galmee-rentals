@@ -1,4 +1,5 @@
 import "server-only";
+import type { YearBill } from "@/lib/rent-year";
 import { billKind, type BillKind } from "@/lib/corrections";
 import { rentalErrorKey } from "@/lib/rental-errors";
 import { phoneForms, phoneSearch } from "@/lib/phone";
@@ -387,6 +388,27 @@ export async function listMonth(year: number, month: number): Promise<MonthRow[]
     unitLabel: i.unit_label!,
     propertyName: i.property_name!,
   }));
+}
+
+/** Every rent bill of an Ethiopian year; water, electricity and other bills are left out. */
+export async function listYearRents(year: number): Promise<YearBill[]> {
+  const supabase = await createClient();
+  const [{ rows, capped }, other] = await Promise.all([
+    readPages(
+      (from, to) =>
+        supabase.from("rn_invoice_board").select("id, lease_id, eth_month, due_on, amount, paid, balance, tenant_name, unit_label, property_name").eq("eth_year", year).order("id").range(from, to),
+      50_000,
+    ),
+    readPages((from, to) => supabase.from("rn_rent_invoices").select("id").eq("eth_year", year).neq("kind", "rent").order("id").range(from, to), 50_000),
+  ]);
+  // Sums with bills missing would be wrong numbers shown as right ones.
+  if (capped || other.capped) throw new Error("rent_year_too_many_bills");
+  const notRent = new Set(other.rows.map((r) => r.id));
+  return rows.flatMap((i) =>
+    i.id && !notRent.has(i.id) && i.eth_month! >= 1 && i.eth_month! <= 12
+      ? [{ leaseId: i.lease_id!, tenantName: i.tenant_name!, unitLabel: i.unit_label!, propertyName: i.property_name!, month: i.eth_month!, amount: n(i.amount), paid: n(i.paid), balance: n(i.balance), dueOn: i.due_on! }]
+      : [],
+  );
 }
 
 export type ListingRow = { id: string; title: string; deal: string; kind: string; area: string | null; bedrooms: number | null; price: number; ownerName: string | null; ownerPhone: string | null };

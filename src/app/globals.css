@@ -241,3 +241,14 @@
     background: #fff;
   }
 }
+
+/* The rent of a year is a wide table: printed sideways, with margins whatever the receipts need. */
+@page rentyear {
+  size: A4 landscape;
+  margin: 10mm;
+}
+@media print {
+  .rent-year {
+    page: rentyear;
+  }
+}
