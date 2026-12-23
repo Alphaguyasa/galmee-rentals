@@ -242,7 +242,7 @@
     "already_voided": "That row is already cancelled.",
     "phone_taken": "Another renter already has this phone number.",
     "door_rented": "Someone rents this door. End that rental first.",
-    "offline": "No connection, so nothing was saved. Try again when it is back.",
+    "offline": "No internet. Nothing was sent, and what you typed is still here. Try again when the connection is back.",
     "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
     "bad_month": "Choose this month or one of the next two years.",
     "month_paid": "More than the new rent was already paid for this month. Start with next month.",
@@ -252,7 +252,8 @@
     "charge_note": "Say what the bill is for.",
     "bill_parts": "Type the parts as numbers, with at least one above 0.",
     "property_not_found": "That property was not found.",
-    "cost_not_found": "That cost was not found."
+    "cost_not_found": "That cost was not found.",
+    "unsure": "The connection broke before an answer came. What you typed is still here, but it may already be saved: look at the list before you send it again."
   },
   "methods": {
     "cash": "Cash",

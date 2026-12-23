@@ -242,7 +242,7 @@
     "already_voided": "Sararri kun duraan haqameera.",
     "phone_taken": "Lakkoofsi bilbilaa kun kan kireeffataa biraati.",
     "door_rented": "Balbala kana namni kireeffateera. Dura kiraa sana xumuri.",
-    "offline": "Walqunnamtiin waan hin jirreef wanti olkaa'ame hin jiru. Yeroo deebi'u irra deebi'aa yaalaa.",
+    "offline": "Interneetiin hin jiru. Wanti ergame hin jiru; kan barreessitan asuma jira. Yeroo walitti hidhamni deebi'u irra deebi'aa yaalaa.",
     "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
     "bad_month": "Ji'a kana ykn waggaa lamaan itti aanan keessaa filadhu.",
     "month_paid": "Ji'a kanaaf kiraa haaraa caalaa kaffalameera. Ji'a itti aanu irraa jalqabi.",
@@ -252,7 +252,8 @@
     "charge_note": "Herregni maaliif akka ta'e barreessi.",
     "bill_parts": "Qooda lakkoofsaan galchi, yoo xiqqaate tokko 0 ol haa ta'u.",
     "property_not_found": "Qabeenyi sun hin argamne.",
-    "cost_not_found": "Baasiin sun hin argamne."
+    "cost_not_found": "Baasiin sun hin argamne.",
+    "unsure": "Deebiin osoo hin dhufin walitti hidhamni cite. Kan barreessitan asuma jira, garuu olkaa'amee ta'uu danda'a: osoo irra deebitanii hin ergin tarree ilaalaa."
   },
   "methods": {
     "cash": "Maallaqa",
