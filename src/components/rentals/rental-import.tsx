@@ -10,6 +10,7 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { checkRows, IMPORT_MAX_ROWS, mapColumns, missingColumns, parseCsv, templateCsv, type CheckedRow, type MissingColumn } from "@/lib/rental-import";
+import { steadily } from "@/lib/galmee/steady";
 
 type Loaded =
   | { kind: "none" | "unreadable" | "empty" }
@@ -53,11 +54,11 @@ export function RentalImport({ today }: { today: string }) {
   const bad = loaded.kind === "checked" ? loaded.rows.filter((r) => !r.row) : [];
 
   function onImport() {
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const res = await importRentalsAction(good.map((r) => r.row));
       setResult(res);
       if (res.ok && res.failed === 0) setLoaded({ kind: "none" });
-    });
+    }));
   }
 
   return (
