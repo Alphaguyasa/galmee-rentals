@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { selectClass } from "@/components/rentals/fields";
@@ -33,12 +34,12 @@ export function PayFields({ start, amounts, methods }: { start: string; amounts:
     return () => form?.removeEventListener("reset", empty);
   }, []);
 
-  const amount = /^\d{1,9}(\.\d{1,2})?$/.test(text.trim()) ? Number(text) : 0;
+  const amount = typedNumber(text) ?? 0;
   return (
     <div ref={box} className="grid gap-3">
       <div className="grid gap-2">
         <Label htmlFor="amount">{t("amount")}</Label>
-        <BirrInput id="amount" name="amount" required unitLabel={tCommon("birr")} value={text} onChange={(e) => setText(e.target.value.replace(/,/g, ""))} />
+        <BirrInput id="amount" name="amount" required unitLabel={tCommon("birr")} value={text} onChange={(e) => setText(e.target.value)} />
         <div className="flex flex-wrap gap-2">
           {amounts.map((a) => (
             <Button

@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { CHARGE_KINDS } from "@/lib/corrections";
 import { COST_KINDS } from "@/lib/costs";
+import { plainTyped } from "@/lib/galmee/typed-number";
+
+/** Numbers as people type them: "1,250.50" and "12,5". */
+const typed = <T extends z.ZodType>(number: T) => z.preprocess(plainTyped, number);
 
 export const MIN_PASSWORD = 10;
 
@@ -31,7 +35,7 @@ export function formToObject(formData: FormData, keys: readonly string[]) {
 }
 
 const uuid = z.string().uuid();
-const money = z.coerce.number().positive().max(100_000_000);
+const money = typed(z.coerce.number().positive().max(100_000_000));
 const optionalText = (max: number) =>
   z
     .string()
@@ -55,7 +59,7 @@ export const unitSchema = z.object({
   property: uuid,
   label: z.string().trim().min(1).max(40),
   kind: z.enum(UNIT_KINDS),
-  rent: z.coerce.number().min(0).max(100_000_000),
+  rent: typed(z.coerce.number().min(0).max(100_000_000)),
 });
 
 export const propertyUpdateSchema = propertySchema.extend({ property: uuid });
@@ -69,7 +73,7 @@ export const startLeaseSchema = z.object({
   start: day,
   rent: money,
   dueDay: z.coerce.number().int().min(1).max(30),
-  deposit: z.union([z.literal(""), z.coerce.number().min(0).max(100_000_000)]).transform((v) => (v === "" ? 0 : v)),
+  deposit: z.union([z.literal(""), typed(z.coerce.number().min(0).max(100_000_000))]).transform((v) => (v === "" ? 0 : v)),
   clientRef: uuid,
 });
 
@@ -84,7 +88,7 @@ export const chargeSchema = z
 export const sharedBillSchema = z
   .object({ property: uuid, kind: z.enum(CHARGE_KINDS), amount: money, due: day, note: optionalText(200), clientRef: uuid })
   .refine((c) => c.kind !== "other" || (c.note ?? "").length >= 2, { message: "charge_note", path: ["note"] });
-export const billPart = z.coerce.number().min(0).max(10_000);
+export const billPart = typed(z.coerce.number().min(0).max(10_000));
 /** What a property cost; "other" has to say what it was. The database checks the same. */
 export const costSchema = z
   .object({ property: uuid, unit: z.union([z.literal(""), uuid]).transform((v) => v || undefined), kind: z.enum(COST_KINDS), amount: money, day, note: optionalText(200), clientRef: uuid })

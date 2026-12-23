@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Camera, Check, Copy, Download, Share2, Trash2 } from "lucide-react";
@@ -31,10 +32,7 @@ function keptDraft(unit: string, start: AdDraft): AdDraft {
   }
 }
 
-const parseAmount = (s: string) => {
-  const n = Number(s.replace(/[\s,]/g, ""));
-  return Number.isFinite(n) && n >= 0 ? n : 0;
-};
+const parseAmount = (s: string) => typedNumber(s) ?? 0;
 
 /** Makes the "for rent" post of an empty unit: text and picture, shared from the owner's own phone. */
 export default function AdMaker({ unit, kind, business, start, today }: { unit: string; kind: UnitKind; business: string; start: AdDraft; today: string }) {

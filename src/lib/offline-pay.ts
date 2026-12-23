@@ -1,5 +1,9 @@
 import { z } from "zod";
 import { PAY_METHODS } from "@/server/validation";
+import { plainTyped } from "@/lib/galmee/typed-number";
+
+/** Numbers as people type them: "1,250.50" and "12,5". */
+const typed = <T extends z.ZodType>(number: T) => z.preprocess(plainTyped, number);
 
 /** Calls that may wait on this phone for the network. `rn_record_payment` is idempotent on `p_client_ref`. */
 export const QUEUEABLE_RPCS = ["rn_record_payment"] as const;
@@ -7,7 +11,7 @@ export type QueueableRpc = (typeof QUEUEABLE_RPCS)[number];
 
 const payment = z.object({
   lease: z.string().uuid(),
-  amount: z.coerce.number().positive().max(100_000_000),
+  amount: typed(z.coerce.number().positive().max(100_000_000)),
   method: z.enum(PAY_METHODS),
   reference: z
     .string()

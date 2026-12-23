@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { BirrInput } from "@/components/galmee/birr-input";
@@ -24,7 +25,7 @@ export function BillSplit({ renters }: { renters: readonly BillRenter[] }) {
   const [amount, setAmount] = useState("");
   const [parts, setParts] = useState<Record<string, string>>({});
   const [own, setOwn] = useState("0");
-  const shares = splitBill(Number(amount), [...renters.map((r) => part(parts[r.lease])), part(own)]);
+  const shares = splitBill(typedNumber(amount) ?? 0, [...renters.map((r) => part(parts[r.lease])), part(own)]);
   const share = (i: number) => (shares ? formatBirr(shares[i], locale) : "–");
   const field = "num h-12 w-20 text-center";
 
