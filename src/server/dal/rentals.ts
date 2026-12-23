@@ -476,6 +476,26 @@ export async function listSeekersForUnit(unitId: string): Promise<SeekerMatch[]>
   return data.map((m) => ({ requestId: m.request_id!, name: m.client_name!, phone: m.client_phone, maxPrice: n(m.max_price), alerted: Boolean(m.alerted) }));
 }
 
+export type SeekerForDoor = { unitId: string; requestId: string; name: string; phone: string | null; propertyName: string; unitLabel: string; kind: string; rent: number };
+
+/** Everybody looking for a place that one of the empty doors would suit, one line per person: the cheapest door that fits. */
+export async function listSeekersForEmptyDoors(): Promise<SeekerForDoor[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("rn_vacancy_matches").select("unit_id, request_id, client_name, client_phone").order("request_id").order("unit_id").limit(1000);
+  if (error) throw error;
+  const doors = await readByIds([...new Set(data.map((m) => m.unit_id!))], (some, from, to) => supabase.from("rn_unit_board").select("id, property_name, label, kind, monthly_rent, lease_id").in("id", some).order("id").range(from, to));
+  const byId = new Map(doors.filter((d) => !d.lease_id).map((d) => [d.id, d]));
+  const best = new Map<string, SeekerForDoor>();
+  for (const m of data) {
+    const d = byId.get(m.unit_id!);
+    if (!d) continue;
+    const known = best.get(m.request_id!);
+    if (known && known.rent <= n(d.monthly_rent)) continue;
+    best.set(m.request_id!, { unitId: d.id!, requestId: m.request_id!, name: m.client_name!, phone: m.client_phone, propertyName: d.property_name!, unitLabel: d.label!, kind: d.kind!, rent: n(d.monthly_rent) });
+  }
+  return [...best.values()];
+}
+
 /** Queues one SMS per matching seeker not yet told about this door; returns how many were queued. */
 export async function alertSeekers(unitId: string): Promise<Result<number>> {
   const supabase = await createClient();

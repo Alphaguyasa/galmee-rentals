@@ -8,13 +8,13 @@ import { addisDay } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import type { PhoneMessageGroup } from "@/lib/galmee/phone-messages";
 import { formatBirr } from "@/lib/money";
-import { listDueSoon, listLate } from "@/server/dal/rentals";
+import { listDueSoon, listLate, listSeekersForEmptyDoors } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
 
 /** Rent reminders written and ready, sent from the landlord's own phone one tap at a time. */
 export default async function MessagesPage() {
   const today = addisDay();
-  const [{ tenant, userId }, late, soon, t, tLate, locale] = await Promise.all([getSession(), listLate(), listDueSoon(today), getTranslations("phoneReminders"), getTranslations("late"), getLocale() as Promise<Locale>]);
+  const [{ tenant, userId }, late, soon, seekers, t, tLate, locale] = await Promise.all([getSession(), listLate(), listDueSoon(today), listSeekersForEmptyDoors(), getTranslations("phoneReminders"), getTranslations("late"), getLocale() as Promise<Locale>]);
   const day = (d: string) => formatEthiopianDate(d, locale, { withEra: false });
   const birr = (n: number) => formatBirr(n, locale);
   const lateNow = new Set(late.map((r) => r.leaseId));
@@ -44,6 +44,16 @@ export default async function MessagesPage() {
           phone: r.tenantPhone,
           text: text(r.tenantName, t("soonText", { unit: r.unitLabel, amount: birr(r.amount), date: day(r.dueOn) })),
         })),
+    },
+    {
+      title: t("seekers"),
+      rows: seekers.map((s) => ({
+        key: `door:${s.requestId}:${s.unitId}`,
+        name: s.name,
+        detail: `${s.propertyName}, ${s.unitLabel} · ${birr(s.rent)}`,
+        phone: s.phone,
+        text: text(s.name, t("seekerText", { property: s.propertyName, unit: s.unitLabel, amount: birr(s.rent) })),
+      })),
     },
   ].filter((g) => g.rows.length > 0);
 

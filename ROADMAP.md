@@ -129,7 +129,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 ## M-papers: telling renters, and papers to sign
 
-- [x] Messages to send today: late rent and rent due in the next 3 days, each opened in the SMS app of the landlord's phone with the number and the words filled in; the list remembers which were opened
+- [x] Messages to send today: late rent and rent due in the next 3 days, and people looking for a place like an empty door, each opened in the SMS app of the landlord's phone with the number and the words filled in; the list remembers which were opened
 - [x] Taking rent: what is late, all that is owed, or one to three months ahead in one tap, and the change to give back for cash
 - [x] A rental contract to sign, filled from the rental: what is not agreed on is unticked and left off the paper, with room for own lines and two witnesses
 - [x] A letter about late rent with every open bill, the sum and until when it is to be paid

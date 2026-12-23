@@ -71,7 +71,7 @@ export default async function LateLetterPage({ params, searchParams }: { params:
             <span className="whitespace-nowrap">{birr(sum)}</span>
           </li>
         </ul>
-        <p className="font-semibold">{t("until", { date: date(shiftDay(today, days)) })}</p>
+        <p className="font-semibold">{t("until", { date: formatEthiopianDate(shiftDay(today, days), locale, { withEra: false }) })}</p>
         <p>{t("talk")}</p>
         <div className="grid grid-cols-2 gap-8 pt-14 break-inside-avoid">
           <p className="border-t border-foreground pt-1 text-sm">{t("sign")}</p>

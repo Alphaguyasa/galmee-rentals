@@ -678,7 +678,9 @@
     "soon": "Kan guyyoota 3 itti aananitti kaffalamu",
     "dueOn": "kan kaffalamu {date}",
     "lateText": "Kiraan {unit} {date} irraa eegalee barfateera. Kan hafe: {amount}. Maaloo har'a kaffalaa ykn nuuf bilbilaa.",
-    "soonText": "Kiraan {unit}, {amount}, guyyaan kaffaltii isaa {date} dha. Galatoomaa!"
+    "soonText": "Kiraan {unit}, {amount}, guyyaan kaffaltii isaa {date} dha. Galatoomaa!",
+    "seekers": "Warra balbala akka kan keessan duwwaa barbaadan",
+    "seekerText": "Bakki isinii ta'uu danda'u duwwaadha: {property}, {unit}, ji'atti {amount}. Ilaaluu barbaadduu? Nuuf bilbilaa."
   },
   "contract": {
     "title": "Waliigaltee kiraa",

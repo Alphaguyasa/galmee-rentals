@@ -678,7 +678,9 @@
     "soon": "በቀጣዮቹ 3 ቀናት የሚከፈል",
     "dueOn": "የሚከፈልበት {date}",
     "lateText": "የ{unit} ኪራይ ከ{date} ጀምሮ ዘግይቷል። ገና የሚከፈል፦ {amount}። እባክዎ ዛሬ ይክፈሉ ወይም ይደውሉልን።",
-    "soonText": "የ{unit} ኪራይ {amount} የሚከፈልበት ቀን {date} ነው። እናመሰግናለን!"
+    "soonText": "የ{unit} ኪራይ {amount} የሚከፈልበት ቀን {date} ነው። እናመሰግናለን!",
+    "seekers": "ባዶ በርዎን የሚመስል ቦታ የሚፈልጉ",
+    "seekerText": "ሊስማማዎ የሚችል ቦታ ተለቋል፦ {property}፣ {unit}፣ በወር {amount}። ማየት ይፈልጋሉ? ይደውሉልን።"
   },
   "contract": {
     "title": "የኪራይ ውል",

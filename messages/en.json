@@ -678,7 +678,9 @@
     "soon": "Due in the next 3 days",
     "dueOn": "due {date}",
     "lateText": "The rent for {unit} is late since {date}. Still to pay: {amount}. Please pay or call us today.",
-    "soonText": "The rent for {unit}, {amount}, is due on {date}. Thank you!"
+    "soonText": "The rent for {unit}, {amount}, is due on {date}. Thank you!",
+    "seekers": "People looking for a door like your empty one",
+    "seekerText": "A place that may suit you is free: {property}, {unit}, {amount} a month. Would you like to see it? Call us."
   },
   "contract": {
     "title": "Rental contract",
