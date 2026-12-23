@@ -12,7 +12,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M-next: Tier 1 close-out
 
 - [x] Daily schedule that makes the bills of a new Ethiopian month (every night at 00:05)
-- [ ] Rent receipt layout + print/Telegram (58/80 mm print and reprint are in, numbered RENT-000001 per landlord; Telegram copy still to do)
+- [x] Rent receipt layout + print/Telegram (58/80 mm print and reprint, numbered RENT-000001 per landlord; the same receipt as a text for Telegram or SMS)
 - [x] Reminder SMS rows: 3-days-before + due-date generator ("Send rent reminders now" on the rent screen; the daily run joins the billing schedule)
 
 ## M-after: Tier 2 and 3
@@ -81,7 +81,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
+- [x] Receipt printing (58/80 mm thermal), and the receipt as an SMS or in Telegram from the phone
 - [x] Data import from Excel/CSV: the rent book, one row per door with its renter, paid-until day (Ethiopian or Gregorian), due day and deposit; every row checked before saving, nothing added twice
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
@@ -126,3 +126,10 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the leases that are behind with the rent, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
 - [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-papers: telling renters, and papers to sign
+
+- [x] Messages to send today: late rent and rent due in the next 3 days, each opened in the SMS app of the landlord's phone with the number and the words filled in; the list remembers which were opened
+- [x] Taking rent: what is late, all that is owed, or one to three months ahead in one tap, and the change to give back for cash
+- [x] A rental contract to sign, filled from the rental: what is not agreed on is unticked and left off the paper, with room for own lines and two witnesses
+- [x] A letter about late rent with every open bill, the sum and until when it is to be paid

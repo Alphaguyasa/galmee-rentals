@@ -5,6 +5,7 @@ import { cancelPaymentAction } from "@/actions/corrections";
 import { ReasonForm } from "@/components/rentals/reason-form";
 import { PrintReceiptButton } from "@/components/galmee/print-receipt-button";
 import { Receipt } from "@/components/galmee/receipt";
+import { SendText } from "@/components/galmee/send-text";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { CANCEL_REASONS } from "@/lib/corrections";
@@ -31,10 +32,11 @@ export default async function RentReceiptPage({
   if (!parsed.success) notFound();
   const width = (await searchParams).w === "80" ? 80 : 58;
 
-  const [session, payment, t, tFix, locale] = await Promise.all([
+  const [session, payment, t, tLease, tFix, locale] = await Promise.all([
     getSession(),
     getRentReceipt(parsed.data),
     getTranslations("receipt"),
+    getTranslations("lease"),
     getTranslations("corrections"),
     getLocale() as Promise<Locale>,
   ]);
@@ -49,6 +51,16 @@ export default async function RentReceiptPage({
     door: (door) => door,
   });
   const data = cancelled ? { ...receipt, footer: tFix("cancelled") } : receipt;
+  const text = [
+    `${session.tenant.name}, ${formatEthiopianDate(payment.createdAt, locale)}`,
+    `${payment.tenantName}, ${payment.door}`,
+    ...receipt.lines.map((l) => `${l.name}: ${formatBirr(l.total ?? 0, locale)}`),
+    `${tLease("paidNow")}: ${formatBirr(payment.amount, locale)}`,
+    payment.snapshot && payment.snapshot.balanceAfter > 0 ? `${tLease("owes")}: ${formatBirr(payment.snapshot.balanceAfter, locale)}` : null,
+    payment.receiptNo,
+  ]
+    .filter(Boolean)
+    .join("\n");
   const base = `/receipts/${parsed.data}`;
 
   return (
@@ -88,6 +100,7 @@ export default async function RentReceiptPage({
           {t("back")}
         </Link>
       </div>
+      {cancelled ? null : <SendText phone={payment.tenantPhone} text={text} lang={locale} />}
       {fixes && !cancelled && session.profile.role !== "staff" ? (
         <details className="rounded-md border bg-card p-3">
           <summary className="cursor-pointer font-semibold">{tFix("paymentOpen")}</summary>

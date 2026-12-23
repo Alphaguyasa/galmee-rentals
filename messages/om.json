@@ -109,7 +109,15 @@
     "editSaved": "Olkaa'ameera.",
     "name": "Maqaa kireeffataa",
     "phone": "Lakkoofsa bilbilaa",
-    "statement": "Ibsa herrega waggaa maxxansuuf"
+    "statement": "Ibsa herrega waggaa maxxansuuf",
+    "paidNow": "Kan kaffalame",
+    "contract": "Waliigaltee kiraa mallatteeffamu",
+    "lateLetter": "Xalayaa waa'ee kiraa barfate",
+    "quick": {
+      "late": "Barfate: {amount}",
+      "owed": "Liqii hunda: {amount}",
+      "months": "Ji'a {count} dursee: {amount}"
+    }
   },
   "rent": {
     "monthNav": "Ji'a",
@@ -659,5 +667,64 @@
       "wrongProperty": "Qabeenya dogoggoraa",
       "twice": "Al lama galmaa'e"
     }
+  },
+  "phoneReminders": {
+    "link": "Bilbila kana irraa yaadachiisa ergi",
+    "title": "Ergaawwan har'a ergaman",
+    "empty": "Har'a namni yaadachiisni isa barbaachisu hin jiru.",
+    "text": "{business}: Akkam {name}. {body}",
+    "late": "Kiraa barfate",
+    "soon": "Kan guyyoota 3 itti aananitti kaffalamu",
+    "dueOn": "kan kaffalamu {date}",
+    "lateText": "Kiraan {unit} {date} irraa eegalee barfateera. Kan hafe: {amount}. Maaloo har'a kaffalaa ykn nuuf bilbilaa.",
+    "soonText": "Kiraan {unit}, {amount}, guyyaan kaffaltii isaa {date} dha. Galatoomaa!"
+  },
+  "contract": {
+    "title": "Waliigaltee kiraa",
+    "advice": "Waliigaltee salphaa ittiin jalqabamu malee gorsa seeraa miti. Mana jireenyaatiif waliigalteen galmaa'uu fi yeroo hammamiif ta'uu akka qabu waajjira naannoo keessanii gaafadhaa. Kan irratti hin waliigalle mallattoo irraa kaasaa.",
+    "landlord": "Kireessaa",
+    "renter": "Kireeffataa",
+    "phone": "Bilbila kireeffataa",
+    "place": "Kan kireeffame",
+    "placeValue": "{property}, balbala {unit}",
+    "start": "Irraa eegalee",
+    "rent": "Kiraa ji'aa",
+    "dueDay": "Kiraan kan kaffalamu",
+    "dueDayValue": "ji'a hundaa guyyaa {day}",
+    "deposit": "Qabsiisa",
+    "noDeposit": "hin jiru",
+    "idRenter": "Lakkoofsa waraqaa eenyummaa kireeffataa",
+    "until": "Hanga",
+    "rules": "Kan irratti waliigalle",
+    "rulesHint": "Sararoonni mallattoon irraa kaafame waraqaa irratti hin maxxanfaman. Sararoonni duwwaan kan mataa keessaniiti.",
+    "rule": {
+      "pay": "Kiraan yoo ture ji'a hundaa guyyaa {day} kaffalama. Kaffaltii hundaaf nagaheen kennama.",
+      "bills": "Armaan gaditti yoo addaan hin barreeffamne, kaffaltiin bishaanii fi ibsaa kan kireeffataati.",
+      "care": "Kireeffataan mana kunuunsa; yeroo gad lakkisu qulqulluu fi guutuu deebisa. Dulloomni itti fayyadama barame balleessaa kireeffataa miti.",
+      "sublet": "Kireeffataan hayyama barreeffamaa kireessaa malee nama biraaf hin kireessu.",
+      "repairs": "Kireessaan gamoo ni suphisiisa. Kireeffataan wanti cabe yoo jiraate battalatti beeksisa.",
+      "leave": "Kan waliigaltee kana dhaabuu barbaadu akka seerri gaafatutti yeroo ga'aa kennee barreeffamaan beeksisa.",
+      "deposit": "Yeroo kireeffataan ba'u, kiraan hin kaffalamnee fi miidhaan hir'ifamee qabsiisni ni deebi'aaf; waraqaan lamaan isaanii agarsiisus ni kennama."
+    },
+    "signLandlord": "Mallattoo kireessaa",
+    "signRenter": "Mallattoo kireeffataa",
+    "witness1": "Ragaa tokkoffaa, maqaa fi mallattoo",
+    "witness2": "Ragaa lammaffaa, maqaa fi mallattoo",
+    "print": "Maxxansi"
+  },
+  "lateLetter": {
+    "within": "Kan kaffalamu",
+    "days": "guyyaa {count} keessatti",
+    "where": "{property}, balbala {unit}",
+    "title": "Waa'ee kiraa hin kaffalamne",
+    "body": "Akka galmee keenyaatti kaffaltiiwwan kun nu hin geenye:",
+    "rentOf": "Kiraa {month}",
+    "dueOn": "guyyaan isaa {date} ture",
+    "sum": "Kan hafe",
+    "until": "Maaloo hanga {date} kaffalaa.",
+    "talk": "Yoo duraan kaffaltan maaloo nagahee nutti agarsiisaa. Al tokkotti hunda kaffaluu yoo hin dandeenye guyyaa sana dura dhuftanii nu haasofsiisaa.",
+    "sign": "Mallattoo kireessaa",
+    "received": "Kan fudhate: maqaa, guyyaa fi mallattoo",
+    "print": "Maxxansi"
   }
 }

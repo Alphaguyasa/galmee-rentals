@@ -109,7 +109,15 @@
     "editSaved": "Saved.",
     "name": "Tenant name",
     "phone": "Phone number",
-    "statement": "Statement of the year to print"
+    "statement": "Statement of the year to print",
+    "paidNow": "Paid",
+    "contract": "Rental contract to sign",
+    "lateLetter": "Letter about late rent",
+    "quick": {
+      "late": "Late: {amount}",
+      "owed": "All that is owed: {amount}",
+      "months": "{count, plural, one {# month ahead} other {# months ahead}}: {amount}"
+    }
   },
   "rent": {
     "monthNav": "Month",
@@ -659,5 +667,64 @@
       "wrongProperty": "Wrong property",
       "twice": "Written down twice"
     }
+  },
+  "phoneReminders": {
+    "link": "Send reminders from this phone",
+    "title": "Messages to send today",
+    "empty": "Nobody needs a reminder today.",
+    "text": "{business}: Hello {name}. {body}",
+    "late": "Late rent",
+    "soon": "Due in the next 3 days",
+    "dueOn": "due {date}",
+    "lateText": "The rent for {unit} is late since {date}. Still to pay: {amount}. Please pay or call us today.",
+    "soonText": "The rent for {unit}, {amount}, is due on {date}. Thank you!"
+  },
+  "contract": {
+    "title": "Rental contract",
+    "advice": "A simple contract to start from, not legal advice. For homes, ask the local office whether the contract has to be registered there and how long it must run. Untick what you do not agree on.",
+    "landlord": "Landlord",
+    "renter": "Renter",
+    "phone": "Phone of the renter",
+    "place": "What is rented",
+    "placeValue": "{property}, door {unit}",
+    "start": "From",
+    "rent": "Rent for a month",
+    "dueDay": "Rent is due",
+    "dueDayValue": "on day {day} of each Ethiopian month",
+    "deposit": "Deposit",
+    "noDeposit": "none",
+    "idRenter": "ID number of the renter",
+    "until": "Until",
+    "rules": "What we agree on",
+    "rulesHint": "Unticked lines are left off the paper. The empty lines are for your own.",
+    "rule": {
+      "pay": "The rent is paid on day {day} of each Ethiopian month at the latest. A receipt is given for every payment.",
+      "bills": "The renter pays for water and electricity, unless it is written differently below.",
+      "care": "The renter takes care of the rooms and gives them back clean and whole. Normal wear is not the renter's fault.",
+      "sublet": "The renter does not rent the rooms on to others without a written yes from the landlord.",
+      "repairs": "The landlord repairs the building. The renter says at once when something is broken.",
+      "leave": "Whoever wants to end the contract says so in writing in good time, as the law asks.",
+      "deposit": "The deposit is given back when the renter leaves, less unpaid rent and damage, with a paper that shows both."
+    },
+    "signLandlord": "Signature of the landlord",
+    "signRenter": "Signature of the renter",
+    "witness1": "First witness, name and signature",
+    "witness2": "Second witness, name and signature",
+    "print": "Print"
+  },
+  "lateLetter": {
+    "within": "To pay within",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "where": "{property}, door {unit}",
+    "title": "About the rent that is still open",
+    "body": "According to our book these payments have not reached us:",
+    "rentOf": "Rent for {month}",
+    "dueOn": "was due on {date}",
+    "sum": "Still to pay",
+    "until": "Please pay by {date}.",
+    "talk": "If you have paid already, please show us the receipt. If you cannot pay everything at once, come and talk to us before that day.",
+    "sign": "Signature of the landlord",
+    "received": "Received: name, day and signature",
+    "print": "Print"
   }
 }

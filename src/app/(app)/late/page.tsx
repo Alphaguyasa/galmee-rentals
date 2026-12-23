@@ -13,12 +13,13 @@ import { cn } from "@/lib/utils";
 import { listLate } from "@/server/dal/rentals";
 
 export default async function LatePage() {
-  const [t, locale, rows] = await Promise.all([getTranslations("late"), getLocale() as Promise<Locale>, listLate()]);
+  const [t, tMsg, locale, rows] = await Promise.all([getTranslations("late"), getTranslations("phoneReminders"), getLocale() as Promise<Locale>, listLate()]);
   const total = rows.reduce((sum, r) => sum + r.overdue, 0);
   const today = addisDay();
   return (
     <div className="grid gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+      <Link href="/messages" className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-primary underline underline-offset-4">{tMsg("link")}</Link>
       {rows.length === 0 ? (
         <EmptyState icon={CircleCheck} message={t("empty")} />
       ) : (

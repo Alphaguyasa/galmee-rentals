@@ -11,16 +11,17 @@ import { ActionForm } from "@/components/rentals/action-form";
 import { voidChargeAction } from "@/actions/corrections";
 import { RentAndBills } from "@/components/rentals/rent-and-bills";
 import { DepositSection } from "@/components/rentals/deposit-section";
+import { PayFields } from "@/components/rentals/pay-fields";
 import { PayForm } from "@/components/rentals/pay-form";
 import { RenterEdit } from "@/components/rentals/renter-edit";
-import { BirrField } from "@/components/rentals/birr-field";
 import { Field } from "@/components/rentals/field";
-import { DateField, SelectField } from "@/components/rentals/fields";
+import { DateField } from "@/components/rentals/fields";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { ETHIOPIAN_MONTHS, formatEthiopianDate, parseGregorian, toEthiopian } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
+import { usualAmounts } from "@/lib/rent-amounts";
 import { cn } from "@/lib/utils";
 import { getCorrections } from "@/server/dal/corrections";
 import { listDepositMoves } from "@/server/dal/deposits";
@@ -117,9 +118,12 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
         <section className="grid gap-3 rounded-md border bg-card p-3">
           <h2 className="text-xl font-bold">{t("takeRent")}</h2>
           <PayForm lease={lease.id} submitLabel={t("record")}>
-            <BirrField name="amount" label={t("amount")} required defaultValue={String(suggested)} />
-            <SelectField name="method" label={t("method")} defaultValue="cash" options={PAY_METHODS.map((m) => ({ value: m, label: tMethods(m) }))} />
-            <Field name="reference" label={t("reference")} />
+            <PayFields
+              key={`${lease.openBalance}:${lease.monthlyRent}`}
+              start={String(suggested)}
+              amounts={usualAmounts({ overdue: lease.overdue, owed: lease.openBalance, rent: lease.monthlyRent, active })}
+              methods={PAY_METHODS.map((m) => ({ value: m, label: tMethods(m) }))}
+            />
           </PayForm>
           {active ? <p className="text-sm text-muted-foreground">{t("advanceNote")}</p> : null}
         </section>
@@ -193,6 +197,21 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
             ))}
           </ListSheet>
         </section>
+      ) : null}
+
+      {canManage ? (
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/leases/${lease.id}/contract`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 bg-card whitespace-normal")}>
+            <FileText className="size-4" aria-hidden />
+            {t("contract")}
+          </Link>
+          {lease.overdue > 0 ? (
+            <Link href={`/leases/${lease.id}/letter`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 bg-card whitespace-normal")}>
+              <FileText className="size-4" aria-hidden />
+              {t("lateLetter")}
+            </Link>
+          ) : null}
+        </div>
       ) : null}
 
       {lease.invoices.length > 0 || lease.payments.length > 0 ? (
