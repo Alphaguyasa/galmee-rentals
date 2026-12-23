@@ -133,3 +133,4 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Taking rent: what is late, all that is owed, or one to three months ahead in one tap, and the change to give back for cash
 - [x] A rental contract to sign, filled from the rental: what is not agreed on is unticked and left off the paper, with room for own lines and two witnesses
 - [x] A letter about late rent with every open bill, the sum and until when it is to be paid
+- [x] A sheet for the state of the rooms, filled in and signed on moving in and on leaving, with keys and meter readings

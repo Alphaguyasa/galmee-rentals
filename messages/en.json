@@ -117,7 +117,8 @@
       "late": "Late: {amount}",
       "owed": "All that is owed: {amount}",
       "months": "{count, plural, one {# month ahead} other {# months ahead}}: {amount}"
-    }
+    },
+    "handover": "Sheet for moving in and out"
   },
   "rent": {
     "monthNav": "Month",
@@ -725,6 +726,34 @@
     "talk": "If you have paid already, please show us the receipt. If you cannot pay everything at once, come and talk to us before that day.",
     "sign": "Signature of the landlord",
     "received": "Received: name, day and signature",
+    "print": "Print"
+  },
+  "handover": {
+    "title": "State of the rooms",
+    "hint": "Print it once. Fill the first column together when the renter moves in and the second when he leaves; both sign each time.",
+    "where": "{property}, door {unit}",
+    "since": "from {date}",
+    "part": "What",
+    "in": "When moving in",
+    "out": "When leaving",
+    "parts": {
+      "walls": "Walls and ceiling",
+      "floor": "Floor",
+      "doors": "Doors and locks",
+      "windows": "Windows and glass",
+      "power": "Lamps and sockets",
+      "water": "Taps and pipes",
+      "toilet": "Toilet and shower",
+      "kitchen": "Kitchen",
+      "furniture": "Furniture that belongs to the house",
+      "other": "Other"
+    },
+    "keys": "Number of keys",
+    "powerMeter": "Electricity meter shows",
+    "waterMeter": "Water meter shows",
+    "date": "Date",
+    "signLandlord": "Signature of the landlord",
+    "signRenter": "Signature of the renter",
     "print": "Print"
   }
 }

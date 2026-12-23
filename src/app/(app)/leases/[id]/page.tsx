@@ -205,6 +205,10 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
             <FileText className="size-4" aria-hidden />
             {t("contract")}
           </Link>
+          <Link href={`/leases/${lease.id}/handover`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 bg-card whitespace-normal")}>
+            <FileText className="size-4" aria-hidden />
+            {t("handover")}
+          </Link>
           {lease.overdue > 0 ? (
             <Link href={`/leases/${lease.id}/letter`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 bg-card whitespace-normal")}>
               <FileText className="size-4" aria-hidden />

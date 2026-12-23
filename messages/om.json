@@ -117,7 +117,8 @@
       "late": "Barfate: {amount}",
       "owed": "Liqii hunda: {amount}",
       "months": "Ji'a {count} dursee: {amount}"
-    }
+    },
+    "handover": "Waraqaa yeroo galanii fi ba'an"
   },
   "rent": {
     "monthNav": "Ji'a",
@@ -725,6 +726,34 @@
     "talk": "Yoo duraan kaffaltan maaloo nagahee nutti agarsiisaa. Al tokkotti hunda kaffaluu yoo hin dandeenye guyyaa sana dura dhuftanii nu haasofsiisaa.",
     "sign": "Mallattoo kireessaa",
     "received": "Kan fudhate: maqaa, guyyaa fi mallattoo",
+    "print": "Maxxansi"
+  },
+  "handover": {
+    "title": "Haala mana",
+    "hint": "Al tokko maxxansaa. Yeroo kireeffataan galu tarjaa jalqabaa, yeroo ba'u isa lammaffaa waliin guutaa; yeroo hunda lamaan keessan mallatteessaa.",
+    "where": "{property}, balbala {unit}",
+    "since": "{date} irraa eegalee",
+    "part": "Maal",
+    "in": "Yeroo galu",
+    "out": "Yeroo ba'u",
+    "parts": {
+      "walls": "Keenyanii fi baaxii",
+      "floor": "Lafa",
+      "doors": "Balbalootaa fi furtuu",
+      "windows": "Foddaa fi fuullee",
+      "power": "Ampoolii fi sookeetii",
+      "water": "Ujummoo bishaanii",
+      "toilet": "Mana fincaanii fi dhiqannaa",
+      "kitchen": "Mana nyaataa",
+      "furniture": "Meeshaalee kan manaa",
+      "other": "Kan biraa"
+    },
+    "keys": "Baay'ina furtuu",
+    "powerMeter": "Lakkooftuun ibsaa kan agarsiisu",
+    "waterMeter": "Lakkooftuun bishaanii kan agarsiisu",
+    "date": "Guyyaa",
+    "signLandlord": "Mallattoo kireessaa",
+    "signRenter": "Mallattoo kireeffataa",
     "print": "Maxxansi"
   }
 }
