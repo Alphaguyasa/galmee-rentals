@@ -250,7 +250,9 @@
     "charge_paid": "Something was already paid on this bill. Cancel that payment first.",
     "payment_not_found": "That payment was not found.",
     "charge_note": "Say what the bill is for.",
-    "bill_parts": "Type the parts as numbers, with at least one above 0."
+    "bill_parts": "Type the parts as numbers, with at least one above 0.",
+    "property_not_found": "That property was not found.",
+    "cost_not_found": "That cost was not found."
   },
   "methods": {
     "cash": "Cash",
@@ -631,5 +633,30 @@
     "save": "{count, plural, one {Bill # renter} other {Bill the renters}}",
     "saved": "{count, plural, one {# renter was} other {# renters were}} billed, {amount} together.",
     "someMissing": "{count, plural, one {# renter was} other {# renters were}} billed. These are missing; press the button again to bill only them:"
+  },
+  "costs": {
+    "title": "Costs",
+    "add": "Write down a cost",
+    "property": "Property",
+    "door": "Door",
+    "wholeProperty": "The whole property",
+    "day": "When",
+    "note": "Note, for example who did the work",
+    "save": "Save the cost",
+    "empty": "No costs written down for this month.",
+    "left": "Left of what came in",
+    "void": "Cancel this cost",
+    "kinds": {
+      "repair": "Repair",
+      "tax": "Tax",
+      "utilities": "Water and electricity",
+      "wages": "Guard, cleaner, wages",
+      "other": "Other"
+    },
+    "voidReasons": {
+      "wrongAmount": "Wrong amount",
+      "wrongProperty": "Wrong property",
+      "twice": "Written down twice"
+    }
   }
 }

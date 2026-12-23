@@ -1,7 +1,7 @@
 /**
  * The statement an agent hands a landlord: every unit of one property for one Ethiopian
  * month, what was billed, collected and is still owed, the agent's fee on what was
- * collected and what goes to the owner. Money is added in cents so sums never drift.
+ * collected, what was spent on the property and what goes to the owner. Money is added in cents so sums never drift.
  */
 import type { BillRow } from "@/lib/property-report";
 
@@ -15,6 +15,8 @@ export type OwnerStatement = {
   outstanding: number;
   feePercent: number;
   fee: number;
+  /** Repairs and other costs of the property in the month. */
+  costs: number;
   netToOwner: number;
 };
 
@@ -36,7 +38,7 @@ const cents = (n: number) => Math.round(n * 100);
 const byUnit = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
 /** The statement for one property, or null when that property has no bills in the month. */
-export function ownerStatement(rows: BillRow[], propertyName: string, feePercent: number): OwnerStatement | null {
+export function ownerStatement(rows: BillRow[], propertyName: string, feePercent: number, costs = 0): OwnerStatement | null {
   const mine = rows.filter((r) => r.propertyName === propertyName);
   if (mine.length === 0) return null;
   const lines = mine
@@ -61,7 +63,8 @@ export function ownerStatement(rows: BillRow[], propertyName: string, feePercent
     outstanding: outstanding / 100,
     feePercent,
     fee: fee / 100,
-    netToOwner: (collected - fee) / 100,
+    costs,
+    netToOwner: (collected - fee - cents(costs)) / 100,
   };
 }
 

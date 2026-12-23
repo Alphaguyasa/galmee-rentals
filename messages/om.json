@@ -250,7 +250,9 @@
     "charge_paid": "Herrega kana irratti kaffaltiin jira. Dura kaffaltii sana haqi.",
     "payment_not_found": "Kaffaltiin sun hin argamne.",
     "charge_note": "Herregni maaliif akka ta'e barreessi.",
-    "bill_parts": "Qooda lakkoofsaan galchi, yoo xiqqaate tokko 0 ol haa ta'u."
+    "bill_parts": "Qooda lakkoofsaan galchi, yoo xiqqaate tokko 0 ol haa ta'u.",
+    "property_not_found": "Qabeenyi sun hin argamne.",
+    "cost_not_found": "Baasiin sun hin argamne."
   },
   "methods": {
     "cash": "Maallaqa",
@@ -631,5 +633,30 @@
     "save": "Kireeffattoota gaafadhu",
     "saved": "Kireeffattoonni {count} gaafatamaniiru, walumatti {amount}.",
     "someMissing": "Kireeffattoonni {count} gaafatamaniiru. Kun hafaniiru; isaan qofa gaafachuuf ammas tuqi:"
+  },
+  "costs": {
+    "title": "Baasii",
+    "add": "Baasii galmeessi",
+    "property": "Qabeenya",
+    "door": "Balbala",
+    "wholeProperty": "Qabeenya guutuu",
+    "day": "Yoom",
+    "note": "Yaadannoo, fakkeenyaaf eenyutu hojjete",
+    "save": "Baasii olkaa'i",
+    "empty": "Ji'a kanaaf baasiin galmaa'e hin jiru.",
+    "left": "Kan seene irraa hafe",
+    "void": "Baasii kana haqi",
+    "kinds": {
+      "repair": "Suphaa",
+      "tax": "Gibira",
+      "utilities": "Bishaanii fi ibsaa",
+      "wages": "Eegumsa, qulqullina, mindaa",
+      "other": "Kan biraa"
+    },
+    "voidReasons": {
+      "wrongAmount": "Hanga dogoggoraa",
+      "wrongProperty": "Qabeenya dogoggoraa",
+      "twice": "Al lama galmaa'e"
+    }
   }
 }

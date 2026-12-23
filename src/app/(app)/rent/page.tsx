@@ -8,6 +8,7 @@ import { ETHIOPIAN_MONTHS, formatEthiopianDate, parseGregorian, toEthiopian } fr
 import { cashDayStrings } from "@/lib/galmee/cash-day";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { listCosts } from "@/server/dal/costs";
 import { listMonth } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
 
@@ -26,6 +27,9 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
   const { year, month } = parseMonth(y, m, current);
   const [t, tFix, tShared, tReports, tDeposit, locale, rows, { profile }] = await Promise.all([getTranslations("rent"), getTranslations("corrections"), getTranslations("sharedBill"), getTranslations("reports"), getTranslations("deposit"), getLocale() as Promise<Locale>, listMonth(year, month), getSession()]);
   const canReport = profile.role === "owner" || profile.role === "manager";
+
+  const tCosts = await getTranslations("costs");
+  const hasCosts = canReport && (await listCosts(today, today)) !== null;
 
   const billed = rows.reduce((sum, r) => sum + r.amount, 0);
   const collected = rows.reduce((sum, r) => sum + r.paid, 0);
@@ -69,6 +73,11 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
           <Link href="/rent/bill" prefetch={false} className="flex min-h-11 items-center justify-self-start rounded-md border px-3 py-1 text-sm font-semibold">
             {tShared("link")}
           </Link>
+          {hasCosts ? (
+            <Link href={`/rent/costs?y=${year}&m=${month}`} prefetch={false} className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
+              {tCosts("title")}
+            </Link>
+          ) : null}
           <Link href="/deposits" prefetch={false} className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
             {tDeposit("allTitle")}
           </Link>

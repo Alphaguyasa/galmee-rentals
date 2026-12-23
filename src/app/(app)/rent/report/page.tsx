@@ -5,12 +5,14 @@ import { ArrowLeft, Download, FileText } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
+import { costsByProperty, monthDays } from "@/lib/costs";
 import { ETHIOPIAN_MONTHS, parseGregorian, toEthiopian } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { propertyReport } from "@/lib/property-report";
 import { parseEthMonth } from "@/lib/report-month";
 import { cn } from "@/lib/utils";
-import { listMonth } from "@/server/dal/rentals";
+import { listCosts } from "@/server/dal/costs";
+import { listMonth, listProperties } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
 
 /** Owner/manager: collected vs still owed per property for one Ethiopian month, with a CSV of the bills. */
@@ -20,7 +22,10 @@ export default async function RentReportPage({ searchParams }: { searchParams: P
   if (profile.role !== "owner" && profile.role !== "manager") notFound();
   const now = toEthiopian(parseGregorian(addisDay()));
   const { year, month } = parseEthMonth(y, m, { year: now.year, month: Math.min(now.month, 12) });
-  const [t, locale, rows] = await Promise.all([getTranslations("rent"), getLocale() as Promise<Locale>, listMonth(year, month)]);
+  const days = monthDays(year, month);
+  const [t, tCosts, locale, rows, costs, places] = await Promise.all([getTranslations("rent"), getTranslations("costs"), getLocale() as Promise<Locale>, listMonth(year, month), listCosts(days.from, days.to), listProperties()]);
+  const spent = costs ? costsByProperty(costs) : null;
+  const placeIds = new Map(places.map((p) => [p.name, p.id]));
   const report = propertyReport(rows);
   const prev = month === 1 ? { year: year - 1, month: 12 } : { year, month: month - 1 };
   const next = month === 12 ? { year: year + 1, month: 1 } : { year, month: month + 1 };
@@ -79,6 +84,7 @@ export default async function RentReportPage({ searchParams }: { searchParams: P
                       <dd className={cn("num font-semibold", p.outstanding > 0 ? "text-destructive" : "")}>{money(p.outstanding)}</dd>
                     </div>
                   </dl>
+                  {spent ? <Spent label={tCosts("title")} left={tCosts("left")} cost={isTotal ? spent.total : (spent.by.get(placeIds.get(p.propertyName) ?? "") ?? 0)} collected={p.collected} money={money} /> : null}
                   {isTotal ? null : (
                     <Link
                       href={`/rent/report/statement?y=${year}&m=${month}&p=${encodeURIComponent(p.propertyName)}`}
@@ -100,6 +106,23 @@ export default async function RentReportPage({ searchParams }: { searchParams: P
       )}
       {profile.role === "owner" ? <ExportAll /> : null}
     </div>
+  );
+}
+
+/** What was spent in the month, and what is left of the rent and bills that came in. */
+function Spent({ label, left, cost, collected, money }: { label: string; left: string; cost: number; collected: number; money: (n: number) => string }) {
+  const rest = (Math.round(collected * 100) - Math.round(cost * 100)) / 100;
+  return (
+    <dl className="grid grid-cols-2 gap-2 border-t pt-2 text-sm">
+      <div className="grid gap-0.5">
+        <dt className="text-muted-foreground">{label}</dt>
+        <dd className="num font-semibold">{money(cost)}</dd>
+      </div>
+      <div className="grid gap-0.5">
+        <dt className="text-muted-foreground">{left}</dt>
+        <dd className={cn("num font-bold", rest < 0 && "text-destructive")}>{money(rest)}</dd>
+      </div>
+    </dl>
   );
 }
 

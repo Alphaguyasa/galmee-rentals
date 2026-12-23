@@ -8,12 +8,14 @@ import { Label } from "@/components/ui/label";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
+import { costsByProperty, monthDays } from "@/lib/costs";
 import { ETHIOPIAN_MONTHS, formatEthiopianDate, parseGregorian, toEthiopian } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { MAX_FEE_PERCENT, ownerStatement, parseFeePercent, statementProperties } from "@/lib/owner-statement";
 import { parseEthMonth } from "@/lib/report-month";
 import { cn } from "@/lib/utils";
-import { listMonth } from "@/server/dal/rentals";
+import { listCosts } from "@/server/dal/costs";
+import { listMonth, listProperties } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
 
 type Search = { y?: string; m?: string; p?: string; fee?: string };
@@ -25,12 +27,16 @@ export default async function OwnerStatementPage({ searchParams }: { searchParam
   if (profile.role !== "owner" && profile.role !== "manager") notFound();
   const now = toEthiopian(parseGregorian(addisDay()));
   const { year, month } = parseEthMonth(sp.y, sp.m, { year: now.year, month: Math.min(now.month, 12) });
-  const [t, locale, rows] = await Promise.all([getTranslations("statement"), getLocale() as Promise<Locale>, listMonth(year, month)]);
+  const days = monthDays(year, month);
+  const [t, tCosts, locale, rows, costs, places] = await Promise.all([getTranslations("statement"), getTranslations("costs"), getLocale() as Promise<Locale>, listMonth(year, month), listCosts(days.from, days.to), listProperties()]);
   const properties = statementProperties(rows);
   const property = typeof sp.p === "string" && properties.includes(sp.p) ? sp.p : properties[0];
   const feePercent = parseFeePercent(sp.fee);
+  const place = places.find((p) => p.name === property)?.id;
+  const mine = (costs ?? []).filter((c) => c.propertyId === place && c.voidReason === null);
+  const spent = costsByProperty(mine).total;
   // Water, electricity and other bills are not the owner's rent, and carry no agent fee.
-  const statement = property ? ownerStatement(rows.filter((r) => r.kind === "rent"), property, feePercent) : null;
+  const statement = property ? ownerStatement(rows.filter((r) => r.kind === "rent"), property, feePercent, spent) : null;
   const money = (n: number) => formatBirr(n, locale);
   const period = `${ETHIOPIAN_MONTHS[locale][month - 1]} ${year}`;
   const today = addisDay();
@@ -135,6 +141,12 @@ export default async function OwnerStatementPage({ searchParams }: { searchParam
                   <dd className="num">− {money(statement.fee)}</dd>
                 </div>
               ) : null}
+              {mine.map((c) => (
+                <div key={c.id} className="flex justify-between gap-6">
+                  <dt className="min-w-0 text-left break-words">{tCosts(`kinds.${c.kind}`)}{c.note ? `: ${c.note}` : ""}</dt>
+                  <dd className="num shrink-0">− {money(c.amount)}</dd>
+                </div>
+              ))}
               <div className="flex justify-between gap-6 border-t pt-1 text-base font-bold">
                 <dt>{t("net")}</dt>
                 <dd className="num">{money(statement.netToOwner)}</dd>

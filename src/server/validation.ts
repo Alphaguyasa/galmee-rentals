@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CHARGE_KINDS } from "@/lib/corrections";
+import { COST_KINDS } from "@/lib/costs";
 
 export const MIN_PASSWORD = 10;
 
@@ -84,6 +85,11 @@ export const sharedBillSchema = z
   .object({ property: uuid, kind: z.enum(CHARGE_KINDS), amount: money, due: day, note: optionalText(200), clientRef: uuid })
   .refine((c) => c.kind !== "other" || (c.note ?? "").length >= 2, { message: "charge_note", path: ["note"] });
 export const billPart = z.coerce.number().min(0).max(10_000);
+/** What a property cost; "other" has to say what it was. The database checks the same. */
+export const costSchema = z
+  .object({ property: uuid, unit: z.union([z.literal(""), uuid]).transform((v) => v || undefined), kind: z.enum(COST_KINDS), amount: money, day, note: optionalText(200), clientRef: uuid })
+  .refine((c) => c.kind !== "other" || (c.note ?? "").length >= 2, { message: "charge_note", path: ["note"] });
+export const voidCostSchema = z.object({ cost: uuid, reason: z.string().trim().min(2).max(200) });
 export const voidChargeSchema = z.object({ invoice: uuid, reason: z.string().trim().min(2).max(200) });
 
 export const endLeaseSchema = z.object({ lease: uuid, end: day });
