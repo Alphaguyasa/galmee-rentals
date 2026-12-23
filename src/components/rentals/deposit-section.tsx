@@ -110,7 +110,7 @@ export async function DepositSection({
             <ActionForm key={moves.map((m) => m.id + Number(Boolean(m.voided))).join()} action={moveDepositAction} submitLabel={t("save")}>
               <input type="hidden" name="lease" value={lease} />
               <SelectField name="kind" label={t("what")} defaultValue={totals.held > 0 ? "returned" : "received"} options={DEPOSIT_KINDS.map((k) => ({ value: k, label: t(`kinds.${k}`) }))} />
-              <BirrField name="amount" label={t("amount")} required defaultValue={ended && split.giveBack > 0 ? String(split.giveBack) : undefined} />
+              <BirrField id="deposit-amount" name="amount" label={t("amount")} required defaultValue={ended && split.giveBack > 0 ? String(split.giveBack) : undefined} />
               <DateField name="day" label={t("day")} defaultValue={today} />
               <Field name="note" label={t("note")} />
               <p className="text-sm text-muted-foreground">{t("keptHint")}</p>
