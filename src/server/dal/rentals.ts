@@ -2,7 +2,8 @@ import "server-only";
 import { billKind, type BillKind } from "@/lib/corrections";
 import { rentalErrorKey } from "@/lib/rental-errors";
 import { phoneForms, phoneSearch } from "@/lib/phone";
-import { readPages } from "@/lib/read-pages";
+import { emptySince, type EmptyDoor } from "@/lib/empty-doors";
+import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import type { Enums } from "@/lib/database.types";
 import { addisDay } from "@/lib/addis-time";
@@ -69,6 +70,21 @@ export async function listUnits(q: string, filter: UnitFilter): Promise<UnitRow[
     overdue: n(u.overdue),
     oldestOverdueOn: u.oldest_overdue_on,
   }));
+}
+
+/** Since when each of these empty doors is empty. */
+export async function listEmptySince(units: readonly string[], today: string): Promise<Map<string, EmptyDoor>> {
+  if (units.length === 0) return new Map();
+  const supabase = await createClient();
+  const [doors, ended] = await Promise.all([
+    readByIds(units, (some, from, to) => supabase.from("rn_units").select("id, created_at").in("id", some).order("id").range(from, to)),
+    readByIds(units, (some, from, to) => supabase.from("rn_leases").select("id, unit_id, end_on").in("unit_id", some).eq("status", "ended").not("end_on", "is", null).order("id").range(from, to)),
+  ]);
+  return emptySince(
+    doors.map((d) => ({ id: d.id, addedOn: addisDay(d.created_at) })),
+    ended.flatMap((l) => (l.end_on ? [{ unitId: l.unit_id, endOn: l.end_on }] : [])),
+    today,
+  );
 }
 
 export type PropertyRow = { id: string; name: string; address: string | null };
@@ -213,7 +229,7 @@ export async function getRenterStatement(lease: string, from: string, to: string
   return renterStatement(
     bills.rows.map((b) => ({ id: b.id, kind: billKind(kinds.get(b.id)?.kind), note: kinds.get(b.id)?.note ?? null, year: b.eth_year, month: b.eth_month, day: b.due_on, amount: b.amount })),
     payments.rows.map((p) => ({ id: p.id, day: addisDay(p.created_at), amount: p.amount, method: p.method, receiptNo: p.receipt_no })),
-    [...(fixes?.cancelled.values() ?? [])].map((c) => ({ ...c, day: addisDay(c.at) })),
+    [...fixes.cancelled.values()].map((c) => ({ ...c, day: addisDay(c.at) })),
     from,
     to,
   );
@@ -446,11 +462,10 @@ export async function loadDemoData(): Promise<Result> {
 /** A rent payment with what the receipt needs. Reprints read the stored row, never recomputed balances. */
 export async function getRentReceipt(id: string): Promise<(StoredRentPayment & { leaseId: string }) | null> {
   const supabase = await createClient();
-  // select("*") so receipt_no / receipt are read when present without failing on older schemas.
-  const pay = await supabase.from("rn_payments").select("*").eq("id", id).maybeSingle();
+  const pay = await supabase.from("rn_payments").select("lease_id, receipt_no, receipt, created_at, amount, method, reference").eq("id", id).maybeSingle();
   if (pay.error) throw pay.error;
   if (!pay.data) return null;
-  const row = pay.data as typeof pay.data & { receipt_no?: string | null; receipt?: unknown };
+  const row = pay.data;
   const lease = await supabase
     .from("rn_lease_board")
     .select("tenant_name, tenant_phone, property_name, unit_label")
@@ -460,7 +475,7 @@ export async function getRentReceipt(id: string): Promise<(StoredRentPayment & {
   if (!lease.data) return null;
   return {
     leaseId: row.lease_id,
-    receiptNo: row.receipt_no ?? null,
+    receiptNo: row.receipt_no,
     createdAt: row.created_at,
     amount: row.amount,
     method: row.method,

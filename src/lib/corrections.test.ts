@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { billKind, cancelledAsMoney, isMissing, monthsAhead, rentSteps } from "./corrections";
+import { billKind, cancelledAsMoney, monthsAhead, rentSteps } from "./corrections";
 import { cashDay } from "./galmee/cash-day";
 
 describe("monthsAhead", () => {
@@ -32,10 +32,8 @@ describe("cancelled payments and kinds", () => {
     expect(day.cash).toBe(700);
     expect(day.people).toHaveLength(1);
   });
-  it("treats a bill without a kind as rent, and knows a missing table", () => {
+  it("treats a bill without a kind as rent", () => {
     expect(billKind(undefined)).toBe("rent");
     expect(billKind("water")).toBe("water");
-    expect(isMissing({ code: "42703" })).toBe(true);
-    expect(isMissing({ code: "42501" })).toBe(false);
   });
 });

@@ -40,7 +40,7 @@ export default async function RentReceiptPage({
   ]);
   if (!payment) notFound();
   const fixes = await getCorrections(payment.leaseId);
-  const cancelled = fixes?.cancelled.get(parsed.data) ?? null;
+  const cancelled = fixes.cancelled.get(parsed.data) ?? null;
   const receipt = rentReceiptData(payment, { name: session.tenant.name }, locale, {
     rentFor: (month) => t("rentFor", { month }),
     billFor: (kind, month) => `${tFix(`kinds.${kind}`)}: ${month}`,

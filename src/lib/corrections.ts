@@ -7,10 +7,6 @@ export const BILL_KINDS = ["rent", ...CHARGE_KINDS] as const;
 export type BillKind = (typeof BILL_KINDS)[number];
 export const billKind = (v: unknown): BillKind => BILL_KINDS.find((k) => k === v) ?? "rent";
 
-/** The data API's "no such table", "no such function" and "no such column": the database part is not there yet. */
-const MISSING = new Set(["PGRST205", "PGRST202", "PGRST200", "42P01", "42883", "42703"]);
-export const isMissing = (error: { code?: string | null } | null | undefined): boolean => MISSING.has(error?.code ?? "");
-
 export type Cancellation = { paymentId: string; leaseId: string; amount: number; method: string; reason: string; at: string };
 
 /** A cancellation is taken out of the money of its own day, from the person who had recorded the payment. */

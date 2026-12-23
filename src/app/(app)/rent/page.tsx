@@ -24,7 +24,7 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
   const now = toEthiopian(parseGregorian(today));
   const current = { year: now.year, month: Math.min(now.month, 12) };
   const { year, month } = parseMonth(y, m, current);
-  const [t, tFix, tReports, tDeposit, locale, rows, { profile }] = await Promise.all([getTranslations("rent"), getTranslations("corrections"), getTranslations("reports"), getTranslations("deposit"), getLocale() as Promise<Locale>, listMonth(year, month), getSession()]);
+  const [t, tFix, tShared, tReports, tDeposit, locale, rows, { profile }] = await Promise.all([getTranslations("rent"), getTranslations("corrections"), getTranslations("sharedBill"), getTranslations("reports"), getTranslations("deposit"), getLocale() as Promise<Locale>, listMonth(year, month), getSession()]);
   const canReport = profile.role === "owner" || profile.role === "manager";
 
   const billed = rows.reduce((sum, r) => sum + r.amount, 0);
@@ -65,6 +65,9 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
           </Link>
           <Link href="/reports" className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
             {tReports("link")}
+          </Link>
+          <Link href="/rent/bill" prefetch={false} className="flex min-h-11 items-center justify-self-start rounded-md border px-3 py-1 text-sm font-semibold">
+            {tShared("link")}
           </Link>
           <Link href="/deposits" prefetch={false} className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
             {tDeposit("allTitle")}

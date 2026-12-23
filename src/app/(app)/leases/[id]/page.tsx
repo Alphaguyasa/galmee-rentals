@@ -91,7 +91,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
             business: tenant.name,
             name: lease.tenantName,
             balance: lease.openBalance,
-            entries: lease.payments.filter((p) => !fixes?.cancelled.has(p.id)).map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
+            entries: lease.payments.filter((p) => !fixes.cancelled.has(p.id)).map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
           })}
         />
       ) : null}
@@ -156,7 +156,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
             })}
           </ListSheet>
         )}
-        {canManage && fixes
+        {canManage
           ? lease.invoices
               .filter((i) => i.kind !== "rent" && i.paid === 0)
               .map((i) => (
@@ -171,9 +171,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
           : null}
       </section>
 
-      {fixes ? (
-        <RentAndBills lease={lease.id} rent={lease.monthlyRent} fixes={fixes} now={toEthiopian(parseGregorian(today))} today={today} locale={locale} active={active} canManage={canManage} />
-      ) : null}
+      <RentAndBills lease={lease.id} rent={lease.monthlyRent} fixes={fixes} now={toEthiopian(parseGregorian(today))} today={today} locale={locale} active={active} canManage={canManage} />
 
       {lease.payments.length > 0 ? (
         <section className="grid gap-2">
@@ -187,10 +185,10 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
                 sub={
                   <>
                     {`${tMethods(p.method)}${p.reference ? `, ${p.reference}` : ""}`}
-                    {fixes?.cancelled.has(p.id) ? <span className="font-semibold text-destructive">{tFix("cancelled")}</span> : null}
+                    {fixes.cancelled.has(p.id) ? <span className="font-semibold text-destructive">{tFix("cancelled")}</span> : null}
                   </>
                 }
-                right={<span className={cn("num font-semibold", fixes?.cancelled.has(p.id) ? "line-through" : "text-money-in")}>{formatBirr(p.amount, locale)}</span>}
+                right={<span className={cn("num font-semibold", fixes.cancelled.has(p.id) ? "line-through" : "text-money-in")}>{formatBirr(p.amount, locale)}</span>}
               />
             ))}
           </ListSheet>

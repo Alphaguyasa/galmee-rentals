@@ -45,7 +45,11 @@
     },
     "lateLine": "{name}, door {label}",
     "lateAmount": "late {amount}",
-    "loadDemo": "Load demo rentals"
+    "loadDemo": "Load demo rentals",
+    "doorName": "Door {label}",
+    "emptyTotal": "{count, plural, one {# empty door} other {# empty doors}}, {amount} a month not earned",
+    "emptySince": "Empty for {count, plural, one {# day} other {# days}}, since {date}",
+    "neverRented": "Never rented here, added {date}"
   },
   "late": {
     "title": "Late rent",
@@ -245,7 +249,8 @@
     "charge_not_found": "That bill was not found.",
     "charge_paid": "Something was already paid on this bill. Cancel that payment first.",
     "payment_not_found": "That payment was not found.",
-    "charge_note": "Say what the bill is for."
+    "charge_note": "Say what the bill is for.",
+    "bill_parts": "Type the parts as numbers, with at least one above 0."
   },
   "methods": {
     "cash": "Cash",
@@ -612,5 +617,19 @@
     "note": "Bills whose day has not come yet are not counted. The deposit is kept apart from this.",
     "print": "Print or save as PDF",
     "closingPast": "Owed at the end"
+  },
+  "sharedBill": {
+    "link": "One bill for a building",
+    "title": "One bill for a building",
+    "intro": "For one water or electricity meter, a guard or a cleaner: type the whole bill once and each renter owes a part of it.",
+    "nobody": "Nobody rents a door yet.",
+    "amount": "The whole bill",
+    "parts": "Parts",
+    "partsHint": "1 for everybody makes equal parts. Or type how many people live behind each door. 0 leaves someone out.",
+    "own": "You",
+    "ownHint": "Your own part, for empty doors or your home",
+    "save": "{count, plural, one {Bill # renter} other {Bill the renters}}",
+    "saved": "{count, plural, one {# renter was} other {# renters were}} billed, {amount} together.",
+    "someMissing": "{count, plural, one {# renter was} other {# renters were}} billed. These are missing; press the button again to bill only them:"
   }
 }

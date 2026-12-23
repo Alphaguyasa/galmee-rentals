@@ -11,9 +11,11 @@ import { Door, type DoorState } from "@/components/rentals/door";
 import { buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
+import { addisDay } from "@/lib/addis-time";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
-import { listProperties, listUnits, type UnitFilter, type UnitRow } from "@/server/dal/rentals";
+import { listEmptySince, listProperties, listUnits, type UnitFilter, type UnitRow } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
 import { searchParam } from "@/server/validation";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
@@ -44,6 +46,8 @@ export default async function DoorsPage({ searchParams }: { searchParams: Promis
   const let_ = allUnits.filter((u) => u.leaseId).length;
   const late = allUnits.filter((u) => u.overdue > 0);
   const lateTotal = late.reduce((sum, u) => sum + u.overdue, 0);
+  const vacant = allUnits.filter((u) => !u.leaseId);
+  const empty = filter === "vacant" ? await listEmptySince(units.map((u) => u.id), addisDay()) : null;
   const canManage = profile.role !== "staff";
 
   const link = (next: UnitFilter) => {
@@ -108,6 +112,10 @@ export default async function DoorsPage({ searchParams }: { searchParams: Promis
         ))}
       </nav>
 
+      {filter === "vacant" && vacant.length > 0 ? (
+        <p className="num rounded-md border bg-card p-3 font-semibold">{t("emptyTotal", { count: vacant.length, amount: formatBirr(vacant.reduce((sum, u) => sum + u.monthlyRent, 0), locale) })}</p>
+      ) : null}
+
       {groups.size === 0 ? (
         <EmptyState
           icon={query ? SearchX : DoorOpen}
@@ -148,6 +156,24 @@ export default async function DoorsPage({ searchParams }: { searchParams: Promis
                       );
                     })}
                   </ul>
+                  {empty ? (
+                    <ListSheet>
+                      {[...group.units]
+                        .sort((a, b) => (empty.get(b.id)?.days ?? 0) - (empty.get(a.id)?.days ?? 0))
+                        .map((u) => {
+                          const e = empty.get(u.id);
+                          return (
+                            <ListRow
+                              key={u.id}
+                              href={`/units/${u.id}`}
+                              title={t("doorName", { label: u.label })}
+                              sub={e ? <span className="num">{t(e.neverRented ? "neverRented" : "emptySince", { count: e.days, date: formatEthiopianDate(e.since, locale, { withEra: false }) })}</span> : undefined}
+                              right={<span className="num font-semibold">{formatBirr(u.monthlyRent, locale)}</span>}
+                            />
+                          );
+                        })}
+                    </ListSheet>
+                  ) : null}
                   {group.units.some((u) => u.overdue > 0) ? (
                     <ListSheet>
                       {group.units

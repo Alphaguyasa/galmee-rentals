@@ -79,6 +79,11 @@ export const rentChangeSchema = z.object({ lease: uuid, rent: money, from: z.str
 export const chargeSchema = z
   .object({ lease: uuid, kind: z.enum(CHARGE_KINDS), amount: money, due: day, note: optionalText(200), clientRef: uuid })
   .refine((c) => c.kind !== "other" || (c.note ?? "").length >= 2, { message: "charge_note", path: ["note"] });
+/** One bill of a building; the parts come as `part-<lease>` and `part-own`. */
+export const sharedBillSchema = z
+  .object({ property: uuid, kind: z.enum(CHARGE_KINDS), amount: money, due: day, note: optionalText(200), clientRef: uuid })
+  .refine((c) => c.kind !== "other" || (c.note ?? "").length >= 2, { message: "charge_note", path: ["note"] });
+export const billPart = z.coerce.number().min(0).max(10_000);
 export const voidChargeSchema = z.object({ invoice: uuid, reason: z.string().trim().min(2).max(200) });
 
 export const endLeaseSchema = z.object({ lease: uuid, end: day });

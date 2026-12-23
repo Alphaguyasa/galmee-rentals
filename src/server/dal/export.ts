@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
-import { canCorrect, listCancellations } from "./corrections";
+import { listCancellations } from "./corrections";
 import { getSession } from "./session";
 
 /** Rows read per request (the API returns at most 1000) and the most read from one table. */
@@ -77,20 +77,14 @@ export async function exportTenantData(): Promise<ExportResult> {
       readAll("rn_properties", "id, name, address, active, created_at", "created_at"),
       readAll("rn_units", "id, property_id, label, kind, monthly_rent, active, created_at", "created_at"),
       readAll("rn_leases", "id, unit_id, customer_id, start_on, end_on, monthly_rent, due_day, deposit, advance, status, created_by, created_at", "created_at"),
-      readAll("rn_rent_invoices", "id, lease_id, eth_year, eth_month, due_on, amount, paid, balance, voided, created_at", "due_on"),
+      readAll("rn_rent_invoices", "id, lease_id, eth_year, eth_month, due_on, amount, paid, balance, voided, created_at, kind, note, void_reason", "due_on"),
       readAll("rn_payments", "id, lease_id, amount, method, reference, created_by, created_at, client_ref", "created_at"),
       readAll("rn_listings", "id, title, kind, deal, area, bedrooms, price, owner_name, owner_phone, status, created_at", "created_at"),
       readAll("rn_client_requests", "id, client_name, client_phone, deal, kind, area, min_bedrooms, max_price, status, created_at", "created_at"),
       readAll("rn_deposit_moves", "id, lease_id, kind, amount, moved_on, note, created_by, created_at, voided_at, void_reason", "created_at"),
     ]);
     // Bills beside the rent say what they are, and a cancelled payment why.
-    const more = await canCorrect();
-    const [kinds, cancelled] = await Promise.all([
-      more ? readAll("rn_rent_invoices", "id, kind, note, void_reason", "id") : null,
-      listCancellations("2000-01-01T00:00:00Z", new Date(Date.now() + 86_400_000).toISOString()),
-    ]);
-    const kindOf = new Map((kinds?.rows ?? []).map((k) => [String(k.id), k]));
-    for (const i of invoices.rows) Object.assign(i, kindOf.get(String(i.id)) ?? { kind: "rent" });
+    const cancelled = await listCancellations("2000-01-01T00:00:00Z", new Date(Date.now() + 86_400_000).toISOString());
     const gone = new Map(cancelled.rows.map((c) => [c.paymentId, c]));
     for (const p of payments.rows) {
       const c = gone.get(String(p.id));

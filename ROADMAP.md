@@ -113,7 +113,9 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Every door and every late renter is read, also past 500; a phone is found whether it was typed with 0 or +251
 - [x] Read-only when the subscription is not paid: rent waits on the phone instead of being lost, and the form says why
 - [x] Forms keep what was typed when something is refused or the connection drops; a missing record keeps the navigation
-- [ ] A new rent from a chosen month, with the history of rents
-- [ ] Water, electricity and other bills on a renter, beside the rent
-- [ ] Take back a wrong payment, with the reason
+- [x] A new rent from a chosen month, with the history of rents
+- [x] Water, electricity and other bills on a renter, beside the rent
+- [x] Take back a wrong payment, with the reason
+- [x] Empty doors with how long each has been empty and the rent not earned, the longest first
+- [x] One bill for a whole building (one water or electricity meter, a guard): split equally or by the people behind each door, with the owner's own part, to the cent; sent twice it bills nobody twice
 - [x] A renter's statement for one Ethiopian year: every bill and payment with the balance after it, to print or save as PDF
