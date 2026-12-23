@@ -76,7 +76,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 - [ ] Demo tenant "Galmee Rentals Demo" with data (one-tap loader is in the app; the demo account itself must be created first): 4 properties, 30 units, 25 leases, 3 months of rent history
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] The main action works in airplane mode: the screen opens cold from its kept copy, a rent payment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
@@ -120,3 +120,8 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Empty doors with how long each has been empty and the rent not earned, the longest first
 - [x] One bill for a whole building (one water or electricity meter, a guard): split equally or by the people behind each door, with the owner's own part, to the cent; sent twice it bills nobody twice
 - [x] A renter's statement for one Ethiopian year: every bill and payment with the balance after it, to print or save as PDF
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the leases that are behind with the rent, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
