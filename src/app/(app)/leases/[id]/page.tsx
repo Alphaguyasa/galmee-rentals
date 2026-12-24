@@ -11,6 +11,7 @@ import { ActionForm } from "@/components/rentals/action-form";
 import { voidChargeAction } from "@/actions/corrections";
 import { RentAndBills } from "@/components/rentals/rent-and-bills";
 import { DepositSection } from "@/components/rentals/deposit-section";
+import { PaperLang } from "@/components/rentals/paper-lang";
 import { PayFields } from "@/components/rentals/pay-fields";
 import { PayForm } from "@/components/rentals/pay-form";
 import { RenterEdit } from "@/components/rentals/renter-edit";
@@ -21,6 +22,7 @@ import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { ETHIOPIAN_MONTHS, formatEthiopianDate, parseGregorian, toEthiopian } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { usualAmounts } from "@/lib/rent-amounts";
 import { cn } from "@/lib/utils";
 import { getCorrections } from "@/server/dal/corrections";
@@ -46,6 +48,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
   const [lease, moves, fixes, tFix, t, tMethods, locale, { profile, tenant }] = await Promise.all([getLease(id), listDepositMoves(id), getCorrections(id), getTranslations("corrections"), getTranslations("lease"), getTranslations("methods"), getLocale() as Promise<Locale>, getSession()]);
   if (!lease) notFound();
   const tAd = await getTranslations("ad");
+  const paper = await getPaperLocale();
   const today = addisDay();
   const canManage = profile.role !== "staff";
   const active = lease.status === "active";
@@ -85,16 +88,19 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
         <MoneySummaryCard label={t("owes")} figure={formatBirr(lease.openBalance, locale)} />
       )}
       {lease.openBalance > 0 ? (
-        <ShareTextButton
-          lang={locale}
-          text={balanceShareText({
-            lang: locale,
-            business: tenant.name,
-            name: lease.tenantName,
-            balance: lease.openBalance,
-            entries: lease.payments.filter((p) => !fixes.cancelled.has(p.id)).map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
-          })}
-        />
+        <div className="grid justify-items-start gap-1">
+          <PaperLang lang={paper} />
+          <ShareTextButton
+            lang={locale}
+            text={balanceShareText({
+              lang: paper,
+              business: tenant.name,
+              name: lease.tenantName,
+              balance: lease.openBalance,
+              entries: lease.payments.filter((p) => !fixes.cancelled.has(p.id)).map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
+            })}
+          />
+        </div>
       ) : null}
 
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3">

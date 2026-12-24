@@ -27,7 +27,7 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
   const [t, tFix, tShared, tReports, tDeposit, locale, rows, { profile }] = await Promise.all([getTranslations("rent"), getTranslations("corrections"), getTranslations("sharedBill"), getTranslations("reports"), getTranslations("deposit"), getLocale() as Promise<Locale>, listMonth(year, month), getSession()]);
   const canReport = profile.role === "owner" || profile.role === "manager";
 
-  const [tCosts, tYear] = await Promise.all([getTranslations("costs"), getTranslations("rentYear")]);
+  const [tRaise, tCosts, tYear] = await Promise.all([getTranslations("raise"), getTranslations("costs"), getTranslations("rentYear")]);
 
   const billed = rows.reduce((sum, r) => sum + r.amount, 0);
   const collected = rows.reduce((sum, r) => sum + r.paid, 0);
@@ -76,6 +76,9 @@ export default async function RentSchedulePage({ searchParams }: { searchParams:
           </Link>
           <Link href={`/rent/costs?y=${year}&m=${month}`} prefetch={false} className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
             {tCosts("title")}
+          </Link>
+          <Link href="/rent/raise" prefetch={false} className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
+            {tRaise("link")}
           </Link>
           <Link href="/deposits" prefetch={false} className="flex h-11 items-center justify-self-start rounded-md border px-3 text-sm font-semibold">
             {tDeposit("allTitle")}

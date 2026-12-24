@@ -29,6 +29,18 @@ export async function getCorrections(lease: string): Promise<LeaseCorrections> {
   };
 }
 
+/** Rents already agreed on that start in a later month, by rental, the soonest first. */
+export async function listPlannedRents(now: EthMonth): Promise<Map<string, (EthMonth & { rent: number })[]>> {
+  const db = await createClient();
+  const { rows } = await readPages((a, b) => db.from("rn_rent_changes").select("id, lease_id, from_year, from_month, new_rent").gte("from_year", now.year).order("from_year").order("from_month").order("id").range(a, b), 20_000);
+  const out = new Map<string, (EthMonth & { rent: number })[]>();
+  for (const r of rows) {
+    if (r.from_year === now.year && r.from_month <= Math.min(now.month, 12)) continue;
+    out.set(r.lease_id, [...(out.get(r.lease_id) ?? []), { year: r.from_year, month: r.from_month, rent: Number(r.new_rent) }]);
+  }
+  return out;
+}
+
 /** Cancellations made in [from, to), with who had recorded each payment. */
 export async function listCancellations(from: string, to: string): Promise<{ rows: Cancellation[]; recordedBy: Map<string, string | null> }> {
   const supabase = await createClient();

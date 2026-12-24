@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { cancelPaymentAction } from "@/actions/corrections";
 import { ReasonForm } from "@/components/rentals/reason-form";
+import { PaperLang } from "@/components/rentals/paper-lang";
 import { PrintReceiptButton } from "@/components/galmee/print-receipt-button";
 import { Receipt } from "@/components/galmee/receipt";
 import { SendText } from "@/components/galmee/send-text";
@@ -11,6 +12,7 @@ import type { Locale } from "@/i18n/config";
 import { CANCEL_REASONS } from "@/lib/corrections";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { rentReceiptData } from "@/lib/rent-receipt";
 import { cn } from "@/lib/utils";
 import { getCorrections } from "@/server/dal/corrections";
@@ -32,31 +34,33 @@ export default async function RentReceiptPage({
   if (!parsed.success) notFound();
   const width = (await searchParams).w === "80" ? 80 : 58;
 
-  const [session, payment, t, tLease, tFix, locale] = await Promise.all([
+  const [session, payment, t, tFix, locale] = await Promise.all([
     getSession(),
     getRentReceipt(parsed.data),
     getTranslations("receipt"),
-    getTranslations("lease"),
     getTranslations("corrections"),
     getLocale() as Promise<Locale>,
   ]);
   if (!payment) notFound();
+  // The receipt and its text in the renter's language, the rest in ours.
+  const paper = await getPaperLocale();
+  const [r, rLease, rFix] = await Promise.all([getTranslations({ locale: paper, namespace: "receipt" }), getTranslations({ locale: paper, namespace: "lease" }), getTranslations({ locale: paper, namespace: "corrections" })]);
   const fixes = await getCorrections(payment.leaseId);
   const cancelled = fixes.cancelled.get(parsed.data) ?? null;
-  const receipt = rentReceiptData(payment, { name: session.tenant.name }, locale, {
-    rentFor: (month) => t("rentFor", { month }),
-    billFor: (kind, month) => `${tFix(`kinds.${kind}`)}: ${month}`,
-    prepaid: t("prepaid"),
-    payment: t("payment"),
+  const receipt = rentReceiptData(payment, { name: session.tenant.name }, paper, {
+    rentFor: (month) => r("rentFor", { month }),
+    billFor: (kind, month) => `${rFix(`kinds.${kind}`)}: ${month}`,
+    prepaid: r("prepaid"),
+    payment: r("payment"),
     door: (door) => door,
   });
-  const data = cancelled ? { ...receipt, footer: tFix("cancelled") } : receipt;
+  const data = cancelled ? { ...receipt, footer: rFix("cancelled") } : receipt;
   const text = [
-    `${session.tenant.name}, ${formatEthiopianDate(payment.createdAt, locale)}`,
+    `${session.tenant.name}, ${formatEthiopianDate(payment.createdAt, paper)}`,
     `${payment.tenantName}, ${payment.door}`,
-    ...receipt.lines.map((l) => `${l.name}: ${formatBirr(l.total ?? 0, locale)}`),
-    `${tLease("paidNow")}: ${formatBirr(payment.amount, locale)}`,
-    payment.snapshot && payment.snapshot.balanceAfter > 0 ? `${tLease("owes")}: ${formatBirr(payment.snapshot.balanceAfter, locale)}` : null,
+    ...receipt.lines.map((l) => `${l.name}: ${formatBirr(l.total ?? 0, paper)}`),
+    `${rLease("paidNow")}: ${formatBirr(payment.amount, paper)}`,
+    payment.snapshot && payment.snapshot.balanceAfter > 0 ? `${rLease("owes")}: ${formatBirr(payment.snapshot.balanceAfter, paper)}` : null,
     payment.receiptNo,
   ]
     .filter(Boolean)
@@ -91,6 +95,7 @@ export default async function RentReceiptPage({
         ))}
       </div>
 
+      <PaperLang lang={paper} />
       <Receipt data={data} width={width} id={RECEIPT_ID} />
       {payment.receiptNo ? null : <p className="text-sm text-muted-foreground">{t("noNumber")}</p>}
 

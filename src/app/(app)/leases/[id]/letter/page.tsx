@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
+import { PaperLang } from "@/components/rentals/paper-lang";
 import { PrintButton } from "@/components/rentals/print-button";
-import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { ETHIOPIAN_MONTHS, formatEthiopianDate } from "@/lib/ethiopian-date";
 import { shiftDay } from "@/lib/galmee/eth-calendar";
 import { formatBirr } from "@/lib/money";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { cn } from "@/lib/utils";
 import { getLease } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
@@ -21,7 +22,10 @@ export default async function LateLetterPage({ params, searchParams }: { params:
   if (!uuidParam.safeParse(id).success) notFound();
   const { profile, tenant } = await getSession();
   if (profile.role === "staff") redirect(`/leases/${id}`);
-  const [lease, t, tFix, locale] = await Promise.all([getLease(id), getTranslations("lateLetter"), getTranslations("corrections"), getLocale() as Promise<Locale>]);
+  // Paper in the renter's language; what stays on the screen in ours.
+  const locale = await getPaperLocale();
+  const ts = await getTranslations("lateLetter");
+  const [lease, t, tFix] = await Promise.all([getLease(id), getTranslations({ locale, namespace: "lateLetter" }), getTranslations({ locale, namespace: "corrections" })]);
   if (!lease) notFound();
   const today = addisDay();
   const late = lease.invoices.filter((i) => i.balance > 0 && i.dueOn < today).sort((a, b) => a.dueOn.localeCompare(b.dueOn));
@@ -37,15 +41,16 @@ export default async function LateLetterPage({ params, searchParams }: { params:
         <ChevronLeft className="size-4" aria-hidden />
         {lease.tenantName}
       </Link>
-      <nav className="flex flex-wrap items-center gap-2 print:hidden" aria-label={t("within")}>
-        <span className="text-sm">{t("within")}</span>
+      <nav className="flex flex-wrap items-center gap-2 print:hidden" aria-label={ts("within")}>
+        <span className="text-sm">{ts("within")}</span>
         {DAYS.map((d) => (
           <Link key={d} href={`/leases/${id}/letter?days=${d}`} replace aria-current={d === days ? "true" : undefined} className={cn("num inline-flex min-h-11 items-center rounded-md border px-3 text-sm font-semibold", d === days ? "border-primary bg-primary text-primary-foreground" : "bg-card")}>
-            {t("days", { count: d })}
+            {ts("days", { count: d })}
           </Link>
         ))}
       </nav>
-      <article className="grid gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-10">
+      <PaperLang lang={locale} />
+      <article lang={locale} className="grid gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-10">
         <header className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3">
           <p className="text-xl font-bold break-words">{tenant.name}</p>
           <p className="num text-sm">{date(today)}</p>
@@ -78,7 +83,7 @@ export default async function LateLetterPage({ params, searchParams }: { params:
           <p className="border-t border-foreground pt-1 text-sm">{t("received")}</p>
         </div>
       </article>
-      <PrintButton label={t("print")} />
+      <PrintButton label={ts("print")} />
     </div>
   );
 }

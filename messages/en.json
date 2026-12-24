@@ -177,7 +177,12 @@
     "rentAsked": "Rent asked from the next renter",
     "doorState": "On the list",
     "doorOn": "Yes, rented out",
-    "doorOff": "No, not rented out any more"
+    "doorOff": "No, not rented out any more",
+    "unitLabels": "Door numbers or names",
+    "unitLabelsHint": "One door, or many: Room 1-12, Shop 3",
+    "unitLabelsWrong": "This cannot be read. Write for example: Room 1-12, Shop 3",
+    "doorsToAdd": "{count} doors will be added: {doors}.",
+    "doorsThere": "Already there: {doors}."
   },
   "common": {
     "notFoundTitle": "Page not found",
@@ -190,7 +195,8 @@
     "retry": "Try again",
     "today": "Today",
     "skipToContent": "Skip to content",
-    "dayFrom": "Pick {date} or later."
+    "dayFrom": "Pick {date} or later.",
+    "renterLanguage": "The renter's language"
   },
   "roles": {
     "owner": "Owner",
@@ -262,7 +268,8 @@
     "bill_parts": "Type the parts as numbers, with at least one above 0.",
     "property_not_found": "That property was not found.",
     "cost_not_found": "That cost was not found.",
-    "unsure": "The connection broke before an answer came. What you typed is still here, but it may already be saved: look at the list before you send it again."
+    "unsure": "The connection broke before an answer came. What you typed is still here, but it may already be saved: look at the list before you send it again.",
+    "nothing_changed": "Every rent is still the same. Change at least one."
   },
   "methods": {
     "cash": "Cash",
@@ -314,7 +321,10 @@
     },
     "underBudget": "{amount} under budget",
     "atBudget": "at the budget",
-    "callOwnerOf": "Call the owner of {title}"
+    "callOwnerOf": "Call the owner of {title}",
+    "change": "Change",
+    "closed": "Closed ({count})",
+    "reopen": "Open again"
   },
   "seekers": {
     "title": "People looking for a place like this",
@@ -681,7 +691,10 @@
     "lateText": "The rent for {unit} is late since {date}. Still to pay: {amount}. Please pay or call us today.",
     "soonText": "The rent for {unit}, {amount}, is due on {date}. Thank you!",
     "seekers": "People looking for a door like your empty one",
-    "seekerText": "A place that may suit you is free: {property}, {unit}, {amount} a month. Would you like to see it? Call us."
+    "seekerText": "A place that may suit you is free: {property}, {unit}, {amount} a month. Would you like to see it? Call us.",
+    "newRents": "New rents to announce",
+    "newRentFrom": "{amount} from {month}",
+    "newRentText": "From {month} the rent for {unit} is {amount} a month (now {before}). Please call us if you have a question."
   },
   "contract": {
     "title": "Rental contract",
@@ -788,5 +801,23 @@
     "taxIntro": "From Hamle 1 to Sene 30, by property and month, counted on the day the money came in. Bills beside the rent are included, deposits are not.",
     "taxFile": "Tax year {year} (Excel)",
     "taxNote": "The app does not work out the tax: rates and what may be taken off change. Give the file to whoever does your taxes. For one month, use “{file}” on the report by property."
+  },
+  "raise": {
+    "link": "New rent for a building",
+    "title": "New rent for a building",
+    "intro": "One rule for everybody, and any rent can still be changed by hand. Bills of earlier months stay as they are.",
+    "nobody": "Nobody rents here yet.",
+    "more": "How much more",
+    "way": "Counted in",
+    "percent": "Percent",
+    "birr": "Birr",
+    "round": "Round up to",
+    "roundTo": "{n, plural, =1 {Whole birr} other {# birr}}",
+    "now": "now {amount}",
+    "sum": "Together {before} now, {after} then",
+    "save": "Save the new rents",
+    "saved": "{count, plural, =0 {No rent was changed.} one {# rent changed.} other {# rents changed.}}",
+    "tell": "Tell the renters in good time:",
+    "tellLink": "messages ready to send"
   }
 }

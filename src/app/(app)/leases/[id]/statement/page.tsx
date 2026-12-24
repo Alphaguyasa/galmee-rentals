@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { PaperLang } from "@/components/rentals/paper-lang";
 import { PrintButton } from "@/components/rentals/print-button";
 import { buttonVariants } from "@/components/ui/button";
-import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { ETHIOPIAN_MONTHS, formatEthiopianDate } from "@/lib/ethiopian-date";
 import { ethToIso, isoToEth, shiftDay } from "@/lib/galmee/eth-calendar";
 import { formatBirr } from "@/lib/money";
+import { getPaperLocale } from "@/lib/paper-locale";
 import type { StatementEntry } from "@/lib/renter-statement";
 import { cn } from "@/lib/utils";
 import { getLease, getRenterStatement } from "@/server/dal/rentals";
@@ -29,14 +30,16 @@ export default async function RenterStatementPage({ params, searchParams }: { pa
   const from = ethToIso({ year, month: 1, day: 1 });
   const yearEnd = shiftDay(ethToIso({ year: year + 1, month: 1, day: 1 }), -1);
   const to = yearEnd < today ? yearEnd : today;
-  const [s, { tenant }, t, tl, tFix, tMethods, locale] = await Promise.all([
+  // Paper in the renter's language; what stays on the screen in ours.
+  const locale = await getPaperLocale();
+  const ts = await getTranslations("renterStatement");
+  const [s, { tenant }, t, tl, tFix, tMethods] = await Promise.all([
     getRenterStatement(id, from, to),
     getSession(),
-    getTranslations("renterStatement"),
-    getTranslations("lease"),
-    getTranslations("corrections"),
-    getTranslations("methods"),
-    getLocale() as Promise<Locale>,
+    getTranslations({ locale, namespace: "renterStatement" }),
+    getTranslations({ locale, namespace: "lease" }),
+    getTranslations({ locale, namespace: "corrections" }),
+    getTranslations({ locale, namespace: "methods" }),
   ]);
   const birr = (n: number) => formatBirr(Math.abs(n), locale);
   const day = (d: string) => formatEthiopianDate(d, locale, { withEra: false });
@@ -54,16 +57,17 @@ export default async function RenterStatementPage({ params, searchParams }: { pa
         <ChevronLeft className="size-4" aria-hidden />
         {lease.tenantName}
       </Link>
-      <nav aria-label={t("yearNav")} className="flex items-center justify-between gap-2 print:hidden">
+      <nav aria-label={ts("yearNav")} className="flex items-center justify-between gap-2 print:hidden">
         {year > firstYear ? (
-          <Link href={step(year - 1)} aria-label={t("previous")} className={buttonVariants({ variant: "outline", size: "icon" })}><ChevronLeft aria-hidden /></Link>
+          <Link href={step(year - 1)} aria-label={ts("previous")} className={buttonVariants({ variant: "outline", size: "icon" })}><ChevronLeft aria-hidden /></Link>
         ) : <span className="size-11" />}
-        <span className="num font-semibold">{t("year", { year })}</span>
+        <span className="num font-semibold">{ts("year", { year })}</span>
         {year < thisYear ? (
-          <Link href={step(year + 1)} aria-label={t("next")} className={buttonVariants({ variant: "outline", size: "icon" })}><ChevronRight aria-hidden /></Link>
+          <Link href={step(year + 1)} aria-label={ts("next")} className={buttonVariants({ variant: "outline", size: "icon" })}><ChevronRight aria-hidden /></Link>
         ) : <span className="size-11" />}
       </nav>
-      <article className="grid grid-cols-1 gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-10">
+      <PaperLang lang={locale} />
+      <article lang={locale} className="grid grid-cols-1 gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-10">
         <header className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3">
           <p className="text-xl font-bold break-words">{tenant.name}</p>
           <p className="num text-sm">{formatEthiopianDate(today, locale)}</p>
@@ -109,7 +113,7 @@ export default async function RenterStatementPage({ params, searchParams }: { pa
         </dl>
         <p className="text-sm text-muted-foreground">{t("note")}</p>
       </article>
-      <PrintButton label={t("print")} />
+      <PrintButton label={ts("print")} />
     </div>
   );
 }

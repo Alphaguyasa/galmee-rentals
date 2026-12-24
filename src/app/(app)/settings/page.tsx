@@ -3,9 +3,10 @@ import { redirect } from "next/navigation";
 import { ChevronRight, CreditCard, FileSpreadsheet, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { saveAutoRemindersAction } from "@/actions/deposits";
-import { addPropertyAction, addUnitAction, updatePropertyAction, updateUnitAction } from "@/actions/rentals";
+import { addPropertyAction, updatePropertyAction, updateUnitAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
 import { BirrField } from "@/components/rentals/birr-field";
+import { DoorAddForm } from "@/components/rentals/door-add-form";
 import { Field } from "@/components/rentals/field";
 import { SelectField } from "@/components/rentals/fields";
 import type { Locale } from "@/i18n/config";
@@ -105,12 +106,7 @@ export default async function SettingsPage() {
       {properties.length > 0 ? (
         <section className="grid gap-3">
           <h2 className="text-lg font-semibold">{t("units")}</h2>
-          <ActionForm clearOnDone action={addUnitAction} submitLabel={t("addUnit")} doneLabel={t("added")} className="grid gap-3 rounded-md border bg-card p-3">
-            <SelectField name="property" label={t("property")} options={properties.map((p) => ({ value: p.id, label: p.name }))} />
-            <Field name="label" label={t("unitLabel")} required />
-            <SelectField name="kind" label={t("kind")} defaultValue="room" options={kindOptions} />
-            <BirrField name="rent" label={t("monthlyRent")} required />
-          </ActionForm>
+          <DoorAddForm properties={properties} kinds={kindOptions} taken={doors.map(({ propertyId, label }) => ({ propertyId, label }))} />
         </section>
       ) : null}
     </div>

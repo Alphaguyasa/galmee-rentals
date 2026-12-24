@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { z } from "zod";
+import { doorLabels } from "@/lib/door-labels";
 import * as rentals from "@/server/dal/rentals";
 import { getSession, getUserId } from "@/server/dal/session";
 import { clientRequestSchema, closeSchema, endLeaseSchema, formToObject, listingSchema, propertySchema, propertyUpdateSchema, renterSchema, startLeaseSchema, unitSchema, unitUpdateSchema } from "@/server/validation";
@@ -39,9 +41,10 @@ export async function addUnitAction(_prev: ActionState, formData: FormData): Pro
   await requireLogin();
   const denied = await requireManager();
   if (denied) return denied;
-  const parsed = unitSchema.safeParse(formToObject(formData, ["property", "label", "kind", "rent"]));
-  if (!parsed.success) return { error: "form" };
-  const result = await rentals.addUnit(parsed.data);
+  const parsed = unitSchema.extend({ label: z.string().max(400) }).safeParse(formToObject(formData, ["property", "label", "kind", "rent"]));
+  const labels = parsed.success ? doorLabels(parsed.data.label) : null;
+  if (!parsed.success || !labels) return { error: "form" };
+  const result = await rentals.addUnits({ property: parsed.data.property, labels, kind: parsed.data.kind, rent: parsed.data.rent });
   if (!result.ok) return { error: result.error };
   refreshAll();
   return { done: true };
@@ -124,48 +127,69 @@ export async function queueRemindersAction(): Promise<ActionState> {
   return { done: true };
 }
 
-export async function addListingAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
-  const parsed = listingSchema.safeParse(formToObject(formData, ["title", "deal", "kind", "area", "bedrooms", "price", "ownerName", "ownerPhone"]));
-  if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "ownerPhone" ? "phone" : "form" };
-  const result = await rentals.addListing(parsed.data);
+const LISTING_FIELDS = ["title", "deal", "kind", "area", "bedrooms", "price", "ownerName", "ownerPhone"];
+const REQUEST_FIELDS = ["name", "phone", "deal", "kind", "area", "minBedrooms", "maxPrice"];
+
+function brokerAnswer(result: rentals.Result): ActionState {
   if (!result.ok) return { error: result.error };
   revalidatePath("/broker");
   return { done: true };
+}
+
+export async function addListingAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  const parsed = listingSchema.safeParse(formToObject(formData, LISTING_FIELDS));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "ownerPhone" ? "phone" : "form" };
+  return brokerAnswer(await rentals.addListing(parsed.data));
+}
+
+export async function updateListingAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
+  const parsed = listingSchema.extend(closeSchema.shape).safeParse(formToObject(formData, ["id", ...LISTING_FIELDS]));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "ownerPhone" ? "phone" : "form" };
+  const { id, ...listing } = parsed.data;
+  return brokerAnswer(await rentals.updateListing(id, listing));
 }
 
 export async function addClientRequestAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireLogin();
-  const parsed = clientRequestSchema.safeParse(formToObject(formData, ["name", "phone", "deal", "kind", "area", "minBedrooms", "maxPrice"]));
+  const parsed = clientRequestSchema.safeParse(formToObject(formData, REQUEST_FIELDS));
   if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "phone" ? "phone" : "form" };
-  const result = await rentals.addClientRequest(parsed.data);
-  if (!result.ok) return { error: result.error };
-  revalidatePath("/broker");
-  return { done: true };
+  return brokerAnswer(await rentals.addClientRequest(parsed.data));
+}
+
+export async function updateClientRequestAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
+  const parsed = clientRequestSchema.extend(closeSchema.shape).safeParse(formToObject(formData, ["id", ...REQUEST_FIELDS]));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "phone" ? "phone" : "form" };
+  const { id, ...request } = parsed.data;
+  return brokerAnswer(await rentals.updateClientRequest(id, request));
+}
+
+async function setOpen(formData: FormData, open: boolean, write: (id: string, open: boolean) => Promise<rentals.Result>): Promise<ActionState> {
+  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
+  const parsed = closeSchema.safeParse(formToObject(formData, ["id"]));
+  if (!parsed.success) return { error: "form" };
+  return brokerAnswer(await write(parsed.data.id, open));
 }
 
 export async function closeListingAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
-  const denied = await requireManager();
-  if (denied) return denied;
-  const parsed = closeSchema.safeParse(formToObject(formData, ["id"]));
-  if (!parsed.success) return { error: "form" };
-  const result = await rentals.closeListing(parsed.data.id);
-  if (!result.ok) return { error: result.error };
-  revalidatePath("/broker");
-  return { done: true };
+  return setOpen(formData, false, rentals.setListingOpen);
 }
-
+export async function reopenListingAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  return setOpen(formData, true, rentals.setListingOpen);
+}
 export async function closeRequestAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
-  const denied = await requireManager();
-  if (denied) return denied;
-  const parsed = closeSchema.safeParse(formToObject(formData, ["id"]));
-  if (!parsed.success) return { error: "form" };
-  const result = await rentals.closeClientRequest(parsed.data.id);
-  if (!result.ok) return { error: result.error };
-  revalidatePath("/broker");
-  return { done: true };
+  return setOpen(formData, false, rentals.setClientRequestOpen);
+}
+export async function reopenRequestAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  return setOpen(formData, true, rentals.setClientRequestOpen);
 }
 
 export async function alertSeekersAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

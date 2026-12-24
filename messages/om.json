@@ -177,7 +177,12 @@
     "rentAsked": "Kiraa kireeffataa itti aanu irraa gaafatamu",
     "doorState": "Tarree keessa",
     "doorOn": "Eeyyee, ni kireeffama",
-    "doorOff": "Lakki, kana booda hin kireeffamu"
+    "doorOff": "Lakki, kana booda hin kireeffamu",
+    "unitLabels": "Lakkoofsa ykn maqaa balbalaa",
+    "unitLabelsHint": "Balbala tokko ykn hedduu: Kutaa 1-12, Suuqii 3",
+    "unitLabelsWrong": "Kun dubbifamuu hin dandeenye. Fakkeenyaaf: Kutaa 1-12, Suuqii 3",
+    "doorsToAdd": "Balballi {count} ni dabalama: {doors}.",
+    "doorsThere": "Duraan kan jiran: {doors}."
   },
   "common": {
     "notFoundTitle": "Fuulli hin argamne",
@@ -190,7 +195,8 @@
     "retry": "Irra deebi'ii yaali",
     "today": "Har'a",
     "skipToContent": "Gara qabiyyeetti darbi",
-    "dayFrom": "{date} ykn sana booda filadhu."
+    "dayFrom": "{date} ykn sana booda filadhu.",
+    "renterLanguage": "Afaan kireeffataa"
   },
   "roles": {
     "owner": "Abbaa qabeenyaa",
@@ -262,7 +268,8 @@
     "bill_parts": "Qooda lakkoofsaan galchi, yoo xiqqaate tokko 0 ol haa ta'u.",
     "property_not_found": "Qabeenyi sun hin argamne.",
     "cost_not_found": "Baasiin sun hin argamne.",
-    "unsure": "Deebiin osoo hin dhufin walitti hidhamni cite. Kan barreessitan asuma jira, garuu olkaa'amee ta'uu danda'a: osoo irra deebitanii hin ergin tarree ilaalaa."
+    "unsure": "Deebiin osoo hin dhufin walitti hidhamni cite. Kan barreessitan asuma jira, garuu olkaa'amee ta'uu danda'a: osoo irra deebitanii hin ergin tarree ilaalaa.",
+    "nothing_changed": "Kiraan hundi akkuma duriiti. Yoo xiqqaate tokko jijjiiri."
   },
   "methods": {
     "cash": "Maallaqa",
@@ -314,7 +321,10 @@
     },
     "underBudget": "Baajata irraa {amount} gadi",
     "atBudget": "baajata wajjin walqixa",
-    "callOwnerOf": "Abbaa {title} bilbilaa"
+    "callOwnerOf": "Abbaa {title} bilbilaa",
+    "change": "Jijjiiri",
+    "closed": "Kan cufaman ({count})",
+    "reopen": "Irra deebi'ii bani"
   },
   "seekers": {
     "title": "Namoota mana akkanaa barbaadan",
@@ -681,7 +691,10 @@
     "lateText": "Kiraan {unit} {date} irraa eegalee barfateera. Kan hafe: {amount}. Maaloo har'a kaffalaa ykn nuuf bilbilaa.",
     "soonText": "Kiraan {unit}, {amount}, guyyaan kaffaltii isaa {date} dha. Galatoomaa!",
     "seekers": "Warra balbala akka kan keessan duwwaa barbaadan",
-    "seekerText": "Bakki isinii ta'uu danda'u duwwaadha: {property}, {unit}, ji'atti {amount}. Ilaaluu barbaadduu? Nuuf bilbilaa."
+    "seekerText": "Bakki isinii ta'uu danda'u duwwaadha: {property}, {unit}, ji'atti {amount}. Ilaaluu barbaadduu? Nuuf bilbilaa.",
+    "newRents": "Kiraa haaraa beeksifamu",
+    "newRentFrom": "{month} irraa {amount}",
+    "newRentText": "{month} irraa eegalee kiraan {unit} ji'aan {amount} ta'a (amma {before}). Gaaffii yoo qabaattan nuuf bilbilaa."
   },
   "contract": {
     "title": "Waliigaltee kiraa",
@@ -788,5 +801,23 @@
     "taxIntro": "Adoolessa 1 hanga Waxabajjii 30, qabeenyaa fi ji'aan; guyyaa maallaqni galetti lakkaa'ame. Kaffaltiiwwan kiraa cinaa jiran ni dabalatu, qabdiin hin dabalatu.",
     "taxFile": "Waggaa gibiraa {year} (Excel)",
     "taxNote": "Appichi gibira hin shallagu: reetii fi wanti hir'atu ni jijjiirama. Faayilicha nama gibira keessan hojjetuuf kennaa. Ji'a tokkoof gabaasa qabeenyaa irratti “{file}” fayyadamaa."
+  },
+  "raise": {
+    "link": "Gamoof kiraa haaraa",
+    "title": "Gamoof kiraa haaraa",
+    "intro": "Hundaaf seera tokko; kiraan tokkoon tokkoon isaa garuu harkaan jijjiiramuu danda'a. Kaffaltiin ji'oota darbanii akkuma jirutti hafa.",
+    "nobody": "Asitti namni kireeffate hin jiru.",
+    "more": "Hammam dabala",
+    "way": "Maaliin lakkaa'ama",
+    "percent": "Dhibbeentaa",
+    "birr": "Birrii",
+    "round": "Gara olitti maleessi",
+    "roundTo": "{n, plural, =1 {Birrii guutuu} other {Birrii #}}",
+    "now": "amma {amount}",
+    "sum": "Walumaagalatti amma {before}, booda {after}",
+    "save": "Kiraa haaraa olkaa'i",
+    "saved": "{count, plural, =0 {Kiraan jijjiirame hin jiru.} other {Kiraan # jijjiirameera.}}",
+    "tell": "Kireeffattootatti dursitee himi:",
+    "tellLink": "ergaawwan erguuf qophaa'an"
   }
 }

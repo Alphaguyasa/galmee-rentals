@@ -80,6 +80,8 @@ export const startLeaseSchema = z.object({
 const reason = z.string().trim().min(3).max(200);
 export const cancelPaymentSchema = z.object({ payment: uuid, reason });
 export const rentChangeSchema = z.object({ lease: uuid, rent: money, from: z.string().regex(/^\d{4}-([1-9]|1[0-2])$/) });
+export const raiseSchema = z.object({ property: uuid, from: z.string().regex(/^\d{4}-([1-9]|1[0-2])$/) });
+export const rentAmount = money;
 /** A bill beside the rent; "other" has to say what it is for. The database checks the same. */
 export const chargeSchema = z
   .object({ lease: uuid, kind: z.enum(CHARGE_KINDS), amount: money, due: day, note: optionalText(200), clientRef: uuid })

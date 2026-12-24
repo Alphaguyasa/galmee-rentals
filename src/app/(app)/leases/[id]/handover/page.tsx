@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
+import { PaperLang } from "@/components/rentals/paper-lang";
 import { PrintButton } from "@/components/rentals/print-button";
-import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { getLease } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
@@ -15,7 +16,10 @@ const PARTS = ["walls", "floor", "doors", "windows", "power", "water", "toilet",
 export default async function HandoverPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [lease, { tenant }, t, locale] = await Promise.all([getLease(id), getSession(), getTranslations("handover"), getLocale() as Promise<Locale>]);
+  // Paper in the renter's language; what stays on the screen in ours.
+  const locale = await getPaperLocale();
+  const ts = await getTranslations("handover");
+  const [lease, { tenant }, t] = await Promise.all([getLease(id), getSession(), getTranslations({ locale, namespace: "handover" })]);
   if (!lease) notFound();
   const moments = ["in", "out"] as const;
 
@@ -25,8 +29,9 @@ export default async function HandoverPage({ params }: { params: Promise<{ id: s
         <ChevronLeft className="size-4" aria-hidden />
         {lease.tenantName}
       </Link>
-      <p className="text-sm text-muted-foreground print:hidden">{t("hint")}</p>
-      <article className="grid gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-8">
+      <p className="text-sm text-muted-foreground print:hidden">{ts("hint")}</p>
+      <PaperLang lang={locale} />
+      <article lang={locale} className="grid gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-8">
         <header className="grid gap-1 border-b pb-3">
           <p className="font-bold break-words">{tenant.name}</p>
           <h1 className="text-xl font-bold">{t("title")}</h1>
@@ -68,7 +73,7 @@ export default async function HandoverPage({ params }: { params: Promise<{ id: s
           </tbody>
         </table>
       </article>
-      <PrintButton label={t("print")} />
+      <PrintButton label={ts("print")} />
     </div>
   );
 }

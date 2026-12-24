@@ -145,3 +145,10 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
 - [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
 - [x] In the Excel export
+
+## M-many: a whole building at once, and putting right what was typed wrong
+
+- [x] Several doors in one go ("Room 1-12, Shop 3"), with what will be added shown before it is saved
+- [x] A new rent for all renters of a building from one month on: so much percent or birr more, rounded, each still to be changed by hand; the renters get a message with the old and the new rent
+- [x] A broker's listing or client can be corrected, and opened again when a deal falls through
+- [x] Receipt, contract, letter, sheet for the rooms, deposit slip, statement and messages in the renter's language, whatever the screen is in; the phone remembers the choice

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
+import { PaperLang } from "@/components/rentals/paper-lang";
 import { PrintButton } from "@/components/rentals/print-button";
-import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { getLease } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
@@ -19,7 +20,10 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
   if (!uuidParam.safeParse(id).success) notFound();
   const { profile, tenant } = await getSession();
   if (profile.role === "staff") redirect(`/leases/${id}`);
-  const [lease, t, locale] = await Promise.all([getLease(id), getTranslations("contract"), getLocale() as Promise<Locale>]);
+  // Paper in the renter's language; what stays on the screen in ours.
+  const locale = await getPaperLocale();
+  const ts = await getTranslations("contract");
+  const [lease, t] = await Promise.all([getLease(id), getTranslations({ locale, namespace: "contract" })]);
   if (!lease) notFound();
   const date = (d: string) => formatEthiopianDate(d, locale);
   const birr = (n: number) => formatBirr(n, locale);
@@ -40,8 +44,9 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
         <ChevronLeft className="size-4" aria-hidden />
         {lease.tenantName}
       </Link>
-      <p className="rounded-md border bg-card p-3 text-sm print:hidden">{t("advice")}</p>
-      <article className="grid gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-10">
+      <p className="rounded-md border bg-card p-3 text-sm print:hidden">{ts("advice")}</p>
+      <PaperLang lang={locale} />
+      <article lang={locale} className="grid gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-10">
         <header className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3">
           <h1 className="text-xl font-bold">{t("title")}</h1>
           <p className="num text-sm">{date(addisDay())}</p>
@@ -62,7 +67,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
         </dl>
         <section className="grid gap-2" aria-labelledby="rules">
           <h2 id="rules" className="font-bold">{t("rules")}</h2>
-          <p className="text-sm text-muted-foreground print:hidden">{t("rulesHint")}</p>
+          <p className="text-sm text-muted-foreground print:hidden">{ts("rulesHint")}</p>
           <ol className="ms-5 grid list-decimal gap-1.5 text-sm">
             {RULES.map((k) => (
               <li key={k} className="has-[input:not(:checked)]:text-muted-foreground has-[input:not(:checked)]:print:hidden">
@@ -85,7 +90,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
           ))}
         </div>
       </article>
-      <PrintButton label={t("print")} />
+      <PrintButton label={ts("print")} />
     </div>
   );
 }

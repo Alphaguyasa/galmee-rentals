@@ -9,9 +9,9 @@ import { formatBirr } from "@/lib/money";
 import { shareRef } from "@/lib/shared-bill";
 import { splitBill } from "@/lib/split-bill";
 import * as corrections from "@/server/dal/corrections";
-import { listUnits, type Result } from "@/server/dal/rentals";
+import { listRentedDoors, listUnits, type RentedDoor, type Result } from "@/server/dal/rentals";
 import { getSession, getUserId } from "@/server/dal/session";
-import { cancelPaymentSchema, chargeSchema, formToObject, rentChangeSchema, billPart, sharedBillSchema, voidChargeSchema } from "@/server/validation";
+import { cancelPaymentSchema, chargeSchema, formToObject, raiseSchema, rentAmount, rentChangeSchema, billPart, sharedBillSchema, voidChargeSchema } from "@/server/validation";
 
 // Server Actions are public endpoints: every one checks the login and validates; the RPCs check business and role again.
 async function isManager(): Promise<boolean> {
@@ -38,6 +38,33 @@ export async function changeRentAction(_prev: ActionState, formData: FormData): 
   if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "rent" ? "bad_amount" : "form" };
   const [year, month] = parsed.data.from.split("-").map(Number);
   return answer(await corrections.changeRent({ lease: parsed.data.lease, rent: parsed.data.rent, year, month }));
+}
+
+/** A new rent for the renters of a building. The same change sent again changes nothing, so trying once more is safe. */
+export async function raiseRentsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await isManager())) return { error: "not_allowed" };
+  const parsed = raiseSchema.safeParse(formToObject(formData, ["property", "from"]));
+  if (!parsed.success) return { error: "form" };
+  const [year, month] = parsed.data.from.split("-").map(Number);
+  // The renters are read again: the form may be older than a rental that ended or began.
+  const wanted: { door: RentedDoor; rent: number }[] = [];
+  for (const door of (await listRentedDoors()).filter((d) => d.propertyId === parsed.data.property)) {
+    const typed = formData.get(`rent-${door.leaseId}`);
+    if (typed === null) continue;
+    const rent = rentAmount.safeParse(typed);
+    if (!rent.success) return { error: "bad_amount" };
+    if (rent.data !== door.rent) wanted.push({ door, rent: rent.data });
+  }
+  if (wanted.length === 0) return { error: "nothing_changed" };
+  const [t, tErrors] = await Promise.all([getTranslations("raise"), getTranslations("errors")]);
+  const refused: string[] = [];
+  for (const { door, rent } of wanted) {
+    const result = await corrections.changeRent({ lease: door.leaseId, rent, year, month });
+    if (!result.ok) refused.push(`${door.tenantName}, ${door.label}: ${tErrors(result.error)}`);
+  }
+  revalidatePath("/", "layout");
+  const saved = t("saved", { count: wanted.length - refused.length });
+  return refused.length > 0 ? { lines: [saved, ...refused] } : { done: true, lines: [saved] };
 }
 
 export async function addChargeAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

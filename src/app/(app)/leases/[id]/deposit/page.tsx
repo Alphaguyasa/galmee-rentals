@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
+import { PaperLang } from "@/components/rentals/paper-lang";
 import { PrintButton } from "@/components/rentals/print-button";
-import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { depositTotals } from "@/lib/deposit";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { listDepositMoves } from "@/server/dal/deposits";
 import { getLease } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
@@ -17,13 +18,15 @@ import { uuidParam } from "@/server/validation";
 export default async function DepositSlipPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [lease, moves, { tenant }, t, tl, locale] = await Promise.all([
+  // Paper in the renter's language; what stays on the screen in ours.
+  const locale = await getPaperLocale();
+  const ts = await getTranslations("deposit");
+  const [lease, moves, { tenant }, t, tl] = await Promise.all([
     getLease(id),
     listDepositMoves(id),
     getSession(),
-    getTranslations("deposit"),
-    getTranslations("lease"),
-    getLocale() as Promise<Locale>,
+    getTranslations({ locale, namespace: "deposit" }),
+    getTranslations({ locale, namespace: "lease" }),
   ]);
   const live = moves.filter((m) => !m.voided);
   if (!lease || live.length === 0) notFound();
@@ -37,7 +40,8 @@ export default async function DepositSlipPage({ params }: { params: Promise<{ id
         <ChevronLeft className="size-4" aria-hidden />
         {lease.tenantName}
       </Link>
-      <article className="grid gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-14">
+      <PaperLang lang={locale} />
+      <article lang={locale} className="grid gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-14">
         <header className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3">
           <p className="text-xl font-bold break-words">{tenant.name}</p>
           <p className="num text-sm">{date(addisDay())}</p>
@@ -75,7 +79,7 @@ export default async function DepositSlipPage({ params }: { params: Promise<{ id
           <p className="border-t border-foreground pt-1 text-sm">{t("landlordSignature")}</p>
         </div>
       </article>
-      <PrintButton label={t("print")} />
+      <PrintButton label={ts("print")} />
     </div>
   );
 }

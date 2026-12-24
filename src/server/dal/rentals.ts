@@ -74,6 +74,17 @@ export async function listUnits(q: string, filter: UnitFilter): Promise<UnitRow[
   }));
 }
 
+export type RentedDoor = { propertyId: string; propertyName: string; label: string; leaseId: string; tenantName: string; tenantPhone: string | null; /** What this renter pays, not what is asked for the door. */ rent: number };
+
+/** Every door somebody rents, with the renter's own rent. */
+export async function listRentedDoors(): Promise<RentedDoor[]> {
+  const doors = (await listUnits("", "all")).filter((u) => u.leaseId);
+  const supabase = await createClient();
+  const leases = await readByIds(doors.map((u) => u.leaseId!), (some, from, to) => supabase.from("rn_lease_board").select("id, monthly_rent, tenant_phone").in("id", some).order("id").range(from, to));
+  const own = new Map(leases.map((l) => [l.id, l]));
+  return doors.map((u) => ({ propertyId: u.propertyId, propertyName: u.propertyName, label: u.label, leaseId: u.leaseId!, tenantName: u.tenantName ?? "", tenantPhone: own.get(u.leaseId!)?.tenant_phone ?? null, rent: Number(own.get(u.leaseId!)?.monthly_rent ?? u.monthlyRent) }));
+}
+
 /** Since when each of these empty doors is empty. */
 export async function listEmptySince(units: readonly string[], today: string): Promise<Map<string, EmptyDoor>> {
   if (units.length === 0) return new Map();
@@ -272,9 +283,15 @@ export async function addProperty(input: { name: string; address?: string }): Pr
   return error ? fail(error) : { ok: true, data: undefined };
 }
 
-export async function addUnit(input: { property: string; label: string; kind: string; rent: number }): Promise<Result> {
+/** One door or several of the same kind and rent; those the property already has are left as they are. */
+export async function addUnits(input: { property: string; labels: string[]; kind: string; rent: number }): Promise<Result> {
   const supabase = await createClient();
-  const { error } = await supabase.from("rn_units").insert({ property_id: input.property, label: input.label, kind: input.kind, monthly_rent: input.rent });
+  const known = await supabase.from("rn_units").select("label").eq("property_id", input.property).in("label", input.labels);
+  if (known.error) return fail(known.error);
+  const there = new Set(known.data.map((u) => u.label));
+  const fresh = input.labels.filter((l) => !there.has(l));
+  if (fresh.length === 0) return { ok: false, error: "name_taken" };
+  const { error } = await supabase.from("rn_units").insert(fresh.map((label) => ({ property_id: input.property, label, kind: input.kind, monthly_rent: input.rent })));
   return error ? fail(error) : { ok: true, data: undefined };
 }
 
@@ -449,38 +466,58 @@ export async function listBroker(): Promise<{ listings: ListingRow[]; requests: 
   };
 }
 
-export async function addListing(input: { title: string; deal: string; kind: string; area?: string; bedrooms?: number; price: number; ownerName?: string; ownerPhone?: string }): Promise<Result> {
-  const supabase = await createClient();
-  const { error } = await supabase.from("rn_listings").insert({
-    title: input.title, deal: input.deal, kind: input.kind, area: input.area ?? null, bedrooms: input.bedrooms ?? null, price: input.price,
-    owner_name: input.ownerName ?? null, owner_phone: input.ownerPhone ?? null,
-  });
+type ListingInput = { title: string; deal: string; kind: string; area?: string; bedrooms?: number; price: number; ownerName?: string; ownerPhone?: string };
+const listingRow = (i: ListingInput) => ({
+  title: i.title, deal: i.deal, kind: i.kind, area: i.area ?? null, bedrooms: i.bedrooms ?? null, price: i.price, owner_name: i.ownerName ?? null, owner_phone: i.ownerPhone ?? null,
+});
+type RequestInput = { name: string; phone?: string; deal: string; kind?: string; area?: string; minBedrooms?: number; maxPrice: number };
+const requestRow = (i: RequestInput) => ({
+  client_name: i.name, client_phone: i.phone ?? null, deal: i.deal, kind: i.kind ?? null, area: i.area ?? null, min_bedrooms: i.minBedrooms ?? null, max_price: i.maxPrice,
+});
+/** RLS hides rows the caller may not change, so an empty result means "not allowed or gone". */
+const changed = ({ data, error }: { data: unknown[] | null; error: { code?: string; message: string } | null }): Result =>
+  error ? fail(error) : (data ?? []).length === 0 ? { ok: false, error: "not_allowed" } : { ok: true, data: undefined };
+
+export async function addListing(input: ListingInput): Promise<Result> {
+  const { error } = await (await createClient()).from("rn_listings").insert(listingRow(input));
   return error ? fail(error) : { ok: true, data: undefined };
 }
 
-export async function addClientRequest(input: { name: string; phone?: string; deal: string; kind?: string; area?: string; minBedrooms?: number; maxPrice: number }): Promise<Result> {
-  const supabase = await createClient();
-  const { error } = await supabase.from("rn_client_requests").insert({
-    client_name: input.name, client_phone: input.phone ?? null, deal: input.deal, kind: input.kind ?? null, area: input.area ?? null,
-    min_bedrooms: input.minBedrooms ?? null, max_price: input.maxPrice,
-  });
+/** Another price, another phone, something typed wrong. */
+export async function updateListing(id: string, input: ListingInput): Promise<Result> {
+  return changed(await (await createClient()).from("rn_listings").update(listingRow(input)).eq("id", id).select("id"));
+}
+
+export async function addClientRequest(input: RequestInput): Promise<Result> {
+  const { error } = await (await createClient()).from("rn_client_requests").insert(requestRow(input));
   return error ? fail(error) : { ok: true, data: undefined };
 }
 
-export async function closeListing(id: string): Promise<Result> {
-  const supabase = await createClient();
-  const { data, error } = await supabase.from("rn_listings").update({ status: "closed" }).eq("id", id).select("id");
-  if (error) return fail(error);
-  // RLS hides rows the caller may not change, so an empty result means "not allowed or gone".
-  return data.length === 0 ? { ok: false, error: "not_allowed" } : { ok: true, data: undefined };
+export async function updateClientRequest(id: string, input: RequestInput): Promise<Result> {
+  return changed(await (await createClient()).from("rn_client_requests").update(requestRow(input)).eq("id", id).select("id"));
 }
 
-export async function closeClientRequest(id: string): Promise<Result> {
+/** Closed when it is rented, sold or found; open again when that falls through. */
+export async function setListingOpen(id: string, open: boolean): Promise<Result> {
+  return changed(await (await createClient()).from("rn_listings").update({ status: open ? "open" : "closed" }).eq("id", id).select("id"));
+}
+
+export async function setClientRequestOpen(id: string, open: boolean): Promise<Result> {
+  return changed(await (await createClient()).from("rn_client_requests").update({ status: open ? "open" : "closed" }).eq("id", id).select("id"));
+}
+
+const CLOSED_SHOWN = 30;
+
+/** The last ones that were closed, to open again. */
+export async function listClosedBroker(): Promise<{ listings: { id: string; title: string; price: number }[]; requests: { id: string; name: string; price: number }[] }> {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("rn_client_requests").update({ status: "closed" }).eq("id", id).select("id");
-  if (error) return fail(error);
-  // RLS hides rows the caller may not change, so an empty result means "not allowed or gone".
-  return data.length === 0 ? { ok: false, error: "not_allowed" } : { ok: true, data: undefined };
+  const [listings, requests] = await Promise.all([
+    supabase.from("rn_listings").select("id, title, price").eq("status", "closed").order("created_at", { ascending: false }).limit(CLOSED_SHOWN),
+    supabase.from("rn_client_requests").select("id, client_name, max_price").eq("status", "closed").order("created_at", { ascending: false }).limit(CLOSED_SHOWN),
+  ]);
+  if (listings.error) throw listings.error;
+  if (requests.error) throw requests.error;
+  return { listings: listings.data, requests: requests.data.map((r) => ({ id: r.id, name: r.client_name, price: r.max_price })) };
 }
 
 export type SeekerMatch = { requestId: string; name: string; phone: string | null; maxPrice: number; alerted: boolean };
