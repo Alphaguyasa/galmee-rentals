@@ -128,11 +128,11 @@ export default async function BrokerPage() {
                       {m.ownerPhone ? (
                         <a
                           href={`tel:${m.ownerPhone}`}
-                          aria-label={t("callOwnerOf", { title: m.title })}
                           className="num inline-flex min-h-11 w-fit items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
                         >
                           <Phone aria-hidden className="size-4" />
                           {m.ownerName ? `${m.ownerName}, ${m.ownerPhone}` : m.ownerPhone}
+                          <span className="sr-only"> ({t("ownerOf", { title: m.title })})</span>
                         </a>
                       ) : null}
                     </li>

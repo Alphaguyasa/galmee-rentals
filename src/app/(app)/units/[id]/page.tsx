@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Megaphone } from "lucide-react";
+import { Megaphone, Wrench } from "lucide-react";
 import { startLeaseAction } from "@/actions/rentals";
 import { ActionForm } from "@/components/rentals/action-form";
 import { SeekerMatches } from "@/components/rentals/seeker-matches";
@@ -15,6 +15,7 @@ import { parseGregorian, toEthiopian } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import type { Locale } from "@/i18n/config";
 import { getUnit, listSeekersForUnit } from "@/server/dal/rentals";
+import { countOpenRepairs } from "@/server/dal/repairs";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -26,6 +27,7 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
   if (unit.leaseId) redirect(`/leases/${unit.leaseId}`);
 
   const tAd = await getTranslations("ad");
+  const [repairs, tRepairs] = await Promise.all([countOpenRepairs(), getTranslations("repairs")]);
   const today = addisDay();
   const canManage = profile.role !== "staff";
   return (
@@ -40,6 +42,12 @@ export default async function UnitPage({ params }: { params: Promise<{ id: strin
         <Megaphone className="size-5" aria-hidden />
         {tAd("open")}
       </Link>
+      {repairs !== null ? (
+        <Link href={`/repairs?unit=${unit.id}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "justify-self-start")}>
+          <Wrench className="size-5" aria-hidden />
+          {tRepairs("doorLink")}
+        </Link>
+      ) : null}
       {canManage ? (
         <ActionForm action={startLeaseAction} submitLabel={t("submit")} className="grid gap-3">
           <input type="hidden" name="unit" value={unit.id} />

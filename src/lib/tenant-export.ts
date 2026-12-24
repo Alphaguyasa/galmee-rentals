@@ -16,6 +16,7 @@ export type TenantExportInput = {
   requests: Table;
   deposits: Table;
   costs: Table;
+  repairs: Table | null;
 };
 
 /** Translator for keys under `export` (sheet.*, col.*, about.*, yes, no). */
@@ -54,6 +55,9 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
   const leaseProperty = (leaseId: unknown): XlsxCell => property(lease(leaseId)?.unit_id);
   const person = (id: unknown): XlsxCell => (id ? text(staff.get(String(id))?.full_name) : null);
   const head = (...keys: string[]) => keys.map((k) => t(`col.${k}`));
+
+  const costs = index(data.costs.rows, "id");
+  const lastNote = (steps: unknown): XlsxCell => (Array.isArray(steps) ? text((steps.at(-1) as { note?: string } | undefined)?.note) : null);
 
   const sheets: { key: string; table: Table; rows: XlsxCell[][] }[] = [
     {
@@ -114,6 +118,21 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
         ]),
       ],
     },
+    ...(data.repairs
+      ? [
+          {
+            key: "repairs",
+            table: data.repairs,
+            rows: [
+              head("number", "created", "property", "unit", "renter", "what", "status", "assignedTo", "note", "amount", "closedAt", "id"),
+              ...data.repairs.rows.map((r) => [
+                num(r.seq), text(r.created_at), text(properties.get(String(r.property_id))?.name), text(unitOf(r.unit_id)?.label), renter(r.lease_id), text(r.body), text(r.status),
+                text(r.assigned_to), lastNote(r.steps), money(costs.get(String(r.cost_id))?.amount), text(r.closed_at), text(r.id),
+              ]),
+            ],
+          },
+        ]
+      : []),
     {
       key: "units",
       table: data.units,

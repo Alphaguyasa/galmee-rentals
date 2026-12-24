@@ -269,7 +269,9 @@
     "property_not_found": "ንብረቱ አልተገኘም።",
     "cost_not_found": "ወጪው አልተገኘም።",
     "unsure": "መልስ ሳይመጣ ግንኙነቱ ተቋርጧል። የጻፉት እዚሁ አለ፤ ነገር ግን ተቀምጦ ሊሆን ይችላል። እንደገና ከመላክዎ በፊት ዝርዝሩን ይመልከቱ።",
-    "nothing_changed": "ሁሉም ኪራዮች እንደነበሩ ናቸው። ቢያንስ አንዱን ይቀይሩ።"
+    "nothing_changed": "ሁሉም ኪራዮች እንደነበሩ ናቸው። ቢያንስ አንዱን ይቀይሩ።",
+    "report_not_found": "ይህ ጥገና ከእንግዲህ የለም።",
+    "report_closed": "ይህ ጥገና አስቀድሞ ተዘግቷል። ገጹን ያድሱ።"
   },
   "methods": {
     "cash": "ጥሬ ገንዘብ",
@@ -321,10 +323,10 @@
     },
     "underBudget": "ከበጀቱ {amount} ያነሰ",
     "atBudget": "በበጀቱ ልክ",
-    "callOwnerOf": "የ{title} ባለቤትን ይደውሉ",
     "change": "ቀይር",
     "closed": "የተዘጉ ({count})",
-    "reopen": "እንደገና ክፈት"
+    "reopen": "እንደገና ክፈት",
+    "ownerOf": "የ{title} ባለቤት"
   },
   "seekers": {
     "title": "እንደዚህ ዓይነት ቤት የሚፈልጉ",
@@ -371,7 +373,8 @@
       "listings": "ማስታወቂያዎች",
       "requests": "የደንበኛ ጥያቄዎች",
       "deposits": "ማስያዣዎች",
-      "costs": "ወጪዎች"
+      "costs": "ወጪዎች",
+      "repairs": "ጥገናዎች"
     },
     "col": {
       "id": "መለያ",
@@ -413,7 +416,11 @@
       "voidedAt": "የተሰረዘበት",
       "voidReason": "የመሰረዣ ምክንያት",
       "note": "ማስታወሻ",
-      "day": "ቀን"
+      "day": "ቀን",
+      "number": "ቁጥር",
+      "what": "ምን ተበላሸ",
+      "assignedTo": "የተሰጠው",
+      "closedAt": "የተዘጋበት"
     },
     "about": {
       "field": "ዝርዝር",
@@ -819,5 +826,45 @@
     "saved": "{count, plural, =0 {የተቀየረ ኪራይ የለም።} other {# ኪራይ ተቀይሯል።}}",
     "tell": "ለተከራዮች አስቀድመው ይንገሩ፦",
     "tellLink": "ለመላክ የተዘጋጁ መልእክቶች"
+  },
+  "repairs": {
+    "link": "{count, plural, =0 {ጥገና} other {# ያልተጠገነ}}",
+    "doorLink": "የዚህ በር ጥገናዎች",
+    "title": "ጥገና",
+    "back": "በሮች",
+    "all": "ሁሉም ጥገናዎች",
+    "whole": "ሙሉ ሕንፃ",
+    "add": "የተበላሸ ነገር አለ",
+    "save": "መዝግብ",
+    "body": "ምን ተበላሸ",
+    "urgent": "አስቸኳይ",
+    "urgentAsk": "አስቸኳይ ነው፦ ውሃ፣ መብራት፣ የማይቆለፍ በር",
+    "none": "ጥገና የሚጠብቅ ነገር የለም።",
+    "waiting": "{days, plural, =0 {ከዛሬ ጀምሮ} other {# ቀን ጠብቋል}} ({date})",
+    "with": "በ{name} እጅ",
+    "give": "ለአንድ ሰው ስጥ",
+    "giveOther": "ለሌላ ሰው ስጥ",
+    "giveTo": "ማን ይሠራዋል",
+    "giveSave": "አስቀምጥ",
+    "fixed": "ተጠግኗል",
+    "fixedNote": "ምን ተሠራ",
+    "fixedCost": "ስንት ወጣበት (ወደ ወጪዎች ይገባል)",
+    "fixedSave": "ተጠግኗል ብለህ መዝግብ",
+    "dismiss": "እዚህ የሚሠራ የለም",
+    "dismissWhy": "ለምን",
+    "dismissSave": "ዝጋው",
+    "share": "ለሚጠግነው ሰው ላክ",
+    "closed": "የተጠገኑና የተዘጉ",
+    "spent": "እስካሁን ለጥገና የወጣ፦ {amount}",
+    "reopen": "እንደገና ተበላሸ?",
+    "reopenWhy": "ምን ሆነ",
+    "reopenSave": "እንደገና ክፈት",
+    "fixedText": "{business}፦ ሰላም {name}። ጥገና #{seq} ተጠናቋል፦ {body}። አሁንም ችግር ካለ እባክዎ ይንገሩን።",
+    "status": {
+      "open": "ክፍት",
+      "assigned": "ተሰጥቷል",
+      "fixed": "ተጠግኗል",
+      "dismissed": "ተዘግቷል"
+    }
   }
 }

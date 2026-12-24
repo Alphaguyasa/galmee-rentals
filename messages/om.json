@@ -269,7 +269,9 @@
     "property_not_found": "Qabeenyi sun hin argamne.",
     "cost_not_found": "Baasiin sun hin argamne.",
     "unsure": "Deebiin osoo hin dhufin walitti hidhamni cite. Kan barreessitan asuma jira, garuu olkaa'amee ta'uu danda'a: osoo irra deebitanii hin ergin tarree ilaalaa.",
-    "nothing_changed": "Kiraan hundi akkuma duriiti. Yoo xiqqaate tokko jijjiiri."
+    "nothing_changed": "Kiraan hundi akkuma duriiti. Yoo xiqqaate tokko jijjiiri.",
+    "report_not_found": "Suphaan kun hin jiru.",
+    "report_closed": "Suphaan kun duraan cufameera. Fuula haaromsi."
   },
   "methods": {
     "cash": "Maallaqa",
@@ -321,10 +323,10 @@
     },
     "underBudget": "Baajata irraa {amount} gadi",
     "atBudget": "baajata wajjin walqixa",
-    "callOwnerOf": "Abbaa {title} bilbilaa",
     "change": "Jijjiiri",
     "closed": "Kan cufaman ({count})",
-    "reopen": "Irra deebi'ii bani"
+    "reopen": "Irra deebi'ii bani",
+    "ownerOf": "abbaa qabeenyaa {title}"
   },
   "seekers": {
     "title": "Namoota mana akkanaa barbaadan",
@@ -371,7 +373,8 @@
       "listings": "Beeksisa",
       "requests": "Gaaffii maamilaa",
       "deposits": "Qabsiisa",
-      "costs": "Baasiiwwan"
+      "costs": "Baasiiwwan",
+      "repairs": "Suphaa"
     },
     "col": {
       "id": "Eenyummaa",
@@ -413,7 +416,11 @@
       "voidedAt": "Kan haqame",
       "voidReason": "Sababa haquu",
       "note": "Yaadannoo",
-      "day": "Guyyaa"
+      "day": "Guyyaa",
+      "number": "Lakkoofsa",
+      "what": "Maaltu cabe",
+      "assignedTo": "Kan kenname",
+      "closedAt": "Yeroo cufame"
     },
     "about": {
       "field": "Wanta",
@@ -819,5 +826,45 @@
     "saved": "{count, plural, =0 {Kiraan jijjiirame hin jiru.} other {Kiraan # jijjiirameera.}}",
     "tell": "Kireeffattootatti dursitee himi:",
     "tellLink": "ergaawwan erguuf qophaa'an"
+  },
+  "repairs": {
+    "link": "{count, plural, =0 {Suphaa} other {Suphaa # eegaa jiru}}",
+    "doorLink": "Suphaa balbala kanaa",
+    "title": "Suphaa",
+    "back": "Balbalawwan",
+    "all": "Suphaa hunda",
+    "whole": "gamoo guutuu",
+    "add": "Wanti cabe jira",
+    "save": "Galmeessi",
+    "body": "Maaltu cabe",
+    "urgent": "Ariifachiisaa",
+    "urgentAsk": "Ariifachiisaadha: bishaan, ibsaa, balbala hin cufamne",
+    "none": "Wanti suphaa eegu hin jiru.",
+    "waiting": "{days, plural, =0 {har'a irraa} other {guyyaa # eegeera}} ({date})",
+    "with": "harka {name}",
+    "give": "Nama tokkotti kenni",
+    "giveOther": "Nama birootti kenni",
+    "giveTo": "Eenyutu hojjeta",
+    "giveSave": "Olkaa'i",
+    "fixed": "Suphameera",
+    "fixedNote": "Maaltu hojjetame",
+    "fixedCost": "Meeqa baase (baasii keessa gala)",
+    "fixedSave": "Suphameera jedhii galmeessi",
+    "dismiss": "Wanti hojjetamu hin jiru",
+    "dismissWhy": "Maaliif",
+    "dismissSave": "Cufi",
+    "share": "Nama suphutti ergi",
+    "closed": "Kan suphamanii fi cufaman",
+    "spent": "Hanga ammaa suphaaf kan bahe: {amount}",
+    "reopen": "Ammas cabee?",
+    "reopenWhy": "Maaltu ta'e",
+    "reopenSave": "Irra deebi'ii bani",
+    "fixedText": "{business}: Akkam {name}. Suphaan #{seq} xumurameera: {body}. Rakkoon ammas yoo jiraate maaloo nutti himaa.",
+    "status": {
+      "open": "Banaa",
+      "assigned": "Kennameera",
+      "fixed": "Suphameera",
+      "dismissed": "Cufameera"
+    }
   }
 }

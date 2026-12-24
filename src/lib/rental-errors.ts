@@ -3,6 +3,7 @@ const KNOWN = [
   "lease_not_found", "lease_not_active", "not_allowed", "not_demo_tenant", "already_loaded",
   "bad_kind", "property_not_found", "cost_not_found", "reason_required", "more_than_held", "move_not_found", "already_voided",
   "bad_month", "month_paid", "charge_not_found", "charge_paid", "payment_not_found",
+  "report_not_found", "report_closed",
 ] as const;
 
 export type RentalErrorKey = (typeof KNOWN)[number] | "generic" | "locked" | "name_taken" | "phone_taken" | "door_rented" | "nothing_changed";

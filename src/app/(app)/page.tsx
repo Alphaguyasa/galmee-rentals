@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { DoorOpen, Plus, Search, SearchX, TriangleAlert } from "lucide-react";
+import { DoorOpen, Plus, Search, SearchX, TriangleAlert, Wrench } from "lucide-react";
 import { loadDemoDataAction } from "@/actions/rentals";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
@@ -16,6 +16,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { listEmptySince, listProperties, listUnits, type UnitFilter, type UnitRow } from "@/server/dal/rentals";
+import { countOpenRepairs } from "@/server/dal/repairs";
 import { getSession } from "@/server/dal/session";
 import { searchParam } from "@/server/validation";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
@@ -49,6 +50,7 @@ export default async function DoorsPage({ searchParams }: { searchParams: Promis
   const vacant = allUnits.filter((u) => !u.leaseId);
   const empty = filter === "vacant" ? await listEmptySince(units.map((u) => u.id), addisDay()) : null;
   const canManage = profile.role !== "staff";
+  const [repairs, tRepairs] = await Promise.all([countOpenRepairs(), getTranslations("repairs")]);
 
   const link = (next: UnitFilter) => {
     const params = new URLSearchParams();
@@ -79,6 +81,13 @@ export default async function DoorsPage({ searchParams }: { searchParams: Promis
         ) : (
           <MoneySummaryCard size="md" label={t("noneLate")} figure={t("letCount", { let: let_, total: allUnits.length })} />
         )
+      ) : null}
+
+      {repairs !== null && properties.length > 0 ? (
+        <Link href="/repairs" prefetch={false} className={cn("inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold underline underline-offset-4", repairs > 0 && "text-warn")}>
+          <Wrench className="size-4 shrink-0" aria-hidden />
+          {tRepairs("link", { count: repairs })}
+        </Link>
       ) : null}
 
       <form action="/" className="flex gap-2">

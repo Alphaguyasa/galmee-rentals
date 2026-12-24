@@ -17,11 +17,12 @@ type Table =
   | "rn_payments"
   | "rn_listings"
   | "rn_client_requests" | "rn_deposit_moves"
-  | "rn_costs";
+  | "rn_costs"
+  | "rn_maintenance_reports";
 
 type Query = {
   order(column: string): Query;
-  range(from: number, to: number): PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>;
+  range(from: number, to: number): PromiseLike<{ data: unknown[] | null; error: { message: string; code?: string } | null }>;
 };
 
 export type ExportTable = { rows: Record<string, unknown>[]; truncated: boolean };
@@ -39,6 +40,8 @@ export type TenantExportDTO = {
   requests: ExportTable;
   deposits: ExportTable;
   costs: ExportTable;
+  /** Null while the database does not have them yet. */
+  repairs: ExportTable | null;
 };
 
 export type ExportResult = { ok: true; data: TenantExportDTO } | { ok: false; code: "forbidden" | "generic" };
@@ -53,6 +56,13 @@ export async function exportTenantData(): Promise<ExportResult> {
   if (session.profile.role !== "owner") return { ok: false, code: "forbidden" };
   // Read-only, column lists fixed in this file; a loose builder type covers every table alike.
   const db = (await createClient()) as unknown as { from(table: Table): { select(columns: string): Query } };
+
+  /** For a table that is newer than some databases: null when it is unknown there. */
+  async function readNewer(table: Table, columns: string, order: string): Promise<ExportTable | null> {
+    const { error } = await db.from(table).select("id").order("id").range(0, 0);
+    if (error?.code === "PGRST205" || error?.code === "42P01") return null;
+    return readAll(table, columns, order);
+  }
 
   async function readAll(table: Table, columns: string, order: string): Promise<ExportTable> {
     // A unique last sort key keeps pages from repeating or skipping rows.
@@ -74,7 +84,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits, costs] = await Promise.all([
+    const [staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits, costs, repairs] = await Promise.all([
       readAll("profiles", "user_id, full_name", "user_id"),
       readAll("customers", "id, name, phone", "id"),
       readAll("rn_properties", "id, name, address, active, created_at", "created_at"),
@@ -86,6 +96,7 @@ export async function exportTenantData(): Promise<ExportResult> {
       readAll("rn_client_requests", "id, client_name, client_phone, deal, kind, area, min_bedrooms, max_price, status, created_at", "created_at"),
       readAll("rn_deposit_moves", "id, lease_id, kind, amount, moved_on, note, created_by, created_at, voided_at, void_reason", "created_at"),
       readAll("rn_costs", "id, property_id, unit_id, kind, amount, spent_on, note, created_by_name, created_at, void_reason", "spent_on"),
+      readNewer("rn_maintenance_reports", "id, seq, property_id, unit_id, lease_id, body, urgent, status, assigned_to, cost_id, steps, created_at, closed_at", "created_at"),
     ]);
     // Bills beside the rent say what they are, and a cancelled payment why.
     const cancelled = await listCancellations("2000-01-01T00:00:00Z", new Date(Date.now() + 86_400_000).toISOString());
@@ -94,7 +105,7 @@ export async function exportTenantData(): Promise<ExportResult> {
       const c = gone.get(String(p.id));
       if (c) Object.assign(p, { cancelled_at: c.at, cancel_reason: c.reason });
     }
-    return { ok: true, data: { tenantName: session.tenant.name, staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits, costs } };
+    return { ok: true, data: { tenantName: session.tenant.name, staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits, costs, repairs } };
   } catch {
     return { ok: false, code: "generic" };
   }

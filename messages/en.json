@@ -269,7 +269,9 @@
     "property_not_found": "That property was not found.",
     "cost_not_found": "That cost was not found.",
     "unsure": "The connection broke before an answer came. What you typed is still here, but it may already be saved: look at the list before you send it again.",
-    "nothing_changed": "Every rent is still the same. Change at least one."
+    "nothing_changed": "Every rent is still the same. Change at least one.",
+    "report_not_found": "This repair is no longer there.",
+    "report_closed": "This repair is already closed. Refresh to see it."
   },
   "methods": {
     "cash": "Cash",
@@ -321,10 +323,10 @@
     },
     "underBudget": "{amount} under budget",
     "atBudget": "at the budget",
-    "callOwnerOf": "Call the owner of {title}",
     "change": "Change",
     "closed": "Closed ({count})",
-    "reopen": "Open again"
+    "reopen": "Open again",
+    "ownerOf": "owner of {title}"
   },
   "seekers": {
     "title": "People looking for a place like this",
@@ -371,7 +373,8 @@
       "listings": "Listings",
       "requests": "Client requests",
       "deposits": "Deposits",
-      "costs": "Costs"
+      "costs": "Costs",
+      "repairs": "Repairs"
     },
     "col": {
       "id": "ID",
@@ -413,7 +416,11 @@
       "voidedAt": "Cancelled at",
       "voidReason": "Cancel reason",
       "note": "Note",
-      "day": "Day"
+      "day": "Day",
+      "number": "Number",
+      "what": "What is broken",
+      "assignedTo": "Given to",
+      "closedAt": "Closed at"
     },
     "about": {
       "field": "Item",
@@ -819,5 +826,45 @@
     "saved": "{count, plural, =0 {No rent was changed.} one {# rent changed.} other {# rents changed.}}",
     "tell": "Tell the renters in good time:",
     "tellLink": "messages ready to send"
+  },
+  "repairs": {
+    "link": "{count, plural, =0 {Repairs} one {# repair open} other {# repairs open}}",
+    "doorLink": "Repairs of this door",
+    "title": "Repairs",
+    "back": "Doors",
+    "all": "All repairs",
+    "whole": "whole building",
+    "add": "Something is broken",
+    "save": "Write it down",
+    "body": "What is broken",
+    "urgent": "Urgent",
+    "urgentAsk": "It is urgent: water, power, a door that does not lock",
+    "none": "Nothing is waiting to be repaired.",
+    "waiting": "{days, plural, =0 {since today} one {waiting # day} other {waiting # days}} ({date})",
+    "with": "with {name}",
+    "give": "Give it to somebody",
+    "giveOther": "Give it to somebody else",
+    "giveTo": "Who does it",
+    "giveSave": "Save",
+    "fixed": "It is repaired",
+    "fixedNote": "What was done",
+    "fixedCost": "What it cost (goes into the costs)",
+    "fixedSave": "Repaired",
+    "dismiss": "Nothing to do here",
+    "dismissWhy": "Why",
+    "dismissSave": "Close it",
+    "share": "Send to whoever repairs it",
+    "closed": "Repaired and closed",
+    "spent": "Repairs so far: {amount}",
+    "reopen": "Broken again?",
+    "reopenWhy": "What happened",
+    "reopenSave": "Open it again",
+    "fixedText": "{business}: Hello {name}. Repair #{seq} is done: {body}. If something is still wrong, please tell us.",
+    "status": {
+      "open": "Open",
+      "assigned": "Given out",
+      "fixed": "Repaired",
+      "dismissed": "Closed"
+    }
   }
 }

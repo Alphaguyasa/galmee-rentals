@@ -203,6 +203,7 @@ export type LeaseCard = {
   tenantPhone: string | null;
   propertyName: string;
   unitLabel: string;
+  unitId: string;
   /** Set on an ended rental whose unit nobody has taken since. */
   emptyUnitId: string | null;
   status: string;
@@ -243,6 +244,7 @@ export async function getLease(id: string): Promise<LeaseCard | null> {
     tenantPhone: l.tenant_phone,
     propertyName: l.property_name!,
     unitLabel: l.unit_label!,
+    unitId: l.unit_id!,
     emptyUnitId: unit && !unit.leaseId ? unit.id : null,
     status: l.status!,
     startOn: l.start_on!,

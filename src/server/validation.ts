@@ -98,6 +98,17 @@ export const costSchema = z
 export const voidCostSchema = z.object({ cost: uuid, reason: z.string().trim().min(2).max(200) });
 export const voidChargeSchema = z.object({ invoice: uuid, reason: z.string().trim().min(2).max(200) });
 
+/** What is broken; the unticked box is not sent at all. */
+export const repairSchema = z.object({ property: uuid, unit: z.union([z.literal(""), uuid]).optional().transform((v) => v || undefined), body: z.string().trim().min(3).max(500), urgent: z.string().optional().transform((v) => v === "on"), clientRef: uuid });
+export const repairStatusSchema = z
+  .object({
+    report: uuid,
+    status: z.enum(["open", "assigned", "fixed", "dismissed"]),
+    note: optionalText(120),
+    cost: z.union([z.literal(""), typed(z.coerce.number().min(0).max(100_000_000))]).optional().transform((v) => v || undefined),
+  })
+  .refine((r) => (r.status !== "assigned" && r.status !== "dismissed") || (r.note ?? "").length >= (r.status === "assigned" ? 1 : 3), { message: "reason_required", path: ["note"] });
+
 export const endLeaseSchema = z.object({ lease: uuid, end: day });
 
 /** One move of a renter's deposit; money kept needs the reason. The database checks the same. */

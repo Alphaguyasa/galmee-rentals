@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarDays, CircleCheck, Clock, FileText, Megaphone, Phone, TriangleAlert, type LucideIcon } from "lucide-react";
+import { CalendarDays, CircleCheck, Clock, FileText, Megaphone, Phone, TriangleAlert, Wrench, type LucideIcon } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
 import { getCorrections } from "@/server/dal/corrections";
 import { listDepositMoves } from "@/server/dal/deposits";
 import { getLease, type InvoiceRow } from "@/server/dal/rentals";
+import { countOpenRepairs } from "@/server/dal/repairs";
 import { getSession } from "@/server/dal/session";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
 import { balanceShareText } from "@/lib/galmee/balance-share";
@@ -48,7 +49,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
   const [lease, moves, fixes, tFix, t, tMethods, locale, { profile, tenant }] = await Promise.all([getLease(id), listDepositMoves(id), getCorrections(id), getTranslations("corrections"), getTranslations("lease"), getTranslations("methods"), getLocale() as Promise<Locale>, getSession()]);
   if (!lease) notFound();
   const tAd = await getTranslations("ad");
-  const paper = await getPaperLocale();
+  const [paper, repairs, tRepairs] = await Promise.all([getPaperLocale(), countOpenRepairs(), getTranslations("repairs")]);
   const today = addisDay();
   const canManage = profile.role !== "staff";
   const active = lease.status === "active";
@@ -68,6 +69,12 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
             <Phone aria-hidden className="size-4" />
             <span className="num">{lease.tenantPhone}</span>
           </a>
+        ) : null}
+        {active && repairs !== null ? (
+          <Link href={`/repairs?unit=${lease.unitId}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 w-fit bg-card whitespace-normal")}>
+            <Wrench className="size-4" aria-hidden />
+            {tRepairs("doorLink")}
+          </Link>
         ) : null}
         {canManage ? <RenterEdit lease={lease.id} name={lease.tenantName} phone={lease.tenantPhone} /> : null}
       </header>

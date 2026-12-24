@@ -152,3 +152,8 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] A new rent for all renters of a building from one month on: so much percent or birr more, rounded, each still to be changed by hand; the renters get a message with the old and the new rent
 - [x] A broker's listing or client can be corrected, and opened again when a deal falls through
 - [x] Receipt, contract, letter, sheet for the rooms, deposit slip, statement and messages in the renter's language, whatever the screen is in; the phone remembers the choice
+
+## M-repairs: what is broken
+
+- [ ] What is broken is written down for a door or a building with a number, given to somebody, repaired (what it cost goes into the costs) or closed with a reason; the renter gets a message that it is done; each door shows its repairs and what they cost. The screens are ready and appear once the change is in the database
+- [ ] A renter reports a problem by Telegram, with photos
