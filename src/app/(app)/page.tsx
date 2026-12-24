@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { DoorOpen, Plus, Search, SearchX, TriangleAlert, Wrench } from "lucide-react";
+import { CalendarDays, DoorOpen, Plus, Search, SearchX, TriangleAlert, Wrench } from "lucide-react";
 import { loadDemoDataAction } from "@/actions/rentals";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
@@ -13,9 +13,12 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { shiftDay } from "@/lib/galmee/eth-calendar";
+import { ENDING_DAYS } from "@/lib/lease-terms";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { listEmptySince, listProperties, listUnits, type UnitFilter, type UnitRow } from "@/server/dal/rentals";
+import { listTermsUntil } from "@/server/dal/lease-terms";
 import { countOpenRepairs } from "@/server/dal/repairs";
 import { getSession } from "@/server/dal/session";
 import { searchParam } from "@/server/validation";
@@ -50,7 +53,10 @@ export default async function DoorsPage({ searchParams }: { searchParams: Promis
   const vacant = allUnits.filter((u) => !u.leaseId);
   const empty = filter === "vacant" ? await listEmptySince(units.map((u) => u.id), addisDay()) : null;
   const canManage = profile.role !== "staff";
-  const [repairs, tRepairs] = await Promise.all([countOpenRepairs(), getTranslations("repairs")]);
+  const [ending, tTerms, repairs, tRepairs] = await Promise.all([listTermsUntil(shiftDay(addisDay(), ENDING_DAYS)), getTranslations("terms"), countOpenRepairs(), getTranslations("repairs")]);
+
+  // A term of a rental that has ended stays in the database; only doors that are let count.
+  const endingNow = allUnits.filter((u) => u.leaseId && ending.has(u.leaseId)).length;
 
   const link = (next: UnitFilter) => {
     const params = new URLSearchParams();
@@ -83,6 +89,12 @@ export default async function DoorsPage({ searchParams }: { searchParams: Promis
         )
       ) : null}
 
+      {endingNow > 0 ? (
+        <Link href="/leases/ending" prefetch={false} className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-warn underline underline-offset-4">
+          <CalendarDays className="size-4 shrink-0" aria-hidden />
+          {tTerms("link", { count: endingNow })}
+        </Link>
+      ) : null}
       {repairs !== null && properties.length > 0 ? (
         <Link href="/repairs" prefetch={false} className={cn("inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold underline underline-offset-4", repairs > 0 && "text-warn")}>
           <Wrench className="size-4 shrink-0" aria-hidden />

@@ -109,6 +109,7 @@ export const repairStatusSchema = z
   })
   .refine((r) => (r.status !== "assigned" && r.status !== "dismissed") || (r.note ?? "").length >= (r.status === "assigned" ? 1 : 3), { message: "reason_required", path: ["note"] });
 
+export const leaseTermSchema = z.object({ lease: uuid, until: day });
 export const endLeaseSchema = z.object({ lease: uuid, end: day });
 
 /** One move of a renter's deposit; money kept needs the reason. The database checks the same. */

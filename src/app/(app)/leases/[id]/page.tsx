@@ -11,6 +11,7 @@ import { ActionForm } from "@/components/rentals/action-form";
 import { voidChargeAction } from "@/actions/corrections";
 import { RentAndBills } from "@/components/rentals/rent-and-bills";
 import { DepositSection } from "@/components/rentals/deposit-section";
+import { LeaseTermForm } from "@/components/rentals/lease-term-form";
 import { PaperLang } from "@/components/rentals/paper-lang";
 import { PayFields } from "@/components/rentals/pay-fields";
 import { PayForm } from "@/components/rentals/pay-form";
@@ -28,6 +29,7 @@ import { cn } from "@/lib/utils";
 import { getCorrections } from "@/server/dal/corrections";
 import { listDepositMoves } from "@/server/dal/deposits";
 import { getLease, type InvoiceRow } from "@/server/dal/rentals";
+import { getLeaseTerm } from "@/server/dal/lease-terms";
 import { countOpenRepairs } from "@/server/dal/repairs";
 import { getSession } from "@/server/dal/session";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
@@ -49,7 +51,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
   const [lease, moves, fixes, tFix, t, tMethods, locale, { profile, tenant }] = await Promise.all([getLease(id), listDepositMoves(id), getCorrections(id), getTranslations("corrections"), getTranslations("lease"), getTranslations("methods"), getLocale() as Promise<Locale>, getSession()]);
   if (!lease) notFound();
   const tAd = await getTranslations("ad");
-  const [paper, repairs, tRepairs] = await Promise.all([getPaperLocale(), countOpenRepairs(), getTranslations("repairs")]);
+  const [term, tTerms, tProforma, paper, repairs, tRepairs] = await Promise.all([getLeaseTerm(id), getTranslations("terms"), getTranslations("proforma"), getPaperLocale(), countOpenRepairs(), getTranslations("repairs")]);
   const today = addisDay();
   const canManage = profile.role !== "staff";
   const active = lease.status === "active";
@@ -119,6 +121,12 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
           <dt className="text-sm text-muted-foreground">{t("nextDue")}</dt>
           <dd className="num">{lease.nextDueOn ? formatEthiopianDate(lease.nextDueOn, locale, { withEra: false }) : t("nothingDue")}</dd>
         </div>
+        {active && term.until ? (
+          <div>
+            <dt className="text-sm text-muted-foreground">{tTerms("lastDay")}</dt>
+            <dd className={cn("num", term.until < today && "font-semibold text-destructive")}>{formatEthiopianDate(term.until, locale, { withEra: false })}</dd>
+          </div>
+        ) : null}
         {lease.advance > 0 ? (
           <div>
             <dt className="text-sm text-muted-foreground">{t("prepaid")}</dt>
@@ -126,6 +134,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
           </div>
         ) : null}
       </dl>
+      {active && canManage && term.known ? <LeaseTermForm lease={lease.id} until={term.until} startOn={lease.startOn} today={today} /> : null}
 
       {active || lease.openBalance > 0 ? (
         <section className="grid gap-3 rounded-md border bg-card p-3">
@@ -218,6 +227,12 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
             <FileText className="size-4" aria-hidden />
             {t("contract")}
           </Link>
+          {active ? (
+            <Link href={`/proforma?lease=${lease.id}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 bg-card whitespace-normal")}>
+              <FileText className="size-4" aria-hidden />
+              {tProforma("link")}
+            </Link>
+          ) : null}
           <Link href={`/leases/${lease.id}/handover`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 bg-card whitespace-normal")}>
             <FileText className="size-4" aria-hidden />
             {t("handover")}

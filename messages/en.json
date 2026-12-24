@@ -866,5 +866,26 @@
       "fixed": "Repaired",
       "dismissed": "Closed"
     }
+  },
+  "terms": {
+    "link": "{count, plural, one {# contract ends soon} other {# contracts end soon}}",
+    "back": "Doors",
+    "title": "Contracts that run out",
+    "intro": "Contracts whose last day is in the next {days} days, and those already over. Agree on a new one in time.",
+    "none": "No contract runs out soon.",
+    "ends": "Ends on {date}",
+    "over": "Over since {date}",
+    "endsText": "{business}: Hello {name}. Your contract for {unit} ends on {date}. Please come by or call us, so that we can agree on what comes next.",
+    "overText": "{business}: Hello {name}. Your contract for {unit} ended on {date}. Please come by or call us, so that we can agree on a new one.",
+    "set": "Write down until when the contract is",
+    "change": "The contract has a new last day",
+    "lastDay": "Contract until",
+    "save": "Save",
+    "saved": "Saved.",
+    "clear": "No last day"
+  },
+  "proforma": {
+    "link": "Proforma for an office",
+    "line": "{property}, door {unit}: rent a month"
   }
 }

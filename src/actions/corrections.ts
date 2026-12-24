@@ -9,9 +9,10 @@ import { formatBirr } from "@/lib/money";
 import { shareRef } from "@/lib/shared-bill";
 import { splitBill } from "@/lib/split-bill";
 import * as corrections from "@/server/dal/corrections";
+import { setLeaseTerm } from "@/server/dal/lease-terms";
 import { listRentedDoors, listUnits, type RentedDoor, type Result } from "@/server/dal/rentals";
 import { getSession, getUserId } from "@/server/dal/session";
-import { cancelPaymentSchema, chargeSchema, formToObject, raiseSchema, rentAmount, rentChangeSchema, billPart, sharedBillSchema, voidChargeSchema } from "@/server/validation";
+import { cancelPaymentSchema, chargeSchema, formToObject, leaseTermSchema, raiseSchema, rentAmount, rentChangeSchema, billPart, sharedBillSchema, voidChargeSchema } from "@/server/validation";
 
 // Server Actions are public endpoints: every one checks the login and validates; the RPCs check business and role again.
 async function isManager(): Promise<boolean> {
@@ -65,6 +66,21 @@ export async function raiseRentsAction(_prev: ActionState, formData: FormData): 
   revalidatePath("/", "layout");
   const saved = t("saved", { count: wanted.length - refused.length });
   return refused.length > 0 ? { lines: [saved, ...refused] } : { done: true, lines: [saved] };
+}
+
+/** Until when the contract was agreed. */
+export async function setLeaseTermAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await isManager())) return { error: "not_allowed" };
+  const parsed = leaseTermSchema.safeParse(formToObject(formData, ["lease", "until"]));
+  if (!parsed.success) return { error: "bad_date" };
+  return answer(await setLeaseTerm(parsed.data.lease, parsed.data.until));
+}
+
+export async function clearLeaseTermAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await isManager())) return { error: "not_allowed" };
+  const parsed = leaseTermSchema.pick({ lease: true }).safeParse(formToObject(formData, ["lease"]));
+  if (!parsed.success) return { error: "form" };
+  return answer(await setLeaseTerm(parsed.data.lease, null));
 }
 
 export async function addChargeAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

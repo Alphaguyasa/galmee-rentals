@@ -157,3 +157,8 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 - [ ] What is broken is written down for a door or a building with a number, given to somebody, repaired (what it cost goes into the costs) or closed with a reason; the renter gets a message that it is done; each door shows its repairs and what they cost. The screens are ready and appear once the change is in the database
 - [ ] A renter reports a problem by Telegram, with photos
+
+## M-contracts: what was agreed, and until when
+
+- [x] A proforma for an office: the rent of an empty door, or some months ahead for a renter
+- [ ] Until when a contract is: on the renter, on the contract paper, and two months before the end on the first page with a message to the renter. The screens are ready and appear once the change is in the database

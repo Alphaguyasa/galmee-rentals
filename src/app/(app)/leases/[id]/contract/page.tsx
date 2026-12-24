@@ -8,6 +8,7 @@ import { addisDay } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { getPaperLocale } from "@/lib/paper-locale";
+import { getLeaseTerm } from "@/server/dal/lease-terms";
 import { getLease } from "@/server/dal/rentals";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
@@ -23,7 +24,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
   // Paper in the renter's language; what stays on the screen in ours.
   const locale = await getPaperLocale();
   const ts = await getTranslations("contract");
-  const [lease, t] = await Promise.all([getLease(id), getTranslations({ locale, namespace: "contract" })]);
+  const [lease, term, t] = await Promise.all([getLease(id), getLeaseTerm(id), getTranslations({ locale, namespace: "contract" })]);
   if (!lease) notFound();
   const date = (d: string) => formatEthiopianDate(d, locale);
   const birr = (n: number) => formatBirr(n, locale);
@@ -33,6 +34,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
     ...(lease.tenantPhone ? [[t("phone"), lease.tenantPhone] as [string, string]] : []),
     [t("place"), t("placeValue", { property: lease.propertyName, unit: lease.unitLabel })],
     [t("start"), date(lease.startOn)],
+    ...(term.until ? [[t("until"), date(term.until)] as [string, string]] : []),
     [t("rent"), birr(lease.monthlyRent)],
     [t("dueDay"), t("dueDayValue", { day: lease.dueDay })],
     [t("deposit"), lease.deposit > 0 ? birr(lease.deposit) : t("noDeposit")],
@@ -58,7 +60,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
               <dd className="num font-semibold break-words">{value}</dd>
             </div>
           ))}
-          {(["idRenter", "until"] as const).map((k) => (
+          {(term.until ? (["idRenter"] as const) : (["idRenter", "until"] as const)).map((k) => (
             <div key={k} className="grid gap-0.5">
               <dt className="text-sm text-muted-foreground">{t(k)}</dt>
               <dd className="min-h-7 border-b border-foreground/50" />

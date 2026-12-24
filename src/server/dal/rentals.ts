@@ -74,15 +74,15 @@ export async function listUnits(q: string, filter: UnitFilter): Promise<UnitRow[
   }));
 }
 
-export type RentedDoor = { propertyId: string; propertyName: string; label: string; leaseId: string; tenantName: string; tenantPhone: string | null; /** What this renter pays, not what is asked for the door. */ rent: number };
+export type RentedDoor = { propertyId: string; propertyName: string; label: string; leaseId: string; tenantName: string; tenantPhone: string | null; /** What this renter pays, not what is asked for the door. */ rent: number; startOn: string };
 
 /** Every door somebody rents, with the renter's own rent. */
 export async function listRentedDoors(): Promise<RentedDoor[]> {
   const doors = (await listUnits("", "all")).filter((u) => u.leaseId);
   const supabase = await createClient();
-  const leases = await readByIds(doors.map((u) => u.leaseId!), (some, from, to) => supabase.from("rn_lease_board").select("id, monthly_rent, tenant_phone").in("id", some).order("id").range(from, to));
+  const leases = await readByIds(doors.map((u) => u.leaseId!), (some, from, to) => supabase.from("rn_lease_board").select("id, monthly_rent, tenant_phone, start_on").in("id", some).order("id").range(from, to));
   const own = new Map(leases.map((l) => [l.id, l]));
-  return doors.map((u) => ({ propertyId: u.propertyId, propertyName: u.propertyName, label: u.label, leaseId: u.leaseId!, tenantName: u.tenantName ?? "", tenantPhone: own.get(u.leaseId!)?.tenant_phone ?? null, rent: Number(own.get(u.leaseId!)?.monthly_rent ?? u.monthlyRent) }));
+  return doors.map((u) => ({ propertyId: u.propertyId, propertyName: u.propertyName, label: u.label, leaseId: u.leaseId!, tenantName: u.tenantName ?? "", tenantPhone: own.get(u.leaseId!)?.tenant_phone ?? null, rent: Number(own.get(u.leaseId!)?.monthly_rent ?? u.monthlyRent), startOn: own.get(u.leaseId!)?.start_on ?? "" }));
 }
 
 /** Since when each of these empty doors is empty. */

@@ -866,5 +866,26 @@
       "fixed": "Suphameera",
       "dismissed": "Cufameera"
     }
+  },
+  "terms": {
+    "link": "{count, plural, other {Waliigaltee # dhiyootti dhumata}}",
+    "back": "Balbalawwan",
+    "title": "Waliigaltee dhumatan",
+    "intro": "Waliigaltee guyyoota {days} dhufan keessatti dhumatanii fi kan yeroon isaa darbe. Yeroon haaraa waliigalaa.",
+    "none": "Waliigalteen dhiyootti dhumatu hin jiru.",
+    "ends": "{date} dhumata",
+    "over": "{date} irraa eegalee dhumateera",
+    "endsText": "{business}: Akkam {name}. Waliigalteen {unit} keessan {date} dhumata. Waa'ee itti aanuu waliigaluuf maaloo kottaa ykn nuuf bilbilaa.",
+    "overText": "{business}: Akkam {name}. Waliigalteen {unit} keessan {date} dhumateera. Haaraa waliigaluuf maaloo kottaa ykn nuuf bilbilaa.",
+    "set": "Waliigalteen hanga yoomii akka ta'e galmeessi",
+    "change": "Waliigalteen guyyaa dhumaa haaraa qaba",
+    "lastDay": "Waliigaltee hanga",
+    "save": "Olkaa'i",
+    "saved": "Olkaa'ameera.",
+    "clear": "Guyyaa dhumaa hin qabu"
+  },
+  "proforma": {
+    "link": "Waajjiraaf proforma",
+    "line": "{property}, balbala {unit}: kiraa ji'aa"
   }
 }
