@@ -57,7 +57,15 @@
     "empty": "የዘገየ የለም።",
     "where": "{property}፣ በር {unit}",
     "since": "ከ{date} ጀምሮ፣ {days} ቀን፣ {months} ወር",
-    "call": "{phone} ይደውሉ"
+    "call": "{phone} ይደውሉ",
+    "round": "የኪራይ መሰብሰቢያ ዙር",
+    "roundDoor": "በር",
+    "roundRenter": "ተከራይ",
+    "roundLate": "ያለፈበት",
+    "roundDue": "በ3 ቀን የሚከፈል",
+    "roundPaid": "የተቀበለው",
+    "roundSign": "ፊርማ",
+    "roundSum": "በድምሩ"
   },
   "moveIn": {
     "title": "በር {label} ላይ ተከራይ ያስገቡ",

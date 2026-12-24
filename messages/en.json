@@ -57,7 +57,15 @@
     "empty": "Nobody is late.",
     "where": "{property}, door {unit}",
     "since": "Since {date}, {days} days, {months, plural, one {# month} other {# months}}",
-    "call": "Call {phone}"
+    "call": "Call {phone}",
+    "round": "Collection round",
+    "roundDoor": "Door",
+    "roundRenter": "Renter",
+    "roundLate": "Late",
+    "roundDue": "Due in 3 days",
+    "roundPaid": "Received",
+    "roundSign": "Signature",
+    "roundSum": "Together"
   },
   "moveIn": {
     "title": "Move a tenant into door {label}",

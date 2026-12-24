@@ -151,6 +151,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Several doors in one go ("Room 1-12, Shop 3"), with what will be added shown before it is saved
 - [x] A new rent for all renters of a building from one month on: so much percent or birr more, rounded, each still to be changed by hand; the renters get a message with the old and the new rent
 - [x] Water and electricity from the meter of each door: the last reading is there, the new one is typed, and each renter is billed for what was used; the readings stand on the bill and the statement
+- [x] The collection round on paper: late rent and rent due in the next days, door by door, with room for what was received and a signature
 - [x] A broker's listing or client can be corrected, and opened again when a deal falls through
 - [x] Receipt, contract, letter, sheet for the rooms, deposit slip, statement and messages in the renter's language, whatever the screen is in; the phone remembers the choice
 

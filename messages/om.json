@@ -57,7 +57,15 @@
     "empty": "Namni barfate hin jiru.",
     "where": "{property}, balbala {unit}",
     "since": "{date} irraa, guyyaa {days}, jiʼa {months}",
-    "call": "{phone} bilbili"
+    "call": "{phone} bilbili",
+    "round": "Marsaa kiraa sassaabuu",
+    "roundDoor": "Balbala",
+    "roundRenter": "Kireeffataa",
+    "roundLate": "Kan darbe",
+    "roundDue": "Guyyaa 3 keessatti",
+    "roundPaid": "Kan fudhatame",
+    "roundSign": "Mallattoo",
+    "roundSum": "Walumaagalatti"
   },
   "moveIn": {
     "title": "Balbala {label} keessa kireeffataa galchi",

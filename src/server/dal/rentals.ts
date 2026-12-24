@@ -166,7 +166,7 @@ export async function listLate(): Promise<LateRow[]> {
   }));
 }
 
-export type DueSoonRow = { leaseId: string; tenantName: string; tenantPhone: string | null; unitLabel: string; amount: number; dueOn: string };
+export type DueSoonRow = { leaseId: string; tenantName: string; tenantPhone: string | null; unitLabel: string; propertyName: string; amount: number; dueOn: string };
 
 /** Open bills that fall due from today to three days ahead, one line per renter. */
 export async function listDueSoon(today: string): Promise<DueSoonRow[]> {
@@ -175,7 +175,7 @@ export async function listDueSoon(today: string): Promise<DueSoonRow[]> {
     (from, to) =>
       supabase
         .from("rn_invoice_board")
-        .select("id, lease_id, due_on, balance, tenant_name, unit_label")
+        .select("id, lease_id, due_on, balance, tenant_name, unit_label, property_name")
         .gt("balance", 0)
         .gte("due_on", today)
         .lte("due_on", shiftDay(today, 3))
@@ -188,7 +188,7 @@ export async function listDueSoon(today: string): Promise<DueSoonRow[]> {
   const phones = new Map(leases.map((l) => [l.id, l.tenant_phone]));
   const byLease = new Map<string, DueSoonRow>();
   for (const r of rows) {
-    const row = byLease.get(r.lease_id!) ?? { leaseId: r.lease_id!, tenantName: r.tenant_name!, tenantPhone: phones.get(r.lease_id!) ?? null, unitLabel: r.unit_label!, amount: 0, dueOn: r.due_on! };
+    const row = byLease.get(r.lease_id!) ?? { leaseId: r.lease_id!, tenantName: r.tenant_name!, tenantPhone: phones.get(r.lease_id!) ?? null, unitLabel: r.unit_label!, propertyName: r.property_name ?? "", amount: 0, dueOn: r.due_on! };
     row.amount = (Math.round(row.amount * 100) + Math.round(n(r.balance) * 100)) / 100;
     byLease.set(r.lease_id!, row);
   }
