@@ -45,13 +45,15 @@ export type RepairList = { rows: Repair[]; renters: Map<string, { name: string; 
 /** Every open repair and the last closed ones, of all doors or of one. */
 export async function listRepairs(unit?: string): Promise<RepairList | null> {
   await getSession();
-  const base = async () => {
-    const q = (await db()).from("rn_maintenance_reports").select(COLUMNS);
+  const client = await db();
+  // Not async: a query is run as soon as it is awaited.
+  const base = () => {
+    const q = client.from("rn_maintenance_reports").select(COLUMNS);
     return unit ? q.eq("unit_id", unit) : q;
   };
   const [open, closed] = await Promise.all([
-    (await base()).is("closed_at", null).order("created_at").limit(OPEN_SHOWN),
-    (await base()).not("closed_at", "is", null).order("closed_at", { ascending: false }).limit(CLOSED_SHOWN),
+    base().is("closed_at", null).order("created_at").limit(OPEN_SHOWN),
+    base().not("closed_at", "is", null).order("closed_at", { ascending: false }).limit(CLOSED_SHOWN),
   ]);
   if (unknownTable(open.error)) return null;
   if (open.error || closed.error) throw new Error("load repairs");
