@@ -26,6 +26,7 @@ export async function getCashDay(day: string): Promise<{ cash: CashDay; names: M
   if (capped) throw new Error("cash_day_too_many_payments");
   const cancelled = await listCancellations(`${day}T00:00:00+03:00`, `${shiftDay(day, 1)}T00:00:00+03:00`);
   const taken = cancelledAsMoney(cancelled.rows, cancelled.recordedBy).filter((c) => !mineOnly || c.userId === userId);
+  // read-ok: only the names beside the figures; a line without one stays right.
   const { data: people } = await supabase.from("profiles").select("user_id, full_name");
   return {
     // Every payment is rent; deposits are kept apart from it (rn_deposit_moves).
@@ -55,6 +56,7 @@ export async function listRentMoney(from: string, to: string): Promise<RentMoney
     supabase.from("rn_lease_board").select("id, tenant_name, property_name, unit_label").in("id", some).order("id").range(a, b),
   );
   const where = new Map(leases.map((l) => [l.id, l]));
+  // read-ok: only the names beside the figures; a line without one stays right.
   const names = new Map((people.data ?? []).map((p) => [p.user_id, p.full_name]));
   const line = (p: { leaseId: string; at: string; amount: number; method: string; reference: string | null; by: string | null }): RentMoneyDTO => {
     const l = where.get(p.leaseId);

@@ -22,6 +22,7 @@ export async function listDepositMoves(lease: string): Promise<DepositMove[]> {
   if (error) throw error;
   const ids = [...new Set(data.flatMap((m) => (m.created_by ? [m.created_by] : [])))];
   const people = ids.length ? await supabase.from("profiles").select("user_id, full_name").in("user_id", ids) : null;
+  // read-ok: only the names beside the figures; a line without one stays right.
   const names = new Map((people?.data ?? []).map((p) => [p.user_id, p.full_name]));
   return data.flatMap((m) =>
     isKind(m.kind)
