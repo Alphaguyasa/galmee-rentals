@@ -236,6 +236,76 @@ export type Database = {
           },
         ]
       }
+      cash_moves: {
+        Row: {
+          amount: number
+          business_date: string
+          category: string | null
+          client_ref: string | null
+          created_at: string
+          created_by: string
+          created_by_name: string | null
+          id: string
+          kind: string
+          method: Database["public"]["Enums"]["pay_method"]
+          note: string | null
+          tenant_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          business_date: string
+          category?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          note?: string | null
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          business_date?: string
+          category?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind?: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          note?: string | null
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_moves_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "cash_moves_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cf_advances: {
         Row: {
           amount: number
@@ -1430,6 +1500,10 @@ export type Database = {
           customer_id: string
           debt_posted: number
           delivered_at: string | null
+          discount: number
+          discount_at: string | null
+          discount_by: string | null
+          discount_reason: string | null
           id: string
           job_no: number
           labour_total: number
@@ -1454,6 +1528,10 @@ export type Database = {
           customer_id: string
           debt_posted?: number
           delivered_at?: string | null
+          discount?: number
+          discount_at?: string | null
+          discount_by?: string | null
+          discount_reason?: string | null
           id?: string
           job_no: number
           labour_total?: number
@@ -1477,6 +1555,10 @@ export type Database = {
           customer_id?: string
           debt_posted?: number
           delivered_at?: string | null
+          discount?: number
+          discount_at?: string | null
+          discount_by?: string | null
+          discount_reason?: string | null
           id?: string
           job_no?: number
           labour_total?: number
@@ -1717,6 +1799,8 @@ export type Database = {
           job_id: string
           method: Database["public"]["Enums"]["pay_method"]
           payment_id: string
+          reason: string | null
+          reverses_id: string | null
           tenant_id: string
         }
         ComputedFields: never
@@ -1729,6 +1813,8 @@ export type Database = {
           job_id: string
           method: Database["public"]["Enums"]["pay_method"]
           payment_id: string
+          reason?: string | null
+          reverses_id?: string | null
           tenant_id?: string
         }
         Update: {
@@ -1740,6 +1826,8 @@ export type Database = {
           job_id?: string
           method?: Database["public"]["Enums"]["pay_method"]
           payment_id?: string
+          reason?: string | null
+          reverses_id?: string | null
           tenant_id?: string
         }
         Relationships: [
@@ -1748,6 +1836,13 @@ export type Database = {
             columns: ["payment_id"]
             isOneToOne: false
             referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gr_job_payments_reverses_id_fkey"
+            columns: ["reverses_id"]
+            isOneToOne: true
+            referencedRelation: "gr_job_payments"
             referencedColumns: ["id"]
           },
           {
@@ -3072,6 +3167,104 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      rn_costs: {
+        Row: {
+          amount: number
+          client_ref: string
+          created_at: string
+          created_by: string
+          created_by_name: string | null
+          id: string
+          kind: string
+          note: string | null
+          property_id: string
+          spent_on: string
+          tenant_id: string
+          unit_id: string | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          client_ref: string
+          created_at?: string
+          created_by: string
+          created_by_name?: string | null
+          id?: string
+          kind: string
+          note?: string | null
+          property_id: string
+          spent_on: string
+          tenant_id?: string
+          unit_id?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          client_ref?: string
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind?: string
+          note?: string | null
+          property_id?: string
+          spent_on?: string
+          tenant_id?: string
+          unit_id?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rn_costs_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "rn_costs_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rn_costs_tenant_id_property_id_fkey"
+            columns: ["tenant_id", "property_id"]
+            isOneToOne: false
+            referencedRelation: "rn_properties"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "rn_costs_tenant_id_unit_id_fkey"
+            columns: ["tenant_id", "unit_id"]
+            isOneToOne: false
+            referencedRelation: "rn_unit_board"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "rn_costs_tenant_id_unit_id_fkey"
+            columns: ["tenant_id", "unit_id"]
+            isOneToOne: false
+            referencedRelation: "rn_units"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "rn_costs_tenant_id_unit_id_fkey"
+            columns: ["tenant_id", "unit_id"]
+            isOneToOne: false
+            referencedRelation: "rn_vacancy_matches"
+            referencedColumns: ["tenant_id", "unit_id"]
           },
         ]
       }
@@ -6411,6 +6604,33 @@ export type Database = {
         Args: { p_amount: number; p_months: number; p_reference: string }
         Returns: string
       }
+      cash_move_record: {
+        Args: {
+          p_amount: number
+          p_category?: string
+          p_client_ref?: string
+          p_day?: string
+          p_kind: string
+          p_method?: Database["public"]["Enums"]["pay_method"]
+          p_note?: string
+        }
+        Returns: string
+      }
+      cash_move_void: {
+        Args: { p_move: string; p_reason: string }
+        Returns: undefined
+      }
+      cash_moves_by_day: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          cash_in: number
+          cash_out: number
+          day: string
+          expenses: number
+          taken_by_owner: number
+          to_bank: number
+        }[]
+      }
       cf_add_farmer: {
         Args: { p_kebele: string; p_name: string; p_phone?: string }
         Returns: string
@@ -6885,6 +7105,18 @@ export type Database = {
         }
         Returns: string
       }
+      rn_add_cost: {
+        Args: {
+          p_amount: number
+          p_client_ref: string
+          p_day: string
+          p_kind: string
+          p_note: string
+          p_property: string
+          p_unit: string
+        }
+        Returns: string
+      }
       rn_alert_seekers: { Args: { p_unit: string }; Returns: number }
       rn_cancel_payment: {
         Args: { p_payment: string; p_reason: string }
@@ -6945,6 +7177,10 @@ export type Database = {
       }
       rn_void_charge: {
         Args: { p_invoice: string; p_reason: string }
+        Returns: undefined
+      }
+      rn_void_cost: {
+        Args: { p_cost: string; p_reason: string }
         Returns: undefined
       }
       rn_void_deposit_move: {
