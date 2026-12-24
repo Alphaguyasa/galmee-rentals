@@ -360,7 +360,8 @@
       "properties": "ንብረቶች",
       "listings": "ማስታወቂያዎች",
       "requests": "የደንበኛ ጥያቄዎች",
-      "deposits": "ማስያዣዎች"
+      "deposits": "ማስያዣዎች",
+      "costs": "ወጪዎች"
     },
     "col": {
       "id": "መለያ",

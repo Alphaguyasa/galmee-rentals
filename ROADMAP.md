@@ -116,7 +116,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] A new rent from a chosen month, with the history of rents
 - [x] Water, electricity and other bills on a renter, beside the rent
 - [x] Take back a wrong payment, with the reason
-- [ ] What each property costs (repairs, taxes, wages): written down per property or door, what is left of the month's income, and taken off on the owner statement. The screens are ready and appear once the change is in the database
+- [x] What each property costs (repairs, taxes, wages): written down per property or door, what is left of the month's income, taken off on the owner statement, and in the Excel file with everything
 - [x] Empty doors with how long each has been empty and the rent not earned, the longest first
 - [x] One bill for a whole building (one water or electricity meter, a guard): split equally or by the people behind each door, with the owner's own part, to the cent; sent twice it bills nobody twice
 - [x] A renter's statement for one Ethiopian year: every bill and payment with the balance after it, to print or save as PDF

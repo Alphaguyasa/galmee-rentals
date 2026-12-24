@@ -16,7 +16,8 @@ type Table =
   | "rn_rent_invoices"
   | "rn_payments"
   | "rn_listings"
-  | "rn_client_requests" | "rn_deposit_moves";
+  | "rn_client_requests" | "rn_deposit_moves"
+  | "rn_costs";
 
 type Query = {
   order(column: string): Query;
@@ -37,6 +38,7 @@ export type TenantExportDTO = {
   listings: ExportTable;
   requests: ExportTable;
   deposits: ExportTable;
+  costs: ExportTable;
 };
 
 export type ExportResult = { ok: true; data: TenantExportDTO } | { ok: false; code: "forbidden" | "generic" };
@@ -72,7 +74,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits] = await Promise.all([
+    const [staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits, costs] = await Promise.all([
       readAll("profiles", "user_id, full_name", "user_id"),
       readAll("customers", "id, name, phone", "id"),
       readAll("rn_properties", "id, name, address, active, created_at", "created_at"),
@@ -83,6 +85,7 @@ export async function exportTenantData(): Promise<ExportResult> {
       readAll("rn_listings", "id, title, kind, deal, area, bedrooms, price, owner_name, owner_phone, status, created_at", "created_at"),
       readAll("rn_client_requests", "id, client_name, client_phone, deal, kind, area, min_bedrooms, max_price, status, created_at", "created_at"),
       readAll("rn_deposit_moves", "id, lease_id, kind, amount, moved_on, note, created_by, created_at, voided_at, void_reason", "created_at"),
+      readAll("rn_costs", "id, property_id, unit_id, kind, amount, spent_on, note, created_by_name, created_at, void_reason", "spent_on"),
     ]);
     // Bills beside the rent say what they are, and a cancelled payment why.
     const cancelled = await listCancellations("2000-01-01T00:00:00Z", new Date(Date.now() + 86_400_000).toISOString());
@@ -91,7 +94,7 @@ export async function exportTenantData(): Promise<ExportResult> {
       const c = gone.get(String(p.id));
       if (c) Object.assign(p, { cancelled_at: c.at, cancel_reason: c.reason });
     }
-    return { ok: true, data: { tenantName: session.tenant.name, staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits } };
+    return { ok: true, data: { tenantName: session.tenant.name, staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits, costs } };
   } catch {
     return { ok: false, code: "generic" };
   }

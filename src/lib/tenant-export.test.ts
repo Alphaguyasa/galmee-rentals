@@ -16,6 +16,7 @@ const data: TenantExportInput = {
   listings: table([]),
   requests: table([]),
   deposits: table([{ id: "d1", lease_id: "l1", kind: "kept", amount: "1200.50", moved_on: "2026-12-19", note: "Broken window", created_by: "u1" }]),
+  costs: table([{ id: "k1", property_id: "p1", unit_id: null, kind: "repair", amount: "850.00", spent_on: "2026-12-20", note: "Roof", created_by_name: "Mulu", created_at: "2026-12-20", void_reason: null }]),
 };
 
 describe("tenantExportSheets", () => {
@@ -24,7 +25,7 @@ describe("tenantExportSheets", () => {
 
   it("starts with About, then one sheet per kind of record", () => {
     expect(sheets.map((s) => s.name)).toEqual([
-      "sheet.about", "sheet.leases", "sheet.payments", "sheet.invoices", "sheet.deposits", "sheet.units", "sheet.properties", "sheet.listings", "sheet.requests",
+      "sheet.about", "sheet.leases", "sheet.payments", "sheet.invoices", "sheet.deposits", "sheet.costs", "sheet.units", "sheet.properties", "sheet.listings", "sheet.requests",
     ]);
   });
 
@@ -36,6 +37,10 @@ describe("tenantExportSheets", () => {
 
   it("keeps every move of a deposit with the renter and the reason", () => {
     expect(sheet("sheet.deposits").rows[1].slice(0, 8)).toEqual(["2026-12-19", "Hana", "Bole Building", "A-3", "kept", 1200.5, "Broken window", "Mulu"]);
+  });
+
+  it("keeps what each property costs", () => {
+    expect(sheet("sheet.costs").rows[1].slice(0, 7)).toEqual(["2026-12-20", "Bole Building", null, "repair", 850, "Roof", "Mulu"]);
   });
 
   it("says in About which sheet stopped at the row cap", () => {

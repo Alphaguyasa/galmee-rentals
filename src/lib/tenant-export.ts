@@ -15,6 +15,7 @@ export type TenantExportInput = {
   listings: Table;
   requests: Table;
   deposits: Table;
+  costs: Table;
 };
 
 /** Translator for keys under `export` (sheet.*, col.*, about.*, yes, no). */
@@ -99,6 +100,17 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
         ...data.deposits.rows.map((r) => [
           text(r.moved_on), renter(r.lease_id), leaseProperty(r.lease_id), leaseUnit(r.lease_id), text(r.kind), money(r.amount), text(r.note),
           person(r.created_by), text(r.voided_at), text(r.void_reason), text(r.created_at), text(r.id),
+        ]),
+      ],
+    },
+    {
+      key: "costs",
+      table: data.costs,
+      rows: [
+        head("day", "property", "unit", "kind", "amount", "note", "recordedBy", "voidReason", "created", "id"),
+        ...data.costs.rows.map((r) => [
+          text(r.spent_on), text(properties.get(String(r.property_id))?.name), text(unitOf(r.unit_id)?.label), text(r.kind), money(r.amount), text(r.note),
+          text(r.created_by_name), text(r.void_reason), text(r.created_at), text(r.id),
         ]),
       ],
     },

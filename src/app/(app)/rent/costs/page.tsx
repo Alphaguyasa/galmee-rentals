@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { addCostAction, voidCostAction } from "@/actions/costs";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -33,7 +33,6 @@ export default async function CostsPage({ searchParams }: { searchParams: Promis
   const [costs, t, tFix, tRent, locale, properties, doors] = await Promise.all([
     listCosts(from, to), getTranslations("costs"), getTranslations("corrections"), getTranslations("rent"), getLocale() as Promise<Locale>, listProperties(), listDoors(),
   ]);
-  if (!costs) notFound();
   const { total } = costsByProperty(costs);
   const names = new Map(properties.map((p) => [p.id, p.name]));
   const labels = new Map(doors.map((d) => [d.id, d.label]));

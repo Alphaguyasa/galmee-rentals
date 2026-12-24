@@ -25,7 +25,7 @@ export default async function RentReportPage({ searchParams }: { searchParams: P
   const { year, month } = parseEthMonth(y, m, { year: now.year, month: Math.min(now.month, 12) });
   const days = monthDays(year, month);
   const [t, tCosts, locale, rows, costs, places] = await Promise.all([getTranslations("rent"), getTranslations("costs"), getLocale() as Promise<Locale>, listMonth(year, month), listCosts(days.from, days.to), listProperties()]);
-  const spent = costs ? costsByProperty(costs) : null;
+  const spent = costsByProperty(costs);
   const placeIds = new Map(places.map((p) => [p.name, p.id]));
   const report = propertyReport(rows);
   const prev = month === 1 ? { year: year - 1, month: 12 } : { year, month: month - 1 };
@@ -85,7 +85,7 @@ export default async function RentReportPage({ searchParams }: { searchParams: P
                       <dd className={cn("num font-semibold", p.outstanding > 0 ? "text-destructive" : "")}>{money(p.outstanding)}</dd>
                     </div>
                   </dl>
-                  {spent ? <Spent label={tCosts("title")} left={tCosts("left")} cost={isTotal ? spent.total : (spent.by.get(placeIds.get(p.propertyName) ?? "") ?? 0)} collected={p.collected} money={money} /> : null}
+                  <Spent label={tCosts("title")} left={tCosts("left")} cost={isTotal ? spent.total : (spent.by.get(placeIds.get(p.propertyName) ?? "") ?? 0)} collected={p.collected} money={money} />
                   {isTotal ? null : (
                     <Link
                       href={`/rent/report/statement?y=${year}&m=${month}&p=${encodeURIComponent(p.propertyName)}`}

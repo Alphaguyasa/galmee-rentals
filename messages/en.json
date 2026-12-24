@@ -360,7 +360,8 @@
       "properties": "Properties",
       "listings": "Listings",
       "requests": "Client requests",
-      "deposits": "Deposits"
+      "deposits": "Deposits",
+      "costs": "Costs"
     },
     "col": {
       "id": "ID",

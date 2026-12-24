@@ -33,7 +33,7 @@ export default async function OwnerStatementPage({ searchParams }: { searchParam
   const property = typeof sp.p === "string" && properties.includes(sp.p) ? sp.p : properties[0];
   const feePercent = parseFeePercent(sp.fee);
   const place = places.find((p) => p.name === property)?.id;
-  const mine = (costs ?? []).filter((c) => c.propertyId === place && c.voidReason === null);
+  const mine = costs.filter((c) => c.propertyId === place && c.voidReason === null);
   const spent = costsByProperty(mine).total;
   // Water, electricity and other bills are not the owner's rent, and carry no agent fee.
   const statement = property ? ownerStatement(rows.filter((r) => r.kind === "rent"), property, feePercent, spent) : null;
