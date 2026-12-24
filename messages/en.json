@@ -65,7 +65,8 @@
     "roundDue": "Due in 3 days",
     "roundPaid": "Received",
     "roundSign": "Signature",
-    "roundSum": "Together"
+    "roundSum": "Together",
+    "roundPrint": "Print the collection round"
   },
   "moveIn": {
     "title": "Move a tenant into door {label}",

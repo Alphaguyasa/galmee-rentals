@@ -62,7 +62,7 @@ export default async function LatePage() {
       )}
       {visits.length > 0 ? (
         <>
-          <PrintButton label={t("round")} />
+          <PrintButton label={t("roundPrint")} />
           <section className="hidden print:block">
             <header className="mb-3 flex items-baseline justify-between gap-4">
               <h2 className="text-lg font-bold">{tenant.name}: {t("round")}</h2>

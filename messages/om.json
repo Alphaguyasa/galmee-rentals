@@ -65,7 +65,8 @@
     "roundDue": "Guyyaa 3 keessatti",
     "roundPaid": "Kan fudhatame",
     "roundSign": "Mallattoo",
-    "roundSum": "Walumaagalatti"
+    "roundSum": "Walumaagalatti",
+    "roundPrint": "Marsaa sassaabbii maxxansi"
   },
   "moveIn": {
     "title": "Balbala {label} keessa kireeffataa galchi",

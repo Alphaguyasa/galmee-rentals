@@ -65,7 +65,8 @@
     "roundDue": "በ3 ቀን የሚከፈል",
     "roundPaid": "የተቀበለው",
     "roundSign": "ፊርማ",
-    "roundSum": "በድምሩ"
+    "roundSum": "በድምሩ",
+    "roundPrint": "የመሰብሰቢያ ዙሩን አትም"
   },
   "moveIn": {
     "title": "በር {label} ላይ ተከራይ ያስገቡ",
