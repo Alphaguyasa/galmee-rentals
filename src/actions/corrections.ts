@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ActionState } from "@/actions/rentals";
 import type { Locale } from "@/i18n/config";
+import { meterBill, meterNote, typedReading } from "@/lib/meter";
 import { formatBirr } from "@/lib/money";
 import { shareRef } from "@/lib/shared-bill";
 import { splitBill } from "@/lib/split-bill";
@@ -12,7 +13,7 @@ import * as corrections from "@/server/dal/corrections";
 import { setLeaseTerm } from "@/server/dal/lease-terms";
 import { listRentedDoors, listUnits, type RentedDoor, type Result } from "@/server/dal/rentals";
 import { getSession, getUserId } from "@/server/dal/session";
-import { cancelPaymentSchema, chargeSchema, formToObject, leaseTermSchema, raiseSchema, rentAmount, rentChangeSchema, billPart, sharedBillSchema, voidChargeSchema } from "@/server/validation";
+import { cancelPaymentSchema, chargeSchema, formToObject, leaseTermSchema, meterSchema, raiseSchema, rentAmount, rentChangeSchema, billPart, sharedBillSchema, voidChargeSchema } from "@/server/validation";
 
 // Server Actions are public endpoints: every one checks the login and validates; the RPCs check business and role again.
 async function isManager(): Promise<boolean> {
@@ -129,6 +130,38 @@ export async function sharedBillAction(_prev: ActionState, formData: FormData): 
   if (refused.length > 0) return { lines: [t("someMissing", { count: billed }), ...refused] };
   if (billed === 0) return { error: "bill_parts" };
   return { done: true, lines: [t("saved", { count: billed, amount: formatBirr(sum / 100, locale) })] };
+}
+
+/** A bill for every door whose meter was read. Sending the same form again bills only those still missing. */
+export async function meterBillsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await isManager())) return { error: "not_allowed" };
+  const parsed = meterSchema.safeParse(formToObject(formData, ["property", "kind", "price", "fixed", "due", "clientRef"]));
+  if (!parsed.success) return { error: ["price", "fixed"].includes(String(parsed.error.issues[0]?.path[0])) ? "bad_amount" : "form" };
+  const { property, kind, price, fixed, due, clientRef } = parsed.data;
+  const text = (key: string) => String(formData.get(key) ?? "");
+  const bills: { door: RentedDoor; amount: number; note: string }[] = [];
+  for (const door of (await listRentedDoors()).filter((d) => d.propertyId === property)) {
+    if (!text(`now-${door.leaseId}`).trim()) continue;
+    const before = typedReading(text(`before-${door.leaseId}`));
+    const now = typedReading(text(`now-${door.leaseId}`));
+    const bill = before === null || now === null ? null : meterBill({ before, now, price, fixed });
+    // Nothing is billed while one door is wrong: half a building billed is harder to put right.
+    if (before === null || now === null || !bill) return { error: "meter_wrong" };
+    bills.push({ door, amount: bill.amount, note: meterNote({ before, now, price, fixed }) });
+  }
+  if (bills.length === 0) return { error: "meter_empty" };
+  const [t, tErrors, locale] = await Promise.all([getTranslations("sharedBill"), getTranslations("errors"), getLocale() as Promise<Locale>]);
+  const refused: string[] = [];
+  let sum = 0;
+  for (const { door, amount, note } of bills) {
+    const result = await corrections.addCharge({ lease: door.leaseId, kind, amount, due, note, clientRef: shareRef(clientRef, door.leaseId) });
+    if (result.ok) sum += Math.round(amount * 100);
+    else refused.push(`${door.tenantName}, ${door.label}: ${tErrors(result.error)}`);
+  }
+  // Not refreshed while a door is missing: the page would start again with the new readings of the others.
+  if (refused.length > 0) return { lines: [t("someMissing", { count: bills.length - refused.length }), ...refused] };
+  revalidatePath("/", "layout");
+  return { done: true, lines: [t("saved", { count: bills.length, amount: formatBirr(sum / 100, locale) })] };
 }
 
 export async function voidChargeAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

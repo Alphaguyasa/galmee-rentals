@@ -90,6 +90,16 @@ export const chargeSchema = z
 export const sharedBillSchema = z
   .object({ property: uuid, kind: z.enum(CHARGE_KINDS), amount: money, due: day, note: optionalText(200), clientRef: uuid })
   .refine((c) => c.kind !== "other" || (c.note ?? "").length >= 2, { message: "charge_note", path: ["note"] });
+export const METER_KINDS = ["electricity", "water"] as const;
+/** The readings come as `before-<lease>` and `now-<lease>`. */
+export const meterSchema = z.object({
+  property: uuid,
+  kind: z.enum(METER_KINDS),
+  price: typed(z.coerce.number().min(0).max(100_000)),
+  fixed: z.union([z.literal(""), typed(z.coerce.number().min(0).max(1_000_000))]).transform((v) => (v === "" ? 0 : v)),
+  due: day,
+  clientRef: uuid,
+});
 export const billPart = typed(z.coerce.number().min(0).max(10_000));
 /** What a property cost; "other" has to say what it was. The database checks the same. */
 export const costSchema = z

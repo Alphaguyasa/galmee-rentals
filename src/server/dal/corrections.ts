@@ -1,5 +1,6 @@
 import "server-only";
 import type { Cancellation, EthMonth } from "@/lib/corrections";
+import { priceOf, readingOf } from "@/lib/meter";
 import { readByIds, readPages } from "@/lib/read-pages";
 import type { Database } from "@/lib/database.types";
 import { rentalErrorKey } from "@/lib/rental-errors";
@@ -61,6 +62,26 @@ export async function billKinds(leaseOrMonth: { lease: string } | EthMonth): Pro
     return q.order("id").range(a, b);
   }, 20_000);
   return new Map(rows.map((r) => [r.id, { kind: r.kind, note: r.note }]));
+}
+
+/** The last meter reading of each door, also from the renter before, and the price it was billed at. */
+export async function listLastReadings(units: readonly string[], kind: string): Promise<{ readings: Map<string, number>; price: string }> {
+  const db = await createClient();
+  const leases = await readByIds(units, (some, a, b) => db.from("rn_leases").select("id, unit_id").in("unit_id", some).order("id").range(a, b));
+  const unitOf = new Map(leases.map((l) => [l.id, l.unit_id]));
+  const bills = await readByIds([...unitOf.keys()], (some, a, b) =>
+    db.from("rn_rent_invoices").select("id, lease_id, note, created_at").eq("kind", kind).eq("voided", false).not("note", "is", null).in("lease_id", some).order("created_at", { ascending: false }).order("id").range(a, b),
+  );
+  const readings = new Map<string, number>();
+  let price = "";
+  for (const bill of bills.sort((a, b) => b.created_at.localeCompare(a.created_at))) {
+    const unit = unitOf.get(bill.lease_id);
+    const reading = readingOf(bill.note);
+    if (!unit || reading === null) continue;
+    price ||= priceOf(bill.note);
+    if (!readings.has(unit)) readings.set(unit, reading);
+  }
+  return { readings, price };
 }
 
 type Fns = Database["public"]["Functions"];

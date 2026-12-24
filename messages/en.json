@@ -271,7 +271,9 @@
     "unsure": "The connection broke before an answer came. What you typed is still here, but it may already be saved: look at the list before you send it again.",
     "nothing_changed": "Every rent is still the same. Change at least one.",
     "report_not_found": "This repair is no longer there.",
-    "report_closed": "This repair is already closed. Refresh to see it."
+    "report_closed": "This repair is already closed. Refresh to see it.",
+    "meter_wrong": "One of the readings is not right. Nothing was billed.",
+    "meter_empty": "Type at least one reading."
   },
   "methods": {
     "cash": "Cash",
@@ -887,5 +889,20 @@
   "proforma": {
     "link": "Proforma for an office",
     "line": "{property}, door {unit}: rent a month"
+  },
+  "meter": {
+    "link": "Read the meters",
+    "title": "Read the meters",
+    "intro": "Every door with a meter of its own pays what it used. Type what the meters show; a door left empty gets no bill.",
+    "nobody": "Nobody rents here yet.",
+    "price": "Price of one unit",
+    "fixed": "Fixed part for each",
+    "before": "Last reading",
+    "now": "Reading now",
+    "line": "{used} used: {amount}",
+    "back": "The meter cannot run backwards. If it was changed, correct the last reading.",
+    "incomplete": "Fill in both readings and the price.",
+    "sum": "{count, plural, =0 {No bill yet} one {# bill, {amount}} other {# bills, {amount}}}",
+    "save": "Bill the readings"
   }
 }

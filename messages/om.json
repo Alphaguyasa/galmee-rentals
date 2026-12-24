@@ -271,7 +271,9 @@
     "unsure": "Deebiin osoo hin dhufin walitti hidhamni cite. Kan barreessitan asuma jira, garuu olkaa'amee ta'uu danda'a: osoo irra deebitanii hin ergin tarree ilaalaa.",
     "nothing_changed": "Kiraan hundi akkuma duriiti. Yoo xiqqaate tokko jijjiiri.",
     "report_not_found": "Suphaan kun hin jiru.",
-    "report_closed": "Suphaan kun duraan cufameera. Fuula haaromsi."
+    "report_closed": "Suphaan kun duraan cufameera. Fuula haaromsi.",
+    "meter_wrong": "Dubbisa keessaa tokko sirrii miti. Kaffaltiin tokkollee hin baane.",
+    "meter_empty": "Yoo xiqqaate dubbisa tokko barreessi."
   },
   "methods": {
     "cash": "Maallaqa",
@@ -887,5 +889,20 @@
   "proforma": {
     "link": "Waajjiraaf proforma",
     "line": "{property}, balbala {unit}: kiraa ji'aa"
+  },
+  "meter": {
+    "link": "Lakkooftuu dubbisi",
+    "title": "Lakkooftuu dubbisi",
+    "intro": "Balballi lakkooftuu mataa isaa qabu kan fayyadame kaffala. Kan lakkooftuun agarsiisu barreessi; balballi duwwaa hafe kaffaltii hin argatu.",
+    "nobody": "Asitti namni kireeffate hin jiru.",
+    "price": "Gatii tokkoo",
+    "fixed": "Kaffaltii dhaabbataa hundaaf",
+    "before": "Dubbisa darbe",
+    "now": "Dubbisa ammaa",
+    "line": "Kan fayyadame {used}: {amount}",
+    "back": "Lakkooftuun duubatti hin deemu. Yoo jijjiirame dubbisa darbe sirreessi.",
+    "incomplete": "Dubbisa lamaanii fi gatii guuti.",
+    "sum": "{count, plural, =0 {Kaffaltiin hin jiru} other {Kaffaltii #, {amount}}}",
+    "save": "Dubbisaaf kaffaltii baasi"
   }
 }
