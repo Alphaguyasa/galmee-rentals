@@ -24,7 +24,7 @@ async function answer<R>(read: () => Promise<R[]>) {
  * Rent collected, bills due and who owes now over the Galmee period picker. Rows come straight from Supabase with the
  * user's session (RLS keeps them to this business); offline, the last loaded copy shows with a "saved copy" badge.
  */
-export function RentalsReportsView({ lang, today }: { lang: string; today: string }) {
+export function RentalsReportsView({ lang, today, business }: { lang: string; today: string; business: string }) {
   const tFix = useTranslations("corrections");
   const tm = useTranslations("methods");
   const fetcher = useMemo(() => {
@@ -102,6 +102,7 @@ export function RentalsReportsView({ lang, today }: { lang: string; today: strin
 
   return (
     <ReportScreen
+      business={business}
       defs={RENTAL_REPORTS}
       lang={lang}
       today={today}
