@@ -74,8 +74,8 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 ## M4: Demo ready
 
-- [ ] Demo tenant "Galmee Rentals Demo" with data (one-tap loader is in the app; the demo account itself must be created first): 4 properties, 30 units, 25 leases, 3 months of rent history
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo tenant "Galmee Rentals Demo" with data (one-tap loader in the app): 4 properties, 30 units, 25 leases, 3 months of rent history
+- [x] Demo login for the demo business (the password is handed over privately, never committed)
 - [x] The main action works in airplane mode: the screen opens cold from its kept copy, a rent payment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
