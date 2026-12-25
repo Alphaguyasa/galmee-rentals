@@ -56,7 +56,7 @@ export default async function DepositSlipPage({ params }: { params: Promise<{ id
           <tbody>
             {live.map((m) => (
               <tr key={m.id} className="border-b align-top">
-                <td className="num py-2 pr-2 whitespace-nowrap">{formatEthiopianDate(m.day, locale, { withEra: false })}</td>
+                <td className="num py-2 pr-2">{formatEthiopianDate(m.day, locale, { withEra: false })}</td>
                 <th scope="row" className="py-2 pr-2 font-medium">
                   {t(`kinds.${m.kind}`)}
                   {m.note ? <span className="block font-normal break-words text-muted-foreground">{m.note}</span> : null}
