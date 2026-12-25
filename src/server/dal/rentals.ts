@@ -553,8 +553,11 @@ export type SeekerForDoor = { unitId: string; requestId: string; name: string; p
 /** Everybody looking for a place that one of the empty doors would suit, one line per person: the cheapest door that fits. */
 export async function listSeekersForEmptyDoors(): Promise<SeekerForDoor[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("rn_vacancy_matches").select("unit_id, request_id, client_name, client_phone").order("request_id").order("unit_id").limit(1000);
-  if (error) throw error;
+  // One line per person and door: fifty people and fifty doors are more than one answer of the database holds.
+  const { rows: data } = await readPages(
+    (from, to) => supabase.from("rn_vacancy_matches").select("unit_id, request_id, client_name, client_phone").order("request_id").order("unit_id").range(from, to),
+    50_000,
+  );
   const doors = await readByIds([...new Set(data.map((m) => m.unit_id!))], (some, from, to) => supabase.from("rn_unit_board").select("id, property_name, label, kind, monthly_rent, lease_id").in("id", some).order("id").range(from, to));
   const byId = new Map(doors.filter((d) => !d.lease_id).map((d) => [d.id, d]));
   const best = new Map<string, SeekerForDoor>();
