@@ -385,7 +385,8 @@
       "requests": "የደንበኛ ጥያቄዎች",
       "deposits": "ማስያዣዎች",
       "costs": "ወጪዎች",
-      "repairs": "ጥገናዎች"
+      "repairs": "ጥገናዎች",
+      "rentChanges": "የተቀየሩ ኪራዮች"
     },
     "col": {
       "id": "መለያ",
@@ -431,7 +432,12 @@
       "number": "ቁጥር",
       "what": "ምን ተበላሸ",
       "assignedTo": "የተሰጠው",
-      "closedAt": "የተዘጋበት"
+      "closedAt": "የተዘጋበት",
+      "agreedUntil": "የተስማሙበት ቀን እስከ",
+      "receiptNo": "የደረሰኝ ቁጥር",
+      "fromMonth": "ከየትኛው የኢትዮጵያ ወር",
+      "oldRent": "የቀድሞ ኪራይ (ብር)",
+      "newRent": "አዲሱ ኪራይ (ብር)"
     },
     "about": {
       "field": "ዝርዝር",

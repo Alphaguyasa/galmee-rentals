@@ -385,7 +385,8 @@
       "requests": "Client requests",
       "deposits": "Deposits",
       "costs": "Costs",
-      "repairs": "Repairs"
+      "repairs": "Repairs",
+      "rentChanges": "Rents changed"
     },
     "col": {
       "id": "ID",
@@ -431,7 +432,12 @@
       "number": "Number",
       "what": "What is broken",
       "assignedTo": "Given to",
-      "closedAt": "Closed at"
+      "closedAt": "Closed at",
+      "agreedUntil": "Agreed until",
+      "receiptNo": "Receipt no.",
+      "fromMonth": "From Ethiopian month",
+      "oldRent": "Rent before (birr)",
+      "newRent": "Rent after (birr)"
     },
     "about": {
       "field": "Item",

@@ -385,7 +385,8 @@
       "requests": "Gaaffii maamilaa",
       "deposits": "Qabsiisa",
       "costs": "Baasiiwwan",
-      "repairs": "Suphaa"
+      "repairs": "Suphaa",
+      "rentChanges": "Kiraa jijjiirame"
     },
     "col": {
       "id": "Eenyummaa",
@@ -431,7 +432,12 @@
       "number": "Lakkoofsa",
       "what": "Maaltu cabe",
       "assignedTo": "Kan kenname",
-      "closedAt": "Yeroo cufame"
+      "closedAt": "Yeroo cufame",
+      "agreedUntil": "Hanga kan waliigalame",
+      "receiptNo": "Lakk. nagahee",
+      "fromMonth": "Ji'a Itoophiyaa irraa",
+      "oldRent": "Kiraa duraanii (birrii)",
+      "newRent": "Kiraa haaraa (birrii)"
     },
     "about": {
       "field": "Wanta",

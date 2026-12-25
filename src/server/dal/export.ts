@@ -18,6 +18,8 @@ type Table =
   | "rn_listings"
   | "rn_client_requests" | "rn_deposit_moves"
   | "rn_costs"
+  | "rn_lease_terms"
+  | "rn_rent_changes"
   | "rn_maintenance_reports";
 
 type Query = {
@@ -39,6 +41,8 @@ export type TenantExportDTO = {
   listings: ExportTable;
   requests: ExportTable;
   deposits: ExportTable;
+  terms: ExportTable;
+  rentChanges: ExportTable;
   costs: ExportTable;
   /** Null while the database does not have them yet. */
   repairs: ExportTable | null;
@@ -84,19 +88,21 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits, costs, repairs] = await Promise.all([
+    const [staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits, costs, repairs, terms, rentChanges] = await Promise.all([
       readAll("profiles", "user_id, full_name", "user_id"),
       readAll("customers", "id, name, phone", "id"),
       readAll("rn_properties", "id, name, address, active, created_at", "created_at"),
       readAll("rn_units", "id, property_id, label, kind, monthly_rent, active, created_at", "created_at"),
       readAll("rn_leases", "id, unit_id, customer_id, start_on, end_on, monthly_rent, due_day, deposit, advance, status, created_by, created_at", "created_at"),
       readAll("rn_rent_invoices", "id, lease_id, eth_year, eth_month, due_on, amount, paid, balance, voided, created_at, kind, note, void_reason", "due_on"),
-      readAll("rn_payments", "id, lease_id, amount, method, reference, created_by, created_at, client_ref", "created_at"),
+      readAll("rn_payments", "id, lease_id, amount, method, reference, receipt_no, created_by, created_at, client_ref", "created_at"),
       readAll("rn_listings", "id, title, kind, deal, area, bedrooms, price, owner_name, owner_phone, status, created_at", "created_at"),
       readAll("rn_client_requests", "id, client_name, client_phone, deal, kind, area, min_bedrooms, max_price, status, created_at", "created_at"),
       readAll("rn_deposit_moves", "id, lease_id, kind, amount, moved_on, note, created_by, created_at, voided_at, void_reason", "created_at"),
       readAll("rn_costs", "id, property_id, unit_id, kind, amount, spent_on, note, created_by_name, created_at, void_reason", "spent_on"),
       readNewer("rn_maintenance_reports", "id, seq, property_id, unit_id, lease_id, body, urgent, status, assigned_to, cost_id, steps, created_at, closed_at", "created_at"),
+      readAll("rn_lease_terms", "lease_id, until", "lease_id"),
+      readAll("rn_rent_changes", "id, lease_id, from_year, from_month, old_rent, new_rent, created_by, created_at", "created_at"),
     ]);
     // Bills beside the rent say what they are, and a cancelled payment why.
     const cancelled = await listCancellations("2000-01-01T00:00:00Z", new Date(Date.now() + 86_400_000).toISOString());
@@ -105,7 +111,7 @@ export async function exportTenantData(): Promise<ExportResult> {
       const c = gone.get(String(p.id));
       if (c) Object.assign(p, { cancelled_at: c.at, cancel_reason: c.reason });
     }
-    return { ok: true, data: { tenantName: session.tenant.name, staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits, costs, repairs } };
+    return { ok: true, data: { tenantName: session.tenant.name, staff, customers, properties, units, leases, invoices, payments, listings, requests, deposits, costs, repairs, terms, rentChanges } };
   } catch {
     return { ok: false, code: "generic" };
   }
