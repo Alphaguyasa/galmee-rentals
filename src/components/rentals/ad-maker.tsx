@@ -217,7 +217,7 @@ export default function AdMaker({ unit, kind, business, start, today }: { unit: 
         ) : null}
         <div className="grid gap-2">
           <Button type="button" size="lg" disabled={!ready} onClick={() => void share()}><Share2 className="size-5" aria-hidden />{t("share")}</Button>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
             <Button type="button" variant="outline" disabled={!ready} onClick={() => void copy()} className="h-auto min-h-12 whitespace-normal"><Copy className="size-5" aria-hidden />{t("copy")}</Button>
             <Button type="button" variant="outline" disabled={!ready} onClick={() => void save()} className="h-auto min-h-12 whitespace-normal"><Download className="size-5" aria-hidden />{t("save")}</Button>
           </div>
