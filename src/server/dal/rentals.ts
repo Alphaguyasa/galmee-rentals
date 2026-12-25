@@ -3,6 +3,7 @@ import type { YearBill } from "@/lib/rent-year";
 import { billKind, type BillKind } from "@/lib/corrections";
 import { rentalErrorKey } from "@/lib/rental-errors";
 import { phoneForms, phoneSearch } from "@/lib/phone";
+import { sameName } from "@/lib/same-name";
 import { emptySince, type EmptyDoor } from "@/lib/empty-doors";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
@@ -345,8 +346,16 @@ export async function updateRenter(lease: string, input: { name: string; phone?:
   return saved.data.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
 }
 
-export async function startLease(input: { unit: string; name: string; phone?: string; start: string; rent: number; dueDay: number; deposit: number; clientRef: string }): Promise<Result<string>> {
+export type StartLeaseResult = Result<string> | { ok: false; error: "phone_of_other"; who: string };
+
+export async function startLease(input: { unit: string; name: string; phone?: string; start: string; rent: number; dueDay: number; deposit: number; clientRef: string }): Promise<StartLeaseResult> {
   const supabase = await createClient();
+  if (input.phone) {
+    // `rn_start_lease` takes whoever has this phone. Somebody of another name would get this renter's rent and debt.
+    const owner = await supabase.from("customers").select("name").eq("phone", input.phone).order("created_at").limit(1);
+    if (owner.error) return fail(owner.error);
+    if (owner.data[0] && !sameName(owner.data[0].name, input.name)) return { ok: false, error: "phone_of_other", who: owner.data[0].name };
+  }
   const { data, error } = await supabase.rpc("rn_start_lease", {
     p_unit: input.unit,
     p_name: input.name,

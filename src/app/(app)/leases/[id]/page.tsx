@@ -261,7 +261,7 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
       {active && canManage ? (
         <section className="grid gap-3 rounded-md border p-3">
           <h2 className="font-semibold">{t("endTitle")}</h2>
-          <p className="text-sm text-muted-foreground">{t("endNote")}</p>
+          <p className="text-sm text-muted-foreground">{t("endNote")} {t("endLater")}</p>
           <ActionForm action={endLeaseAction} submitLabel={t("end")} variant="outline">
             <input type="hidden" name="lease" value={lease.id} />
             <DateField name="end" label={t("endDate")} defaultValue={today} min={lease.startOn} />

@@ -3,13 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { addisDay } from "@/lib/addis-time";
 import { doorLabels } from "@/lib/door-labels";
 import * as rentals from "@/server/dal/rentals";
 import { getSession, getUserId } from "@/server/dal/session";
 import { clientRequestSchema, closeSchema, endLeaseSchema, formToObject, listingSchema, propertySchema, propertyUpdateSchema, renterSchema, startLeaseSchema, unitSchema, unitUpdateSchema } from "@/server/validation";
 
 /** `error` is a key in the `errors` message namespace. */
-export type ActionState = { error?: string; done?: boolean; /** Said in place of the usual "done" note, one line each. */ lines?: string[] } | undefined;
+export type ActionState = { error?: string; /** The name an error speaks of. */ who?: string; done?: boolean; /** Said in place of the usual "done" note, one line each. */ lines?: string[] } | undefined;
 
 // Server Actions are public endpoints: every one checks the login and validates; RLS and the RPCs re-check tenant and role.
 async function requireLogin() {
@@ -93,7 +94,7 @@ export async function startLeaseAction(_prev: ActionState, formData: FormData): 
   const parsed = startLeaseSchema.safeParse(formToObject(formData, ["unit", "name", "phone", "start", "rent", "dueDay", "deposit", "clientRef"]));
   if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "phone" ? "phone" : "form" };
   const result = await rentals.startLease(parsed.data);
-  if (!result.ok) return { error: result.error };
+  if (!result.ok) return { error: result.error, who: "who" in result ? result.who : undefined };
   refreshAll();
   redirect(`/leases/${result.data}`);
 }
@@ -104,6 +105,8 @@ export async function endLeaseAction(_prev: ActionState, formData: FormData): Pr
   if (denied) return denied;
   const parsed = endLeaseSchema.safeParse(formToObject(formData, ["lease", "end"]));
   if (!parsed.success) return { error: "form" };
+  // Ending stops the bills at once: with a day to come, the months until then would never be billed.
+  if (parsed.data.end > addisDay()) return { error: "end_later" };
   const result = await rentals.endLease(parsed.data);
   if (!result.ok) return { error: result.error };
   refreshAll();

@@ -6,7 +6,7 @@ const KNOWN = [
   "report_not_found", "report_closed",
 ] as const;
 
-export type RentalErrorKey = (typeof KNOWN)[number] | "generic" | "locked" | "name_taken" | "phone_taken" | "door_rented" | "nothing_changed" | "meter_wrong" | "meter_empty";
+export type RentalErrorKey = (typeof KNOWN)[number] | "generic" | "locked" | "name_taken" | "phone_taken" | "phone_of_other" | "end_later" | "door_rented" | "nothing_changed" | "meter_wrong" | "meter_empty";
 
 /** Turns a database error message into a translation key; anything unknown stays generic. */
 export function rentalErrorKey(message: string | undefined): RentalErrorKey {

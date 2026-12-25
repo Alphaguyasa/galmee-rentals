@@ -1,12 +1,13 @@
 import "server-only";
 import { readPages } from "@/lib/read-pages";
+import { sameName } from "@/lib/same-name";
 import { nameKey, rowRef, type ImportRow } from "@/lib/rental-import";
 import { createClient } from "@/lib/supabase/server";
 import { startLease } from "./rentals";
 import { getSession } from "./session";
 
 /** `existing`: doors that already have a renter and were left as they are. */
-export type ImportCounts = { doors: number; renters: number; existing: number; failed: number };
+export type ImportCounts = { doors: number; renters: number; existing: number; failed: number; /** Not moved in: their phone is written for somebody of another name. */ phones: string[] };
 
 type Client = Awaited<ReturnType<typeof createClient>>;
 
@@ -49,8 +50,22 @@ export async function importRentals(rows: ImportRow[]): Promise<ImportCounts> {
     doors = await readDoors();
   }
 
-  const counts: ImportCounts = { doors: missing.length, renters: 0, existing: 0, failed: 0 };
-  const queue = rows.filter((r) => r.renter);
+  const counts: ImportCounts = { doors: missing.length, renters: 0, existing: 0, failed: 0, phones: [] };
+  // Two names with one phone in the file itself: the first moves in, the others are named, so they never race.
+  const byPhone = new Map<string, string>();
+  const queue = rows.filter((r) => {
+    if (!r.renter?.phone) return Boolean(r.renter);
+    const first = byPhone.get(r.renter.phone);
+    if (first === undefined) byPhone.set(r.renter.phone, r.renter.name);
+    else if (!sameName(first, r.renter.name)) {
+      const property = properties.get(nameKey(r.property));
+      // A door that already has its renter is not a problem of this file.
+      if (property && doors.get(doorKey(property, r.door))?.taken) return true;
+      counts.phones.push(`${r.renter.name} (${r.renter.phone}: ${first})`);
+      return false;
+    }
+    return true;
+  });
   // Four at a time keeps a full file inside the time limit without crowding the database.
   const worker = async () => {
     for (let r = queue.shift(); r; r = queue.shift()) {
@@ -68,6 +83,7 @@ export async function importRentals(rows: ImportRow[]): Promise<ImportCounts> {
       const result = await startLease({ unit: door.id, name, phone, start, rent: r.rent, dueDay, deposit, clientRef: await rowRef(tenant.id, door.id, name, start) });
       if (result.ok) counts.renters++;
       else if (result.error === "unit_occupied") counts.existing++;
+      else if (result.error === "phone_of_other") counts.phones.push(`${name} (${phone}: ${"who" in result ? result.who : ""})`);
       else counts.failed++;
     }
   };
