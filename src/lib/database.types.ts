@@ -3483,6 +3483,63 @@ export type Database = {
           },
         ]
       }
+      rn_lease_terms: {
+        Row: {
+          earlier: string[]
+          lease_id: string
+          set_at: string
+          set_by: string
+          tenant_id: string
+          until: string
+        }
+        ComputedFields: never
+        Insert: {
+          earlier?: string[]
+          lease_id: string
+          set_at?: string
+          set_by?: string
+          tenant_id?: string
+          until: string
+        }
+        Update: {
+          earlier?: string[]
+          lease_id?: string
+          set_at?: string
+          set_by?: string
+          tenant_id?: string
+          until?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rn_lease_terms_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "rn_lease_terms_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rn_lease_terms_tenant_id_lease_id_fkey"
+            columns: ["tenant_id", "lease_id"]
+            isOneToOne: false
+            referencedRelation: "rn_lease_board"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "rn_lease_terms_tenant_id_lease_id_fkey"
+            columns: ["tenant_id", "lease_id"]
+            isOneToOne: false
+            referencedRelation: "rn_leases"
+            referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
       rn_leases: {
         Row: {
           advance: number
@@ -3643,6 +3700,134 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      rn_maintenance_reports: {
+        Row: {
+          assigned_to: string | null
+          body: string
+          client_ref: string
+          closed_at: string | null
+          cost_id: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          lease_id: string | null
+          photo_paths: string[]
+          property_id: string
+          reported_via: string
+          seq: number
+          status: string
+          steps: NonNullable<Json>
+          tenant_id: string
+          unit_id: string | null
+          urgent: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_to?: string | null
+          body: string
+          client_ref: string
+          closed_at?: string | null
+          cost_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lease_id?: string | null
+          photo_paths?: string[]
+          property_id: string
+          reported_via?: string
+          seq: number
+          status?: string
+          steps?: NonNullable<Json>
+          tenant_id?: string
+          unit_id?: string | null
+          urgent?: boolean
+        }
+        Update: {
+          assigned_to?: string | null
+          body?: string
+          client_ref?: string
+          closed_at?: string | null
+          cost_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lease_id?: string | null
+          photo_paths?: string[]
+          property_id?: string
+          reported_via?: string
+          seq?: number
+          status?: string
+          steps?: NonNullable<Json>
+          tenant_id?: string
+          unit_id?: string | null
+          urgent?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rn_maintenance_reports_cost_id_fkey"
+            columns: ["cost_id"]
+            isOneToOne: false
+            referencedRelation: "rn_costs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rn_maintenance_reports_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "rn_maintenance_reports_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rn_maintenance_reports_tenant_id_lease_id_fkey"
+            columns: ["tenant_id", "lease_id"]
+            isOneToOne: false
+            referencedRelation: "rn_lease_board"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "rn_maintenance_reports_tenant_id_lease_id_fkey"
+            columns: ["tenant_id", "lease_id"]
+            isOneToOne: false
+            referencedRelation: "rn_leases"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "rn_maintenance_reports_tenant_id_property_id_fkey"
+            columns: ["tenant_id", "property_id"]
+            isOneToOne: false
+            referencedRelation: "rn_properties"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "rn_maintenance_reports_tenant_id_unit_id_fkey"
+            columns: ["tenant_id", "unit_id"]
+            isOneToOne: false
+            referencedRelation: "rn_unit_board"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "rn_maintenance_reports_tenant_id_unit_id_fkey"
+            columns: ["tenant_id", "unit_id"]
+            isOneToOne: false
+            referencedRelation: "rn_units"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "rn_maintenance_reports_tenant_id_unit_id_fkey"
+            columns: ["tenant_id", "unit_id"]
+            isOneToOne: false
+            referencedRelation: "rn_vacancy_matches"
+            referencedColumns: ["tenant_id", "unit_id"]
           },
         ]
       }
@@ -5874,6 +6059,7 @@ export type Database = {
       cf_farmer_balances: {
         Row: {
           advanced: number | null
+          bonus: number | null
           bought: number | null
           due: number | null
           farmer_id: string | null
@@ -7350,6 +7536,16 @@ export type Database = {
         Returns: number
       }
       rn_load_demo: { Args: Record<PropertyKey, never>; Returns: undefined }
+      rn_log_report: {
+        Args: {
+          p_body: string
+          p_client_ref: string
+          p_property: string
+          p_unit: string
+          p_urgent: boolean
+        }
+        Returns: string
+      }
       rn_queue_reminders: { Args: Record<PropertyKey, never>; Returns: number }
       rn_record_payment: {
         Args: {
@@ -7360,6 +7556,19 @@ export type Database = {
           p_reference?: string
         }
         Returns: string
+      }
+      rn_set_lease_term: {
+        Args: { p_lease: string; p_until: string }
+        Returns: undefined
+      }
+      rn_set_report_status: {
+        Args: {
+          p_cost: number
+          p_note: string
+          p_report: string
+          p_status: string
+        }
+        Returns: undefined
       }
       rn_start_lease: {
         Args: {

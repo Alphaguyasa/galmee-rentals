@@ -7,24 +7,12 @@ import type { Result } from "./rentals";
 import { getSession } from "./session";
 
 /**
- * What is broken (`rn_maintenance_reports`). Newer than the generated types; a database without it says the table is
- * unknown, and then no screen offers it.
+ * What is broken (`rn_maintenance_reports`).
  */
 type Failure = { message: string; code?: string } | null;
 type Row = { id: string; seq: number; property_id: string; unit_id: string | null; lease_id: string | null; body: string; urgent: boolean; status: RepairStatus; assigned_to: string | null; cost_id: string | null; steps: RepairStep[]; created_at: string };
-type Query = {
-  eq(column: string, value: string): Query;
-  is(column: string, value: null): Query;
-  not(column: string, operator: "is", value: null): Query;
-  order(column: string, o?: { ascending: boolean }): Query;
-  limit(n: number): PromiseLike<{ data: Row[] | null; error: Failure }>;
-};
-type Db = {
-  from(table: "rn_maintenance_reports"): { select(columns: string): Query };
-  rpc(fn: "rn_log_report", args: { p_property: string; p_unit: string | null; p_body: string; p_urgent: boolean; p_client_ref: string }): PromiseLike<{ error: Failure }>;
-  rpc(fn: "rn_set_report_status", args: { p_report: string; p_status: RepairStatus; p_note: string | null; p_cost: number | null }): PromiseLike<{ error: Failure }>;
-};
-const db = async () => (await createClient()) as unknown as Db;
+/** SQL null: the generated argument types do not know that these may be empty. */
+const SQL_NULL = null as unknown as string;
 const COLUMNS = "id, seq, property_id, unit_id, lease_id, body, urgent, status, assigned_to, cost_id, steps, created_at";
 const OPEN_SHOWN = 500;
 const CLOSED_SHOWN = 100;
@@ -34,7 +22,7 @@ const unknownTable = (e: Failure) => e?.code === "PGRST205" || e?.code === "42P0
 /** How many repairs are open; null when the database does not know them yet. */
 export async function countOpenRepairs(): Promise<number | null> {
   await getSession();
-  const { data, error } = await (await db()).from("rn_maintenance_reports").select("id").is("closed_at", null).limit(OPEN_SHOWN);
+  const { data, error } = await (await createClient()).from("rn_maintenance_reports").select("id").is("closed_at", null).limit(OPEN_SHOWN);
   if (unknownTable(error)) return null;
   if (error) throw new Error("count repairs");
   return (data ?? []).length;
@@ -45,7 +33,7 @@ export type RepairList = { rows: Repair[]; renters: Map<string, { name: string; 
 /** Every open repair and the last closed ones, of all doors or of one. */
 export async function listRepairs(unit?: string): Promise<RepairList | null> {
   await getSession();
-  const client = await db();
+  const client = await createClient();
   // Not async: a query is run as soon as it is awaited.
   const base = () => {
     const q = client.from("rn_maintenance_reports").select(COLUMNS);
@@ -57,7 +45,8 @@ export async function listRepairs(unit?: string): Promise<RepairList | null> {
   ]);
   if (unknownTable(open.error)) return null;
   if (open.error || closed.error) throw new Error("load repairs");
-  const rows = [...(open.data ?? []), ...(closed.data ?? [])];
+  // The status list is checked by the table; the steps are written by its functions only.
+  const rows = [...open.data, ...closed.data] as unknown as Row[];
   const supabase = await createClient();
   const ids = (pick: (r: Row) => string | null) => [...new Set(rows.flatMap((r) => pick(r) ?? []))];
   const [costs, leases] = await Promise.all([
@@ -79,9 +68,9 @@ export async function listRepairs(unit?: string): Promise<RepairList | null> {
 const done = (error: Failure): Result => (error ? { ok: false, error: rentalErrorKey(error.message) } : { ok: true, data: undefined });
 
 export async function logRepair(i: { property: string; unit?: string; body: string; urgent: boolean; clientRef: string }): Promise<Result> {
-  return done((await (await db()).rpc("rn_log_report", { p_property: i.property, p_unit: i.unit ?? null, p_body: i.body, p_urgent: i.urgent, p_client_ref: i.clientRef })).error);
+  return done((await (await createClient()).rpc("rn_log_report", { p_property: i.property, p_unit: i.unit ?? SQL_NULL, p_body: i.body, p_urgent: i.urgent, p_client_ref: i.clientRef })).error);
 }
 
 export async function setRepairStatus(i: { report: string; status: RepairStatus; note?: string; cost?: number }): Promise<Result> {
-  return done((await (await db()).rpc("rn_set_report_status", { p_report: i.report, p_status: i.status, p_note: i.note ?? null, p_cost: i.cost ?? null })).error);
+  return done((await (await createClient()).rpc("rn_set_report_status", { p_report: i.report, p_status: i.status, p_note: i.note ?? SQL_NULL, p_cost: i.cost ?? (null as unknown as number) })).error);
 }
