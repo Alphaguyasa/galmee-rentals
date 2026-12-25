@@ -94,7 +94,7 @@ export default async function OwnerStatementPage({ searchParams }: { searchParam
             </header>
 
             <div className="overflow-x-auto print:overflow-visible" role="region" aria-labelledby="statement-title" tabIndex={0}>
-              <table className="w-full min-w-[34rem] border-collapse text-left print:min-w-0">
+              <table className="ledger w-full min-w-[34rem] border-collapse text-left print:min-w-0">
                 <thead>
                   <tr className="border-b">
                     <th scope="col" className="py-2 pr-2">{t("colUnit")}</th>
