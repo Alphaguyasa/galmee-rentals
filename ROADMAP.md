@@ -70,7 +70,8 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M3: Notifications
 
 - [ ] SMS/Telegram rent reminder 3 days before due and on the due date
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
