@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { repairOrder, waitingDays, type Repair, type RepairStatus } from "./repairs";
 
 const r = (id: string, status: RepairStatus, at: string, urgent = false, closed?: string): Repair => ({
-  id, seq: 1, propertyId: "p", unitId: null, leaseId: null, body: "x", urgent, status, assignedTo: null, cost: null, at,
+  id, seq: 1, propertyId: "p", unitId: null, leaseId: null, body: "x", urgent, status, assignedTo: null, cost: null, at, byRenter: false, photos: [],
   steps: [{ status: "open", at }, ...(closed ? [{ status, at: closed }] : [])],
 });
 

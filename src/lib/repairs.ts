@@ -14,6 +14,10 @@ export type Repair = {
   cost: number | null;
   steps: RepairStep[];
   at: string;
+  /** Written by the renter himself on Telegram. */
+  byRenter: boolean;
+  /** A short-lived link for each photo; null when one could not be made just now. */
+  photos: (string | null)[];
 };
 
 export const isClosed = (r: Pick<Repair, "status">) => r.status === "fixed" || r.status === "dismissed";

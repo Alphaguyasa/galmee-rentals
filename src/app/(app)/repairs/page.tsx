@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Phone, Wrench } from "lucide-react";
+import { Phone, Send, Wrench } from "lucide-react";
 import { logRepairAction, repairStatusAction } from "@/actions/repairs";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { SendText } from "@/components/galmee/send-text";
@@ -11,6 +11,7 @@ import { BirrField } from "@/components/rentals/birr-field";
 import { CostPlace } from "@/components/rentals/cost-place";
 import { Field } from "@/components/rentals/field";
 import { PaperLang } from "@/components/rentals/paper-lang";
+import { PhotoThumb } from "@/components/rentals/photo-thumb";
 import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
@@ -63,6 +64,12 @@ export default async function RepairsPage({ searchParams }: { searchParams: Prom
         {r.urgent && r.status !== "fixed" && r.status !== "dismissed" ? <span className="text-sm font-semibold text-destructive">{t("urgent")}</span> : null}
       </p>
       <p className="break-words whitespace-pre-line">{r.body}</p>
+      {r.byRenter ? <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><Send className="size-4 shrink-0" aria-hidden />{t("byRenter")}</p> : null}
+      {r.photos.length > 0 ? (
+        <ul className="grid grid-cols-3 gap-2">
+          {r.photos.map((url, i) => <li key={i}><PhotoThumb url={url} alt={t("photo", { n: i + 1, seq: r.seq })} noLink={t("photoNoLink")} /></li>)}
+        </ul>
+      ) : null}
     </>
   );
 
