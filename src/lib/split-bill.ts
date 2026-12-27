@@ -1,3 +1,8 @@
+import { typedNumber } from "@/lib/galmee/typed-number";
+
+/** A part as typed: "2", "2.5" or "2,5"; left empty it is nothing. NaN when it is no number, and then nothing is split. */
+export const typedPart = (text: string): number => (text.trim() === "" ? 0 : (typedNumber(text, 3) ?? Number.NaN));
+
 /**
  * Splits one amount (a building's water or electricity bill) by parts: 1 each for equal parts, or the number of people
  * behind each door. Every part is a whole cent and all of them together are exactly the bill; the odd cents go to the

@@ -6,7 +6,7 @@ import { typedNumber } from "@/lib/galmee/typed-number";
  */
 export type Meter = { before: number; now: number; price: number; fixed: number };
 
-const plain = (n: number) => String(Math.round(n * 1000) / 1000);
+const plain = (n: number, decimals = 3) => String(Number(n.toFixed(decimals)));
 
 /** What is to pay, to the cent; null when the meter would run backwards, or nothing comes out. */
 export function meterBill({ before, now, price, fixed }: Meter): { used: number; amount: number } | null {
@@ -16,7 +16,7 @@ export function meterBill({ before, now, price, fixed }: Meter): { used: number;
   return amount > 0 ? { used, amount } : null;
 }
 
-export const meterNote = (m: Meter) => `${plain(m.before)} → ${plain(m.now)}: ${plain(m.now - m.before)} × ${plain(m.price)}${m.fixed > 0 ? ` + ${plain(m.fixed)}` : ""}`;
+export const meterNote = (m: Meter) => `${plain(m.before)} → ${plain(m.now)}: ${plain(m.now - m.before)} × ${plain(m.price, 4)}${m.fixed > 0 ? ` + ${plain(m.fixed)}` : ""}`;
 
 /** The reading a bill ended with, from its note; null for a bill that was not made from a meter. */
 export function readingOf(note: string | null): number | null {
@@ -29,3 +29,9 @@ export const priceOf = (note: string | null) => /^[\d.]+ → [\d.]+: [\d.]+ × (
 
 /** A reading as typed: up to three decimals, a comma for thousands. */
 export const typedReading = (text: string) => typedNumber(text, 3);
+
+/** The price of a unit as typed: electricity is sold at prices like 2.4735. */
+export const typedUnitPrice = (text: string) => typedNumber(text, 4);
+
+/** The fixed part as typed, nothing when it is left empty; null when it is no amount. */
+export const typedFixed = (text: string) => (text.trim() === "" ? 0 : typedNumber(text));

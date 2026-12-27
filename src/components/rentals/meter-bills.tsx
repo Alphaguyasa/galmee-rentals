@@ -6,8 +6,7 @@ import { BirrInput } from "@/components/galmee/birr-input";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
-import { typedNumber } from "@/lib/galmee/typed-number";
-import { meterBill, typedReading } from "@/lib/meter";
+import { meterBill, typedFixed, typedReading, typedUnitPrice } from "@/lib/meter";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
@@ -22,12 +21,14 @@ export function MeterBills({ rows, price: lastPrice }: { rows: readonly MeterRow
   const [fixed, setFixed] = useState("");
   const [before, setBefore] = useState<Record<string, string>>(() => Object.fromEntries(rows.map((r) => [r.lease, r.before === null ? "" : String(r.before)])));
   const [now, setNow] = useState<Record<string, string>>({});
+  const unit = typedUnitPrice(price);
+  const base = typedFixed(fixed);
   const bills = rows.map((r) => {
     const read = now[r.lease] ?? "";
     if (!read.trim()) return null;
     const from = typedReading(before[r.lease] ?? "");
     const to = typedReading(read);
-    const bill = from === null || to === null ? null : meterBill({ before: from, now: to, price: typedNumber(price) ?? 0, fixed: typedNumber(fixed) ?? 0 });
+    const bill = from === null || to === null || unit === null || base === null ? null : meterBill({ before: from, now: to, price: unit, fixed: base });
     return { back: from !== null && to !== null && to < from, bill };
   });
   const sum = bills.reduce((n, b) => n + Math.round((b?.bill?.amount ?? 0) * 100), 0) / 100;

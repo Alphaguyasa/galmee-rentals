@@ -8,14 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
-import { splitBill } from "@/lib/split-bill";
+import { splitBill, typedPart } from "@/lib/split-bill";
 
 export type BillRenter = { lease: string; name: string; door: string };
 
-const part = (typed: string | undefined) => {
-  const n = Number((typed ?? "1").trim() || 0);
-  return Number.isFinite(n) && n >= 0 ? n : 0;
-};
+const part = (typed: string | undefined) => typedPart(typed ?? "1");
 
 /** The whole amount and the parts of each renter, with what each will owe before anything is saved. The server splits again. */
 export function BillSplit({ renters }: { renters: readonly BillRenter[] }) {

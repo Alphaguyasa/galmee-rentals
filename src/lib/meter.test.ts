@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { meterBill, meterNote, priceOf, readingOf, typedReading } from "./meter";
+import { meterBill, meterNote, priceOf, readingOf, typedFixed, typedReading, typedUnitPrice } from "./meter";
 
 describe("a bill from the meter", () => {
   it("is what was used times the price, and the fixed part", () => {
@@ -27,5 +27,18 @@ describe("a bill from the meter", () => {
   it("reads what people type", () => {
     expect(typedReading("1,145.5")).toBe(1145.5);
     expect(typedReading("abc")).toBeNull();
+    expect(typedFixed("")).toBe(0);
+    expect(typedFixed("20,5")).toBe(20.5);
+    expect(typedFixed("x")).toBeNull();
+  });
+
+  it("knows electricity prices of four decimals, and offers them again as they were", () => {
+    const price = typedUnitPrice("2.4735");
+    expect(price).toBe(2.4735);
+    expect(typedUnitPrice("")).toBeNull();
+    const meter = { before: 100, now: 300, price: price!, fixed: 0 };
+    expect(meterBill(meter)).toEqual({ used: 200, amount: 494.7 });
+    expect(meterNote(meter)).toBe("100 → 300: 200 × 2.4735");
+    expect(priceOf(meterNote(meter))).toBe("2.4735");
   });
 });

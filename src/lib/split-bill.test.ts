@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { shareRef } from "./shared-bill";
-import { splitBill } from "./split-bill";
+import { splitBill, typedPart } from "./split-bill";
 
 const sum = (a: number[]) => Math.round(a.reduce((n, x) => n + x * 100, 0)) / 100;
 
@@ -20,6 +20,15 @@ describe("splitBill", () => {
     expect(splitBill(100, [0, 0])).toBeNull();
     expect(splitBill(0, [1])).toBeNull();
     expect(splitBill(100, [1, Number.NaN])).toBeNull();
+  });
+});
+
+describe("typedPart", () => {
+  it("reads a part with a point or a comma, and an empty one as nothing", () => {
+    expect([typedPart("2.5"), typedPart("2,5"), typedPart(" 3 "), typedPart("")]).toEqual([2.5, 2.5, 3, 0]);
+  });
+  it("lets nothing be split while a part is no number", () => {
+    expect(splitBill(100, [1, typedPart("two")])).toBeNull();
   });
 });
 

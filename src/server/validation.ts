@@ -2,6 +2,8 @@ import { z } from "zod";
 import { CHARGE_KINDS } from "@/lib/corrections";
 import { COST_KINDS } from "@/lib/costs";
 import { plainTyped } from "@/lib/galmee/typed-number";
+import { typedFixed, typedUnitPrice } from "@/lib/meter";
+import { typedPart } from "@/lib/split-bill";
 
 /** Numbers as people type them: "1,250.50" and "12,5". */
 const typed = <T extends z.ZodType>(number: T) => z.preprocess(plainTyped, number);
@@ -95,12 +97,12 @@ export const METER_KINDS = ["electricity", "water"] as const;
 export const meterSchema = z.object({
   property: uuid,
   kind: z.enum(METER_KINDS),
-  price: typed(z.coerce.number().min(0).max(100_000)),
-  fixed: z.union([z.literal(""), typed(z.coerce.number().min(0).max(1_000_000))]).transform((v) => (v === "" ? 0 : v)),
+  price: z.string().transform((v) => typedUnitPrice(v) ?? Number.NaN).pipe(z.number().min(0).max(100_000)),
+  fixed: z.string().transform((v) => typedFixed(v) ?? Number.NaN).pipe(z.number().min(0).max(1_000_000)),
   due: day,
   clientRef: uuid,
 });
-export const billPart = typed(z.coerce.number().min(0).max(10_000));
+export const billPart = z.string().transform(typedPart).pipe(z.number().min(0).max(10_000));
 /** What a property cost; "other" has to say what it was. The database checks the same. */
 export const costSchema = z
   .object({ property: uuid, unit: z.union([z.literal(""), uuid]).transform((v) => v || undefined), kind: z.enum(COST_KINDS), amount: money, day, note: optionalText(200), clientRef: uuid })
