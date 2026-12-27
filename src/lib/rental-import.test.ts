@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkRows, importPayloadSchema, mapColumns, missingColumns, parseCsv, parseDay, rowRef, TEMPLATE_HEADER, templateCsv } from "./rental-import";
+import { checkRows, importPayloadSchema, mapColumns, missingColumns, parseBirr, parseCsv, parseDay, rowRef, TEMPLATE_HEADER, templateCsv } from "./rental-import";
 
 const TODAY = "2026-12-22"; // Tahsas 13, 2019
 
@@ -67,4 +67,8 @@ describe("rowRef", () => {
     expect(await rowRef("t", "u1", "hana bekele", TODAY)).toBe(ref);
     expect(await rowRef("t", "u2", "Hana Bekele", TODAY)).not.toBe(ref);
   });
+});
+
+it("reads a sheet with decimal commas", () => {
+  expect([parseBirr("2500,50"), parseBirr("ብር 2500,5"), parseBirr("12,500"), parseBirr("1,2500")]).toEqual([2500.5, 2500.5, 12500, null]);
 });

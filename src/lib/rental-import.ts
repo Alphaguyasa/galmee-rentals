@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ethMonthDays, ethToIso, isoToEth, shiftDay } from "@/lib/galmee/eth-calendar";
 import { phoneSchema, UNIT_KINDS } from "@/server/validation";
+import { plainNumber } from "@/lib/galmee/typed-number";
 
 /**
  * Bringing an existing rent book into the app from Excel (saved as CSV): one row per door, with its renter
@@ -146,7 +147,7 @@ export function parseDay(text: string, today: string): string | null {
 
 /** An amount in birr: "1,500", "1500.50", "ብር 1500" or "1500 ETB". Null when it is not a number. */
 export function parseBirr(text: string): number | null {
-  const s = text.replace(/ብር|birr|etb|br\.?/gi, "").replace(/[\s,]/g, "");
+  const s = plainNumber(text.replace(/ብር|birr|etb|br\.?/gi, "").trim());
   if (s === "") return 0;
   if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
   return Number(s);
