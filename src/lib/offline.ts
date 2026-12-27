@@ -3,6 +3,7 @@
 import { createOfflineQueue, type OfflineQueue } from "@/lib/galmee/offline-queue";
 import { createLateReplay } from "@/lib/galmee/late-replay";
 import { createSyncEngine, type RpcCall, type SyncEngine } from "@/lib/galmee/offline-sync";
+import type { Json } from "@/lib/database.types";
 import { createClient } from "@/lib/supabase/client";
 import { QUEUEABLE_RPCS } from "@/lib/offline-pay";
 
@@ -27,7 +28,7 @@ export function getOffline(): { queue: OfflineQueue; engine: SyncEngine } {
   const replay = createLateReplay({
     call,
     late: async (args) => {
-      const { data, error, status } = await supabase.rpc("replay_entry" as never, args as never);
+      const { data, error, status } = await supabase.rpc("replay_entry", { ...args, p_args: args.p_args as Json });
       return { data, error, status };
     },
   });

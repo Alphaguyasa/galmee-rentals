@@ -159,7 +159,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 ## M-repairs: what is broken
 
 - [x] What is broken is written down for a door or a building with a number, given to somebody, repaired (what it cost goes into the costs) or closed with a reason; the renter gets a message that it is done; each door shows its repairs and what they cost.
-- [ ] A renter reports a problem by Telegram, with photos
+- [x] A renter reports a problem by Telegram, with photos
 
 ## M-contracts: what was agreed, and until when
 
