@@ -29,14 +29,15 @@ export default async function OwnerStatementPage({ searchParams }: { searchParam
   const { year, month } = parseEthMonth(sp.y, sp.m, { year: now.year, month: Math.min(now.month, 12) });
   const days = monthDays(year, month);
   const [t, tCosts, locale, rows, costs, places] = await Promise.all([getTranslations("statement"), getTranslations("costs"), getLocale() as Promise<Locale>, listMonth(year, month), listCosts(days.from, days.to), listProperties()]);
-  const properties = statementProperties(rows);
+  // Water, electricity and other bills are not the owner's rent, and carry no agent fee.
+  const rents = rows.filter((r) => r.kind === "rent");
+  const properties = statementProperties(rents);
   const property = typeof sp.p === "string" && properties.includes(sp.p) ? sp.p : properties[0];
   const feePercent = parseFeePercent(sp.fee);
   const place = places.find((p) => p.name === property)?.id;
   const mine = costs.filter((c) => c.propertyId === place && c.voidReason === null);
   const spent = costsByProperty(mine).total;
-  // Water, electricity and other bills are not the owner's rent, and carry no agent fee.
-  const statement = property ? ownerStatement(rows.filter((r) => r.kind === "rent"), property, feePercent, spent) : null;
+  const statement = property ? ownerStatement(rents, property, feePercent, spent) : null;
   const money = (n: number) => formatBirr(n, locale);
   const period = `${ETHIOPIAN_MONTHS[locale][month - 1]} ${year}`;
   const today = addisDay();
